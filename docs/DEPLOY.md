@@ -22,7 +22,7 @@ dist/manifest.json  offline.html  404.html  THIRD-PARTY.txt  图标四档（*.pn
 
 ## 二、EdgeOne Pages 部署
 
-1. EdgeOne Pages 新建项目，绑定 GitHub 仓库 `ntars/Xael`，**生产分支 `main`**；
+1. EdgeOne Pages 新建项目，绑定 GitHub 仓库 `ntars/xael`，**生产分支 `main`**；
 2. 构建命令填 **`npm run build`**，**输出目录填 `dist`**；Node 版本 ≥18（见 `package.json` `engines`）；
 3. 绑定自定义域名并开启 HTTPS。
 

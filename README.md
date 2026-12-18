@@ -6,8 +6,8 @@
 
 **Xael**（玄玖灵犀）是本地离线的中华文化术数**文献库**，兼作文献整理、校勘与数字化演算工具。它在你的设备上把历法换算、四柱八字、紫微斗数、奇门遁甲、大六壬、六爻、梅花易数、玄空飞星与黄历择吉**从零算一遍**——不查表、不联网、不调用任何第三方术数接口。
 
-[![Version](https://img.shields.io/badge/version-1.1.0-fb8500.svg?style=flat-square)](https://github.com/ntars/Xael/releases)
-[![GitHub license](https://img.shields.io/github/license/ntars/Xael?style=flat-square)](./LICENSE)
+[![Version](https://img.shields.io/badge/version-1.1.0-fb8500.svg?style=flat-square)](https://github.com/ntars/xael/releases)
+[![GitHub license](https://img.shields.io/github/license/ntars/xael?style=flat-square)](./LICENSE)
 [![JavaScript](https://img.shields.io/badge/javascript-ES2020%2B-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg?style=flat-square&color=6da86a)](#)
 [![Tests](https://img.shields.io/badge/tests-1450%20assertions-blue.svg?style=flat-square)](#)
@@ -19,7 +19,7 @@
 | 产品 | 玄玖灵犀 Xael |
 | 版本 | 1.1.0（夜刻·黑白，PWA 单壳） |
 | 状态 | 1.1.0：`1.0.0` 的形态与技术不动，`1.1.0` 的出处可查之上再补——十二支门类全部落地 33 项可运行算法（含太玄/七政/八宅/建除/金口/梦/灵棋/相法/命名/五运六气/签占十一独立模块网页接线）、19 条实质算法，并纠正 2 处 `-core` 错表（紫微主星间隔布、六壬十干寄宫）、归一 12 部底本 front-matter 标点；511 部著录，零运行时依赖 |
-| 仓库 | <https://github.com/ntars/Xael> |
+| 仓库 | <https://github.com/ntars/xael> |
 | 官网 | <https://x.ntars.cn/> |
 | 形态 | 浏览器 PWA（可安装、离线可用），单壳；不含小程序 / uni-app |
 | 许可 | MIT（全仓库单一许可，不按目录区分；品牌与界面归星玖工作室 Ntarstudio） |

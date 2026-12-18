@@ -7,13 +7,13 @@ Copyright (c) 2024-2026 星玖工作室 Ntarstudio
 一、演算内核
 
 本页面内置的历算与式盘构造算法，出自星玖工作室的开源项目「玄玖灵犀 Xael」：
-https://github.com/ntars/Xael
+https://github.com/ntars/xael
 
   · 全部源码、文档、测试与构建脚本 —— MIT 许可
 
 再分发或修改本页面所含代码时，须保留版权声明与许可全文，并保留上游
 THIRD-PARTY.txt 中的归属声明。上游许可全文见
-https://github.com/ntars/Xael/blob/main/LICENSE（MIT）。
+https://github.com/ntars/xael/blob/main/LICENSE（MIT）。
 
 
 二、古籍底本
