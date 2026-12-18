@@ -10,7 +10,7 @@ import { existsSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import puppeteer from '/Users/ntars/Documents/Github/xael/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import puppeteer from 'puppeteer-core';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
