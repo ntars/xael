@@ -1,0 +1,11 @@
+{
+  "input": { "date": "2005-06-09", "hour": "子", "sex": "女", "text": "第1签" },
+  "expected": {
+    "no": 1,
+    "name": "钟离成道",
+    "level": "上签",
+    "poemFirst": "开天辟地做良缘",
+    "totalLots": 100,
+    "levelCounts": { "上签": 23, "中签": 59, "下签": 18 }
+  }
+}

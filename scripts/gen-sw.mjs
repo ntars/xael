@@ -19,6 +19,9 @@ async function walk(dir, rel = '') {
 }
 
 const files = (await walk(OUT)).sort();
+/* 大体积算法数据集不预缓存：首次用到时由 fetch 处理器按需取回并写入运行时缓存，
+ * 避免首访 SW 安装就拖下 4 MB+；页面外壳与书目图谱仍随 SW 预缓存，断网可开。 */
+const RUNTIME_ONLY = new Set(['data/kangxi.json', 'data/guanyin100.json', 'data/dreams.json']);
 const urls = [];
 const digests = [];
 let bytes = 0;
@@ -26,6 +29,7 @@ for (const f of files) {
   const buf = await readFile(path.join(OUT, f));
   bytes += buf.length;
   digests.push(f + ':' + createHash('sha256').update(buf).digest('hex').slice(0, 10));
+  if (RUNTIME_ONLY.has(f)) continue;
   urls.push('./' + f.split('/').map(encodeURIComponent).join('/'));
 }
 const version = `${NAME}-v${createHash('sha256').update(digests.join('\n')).digest('hex').slice(0, 12)}`;

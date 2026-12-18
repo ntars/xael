@@ -175,11 +175,19 @@ const hl = almanacDaily(2024, 2, 10, 12);
 eq(hl['值星']['name'], '满', '2024-02-10 值星满');
 eq(hl['冲煞']['冲生肖'], '狗', '2024-02-10 甲辰日冲庚戌（辰戌冲，戌为狗）');
 
-// ---- 22 项功能全链路（每条至少产出 1 块结果） ----
+// ---- 36 项功能全链路（每条至少产出 1 块结果） ----
 import { analyze } from '../src/core/features/analyzer.js';
 import { FAIL_NOTE, FEATURES, catalog } from '../src/core/features/registry.js';
 import { STAR_ELEMENT, STAR_BASE, starSeasonOf, starVerdictOf, starStatesOf } from '../src/core/mystic-gates/star-states.js';
 import { imageryOf, GATE_DUTY, STAR_DUTY, QI_MOOD, DUTY_NOTES, gateDutyOf, starDutyOf, qiMoodOf } from '../src/core/mystic-gates/imagery.js';
+import { readFileSync } from 'node:fs';
+import { seedJsonData } from '../src/core/common/lazy-data.js';
+// 全链路在 Node 里跑，预置三个按需数据集（浏览器由 fetch 取）
+for (const [name, rel] of [
+  ['kangxi.json', '../src/core/kangxi/data/kangxi.json'],
+  ['guanyin100.json', '../src/core/guanyin/data/lots100.json'],
+  ['dreams.json', '../src/core/dreams/data/dreams.json'],
+]) seedJsonData(name, JSON.parse(readFileSync(new URL(rel, import.meta.url), 'utf8')));
 const QUERIES = [
   '排八字 1990年6月15日 10点', '排紫微 1990年6月15日 10点', '排奇门 2024年12月21日 12点',
   '排六爻 2024年2月10日', '排梅花 2024年2月10日', '排飞星 2026年10月27日',
@@ -191,6 +199,7 @@ const QUERIES = [
   '太玄 2024年2月10日', '周天 2024年2月10日', '八宅 1990年6月15日', '建除 2024年2月10日',
   '金口诀 2024年2月10日 12点', '解梦 2024年2月10日', '灵棋 2024年2月10日', '面相 2024年2月10日',
   '起名 2024年2月10日', '五运 2024年2月10日', '抽签 2024年2月10日',
+  '康熙字典 明', '五格 王明', '观音灵签 第1签', '解梦 蛇',
 ];
 let fnOk = 0;
 const fnBad = [];
@@ -208,8 +217,8 @@ for (const q of QUERIES) {
   }
 }
 fnBad.forEach((x) => console.error('  ✗ ' + x));
-eq(fnOk, QUERIES.length, `22 项功能全链路真出结果（${fnOk}/${QUERIES.length}）`);
-eq(fnBad.length, 0, '22 项功能无兜底失败 / 无「请补充」降级');
+eq(fnOk, QUERIES.length, `36 项功能全链路真出结果（${fnOk}/${QUERIES.length}）`);
+eq(fnBad.length, 0, '36 项功能无兜底失败 / 无「请补充」降级');
 // 每一项首行必须是「【功能名】」标题（出料层统一格式，防某家返回裸对象）
 const titleOk = [];
 for (const q of QUERIES) {
@@ -217,7 +226,7 @@ for (const q of QUERIES) {
   const first = r.type === 'results' ? String(r.results[0].text || '').split('\n')[0] : '';
   if (!/^【[^】]{2,12}】/.test(first)) titleOk.push(`${q} → ${first.slice(0, 30)}`);
 }
-eq(titleOk.length, 0, '22 项结果首行均为【功能名】标题');
+eq(titleOk.length, 0, '36 项结果首行均为【功能名】标题');
 
 // 四拒绝码
 const noBirth = await analyze('排八字');
@@ -1753,7 +1762,7 @@ eq(multi.type === 'results' ? multi.results.length : 0, 2, '多命中并列（�
   // 22 项功能：输出必须带文献依据（《书名·篇名》），且 registry 每条都有 source
   {
     const feats = FEATURES || [];
-    eq(feats.length, 33, '功能表·共 33 项');
+    eq(feats.length, 36, '功能表·共 36 项');
     eq(feats.every((f) => typeof f.source === 'string' && f.source.length > 0), true, '功能表·每项都有文献依据字段');
     eq(feats.every((f) => /《[^》]+》/.test(f.source)), true, '功能表·依据字段带书名');
   }

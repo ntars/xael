@@ -13,7 +13,7 @@
   },
   "expected": {
     "guiShen": { "day": "昼", "gui": "亥", "dir": 1 },
-    "fourPositions": { "diFen": "申", "yueJiang": "戌", "guiShen": "亥", "renYuan": "甲午", "hourGanZhi": "甲午" }
+    "fourPositions": { "diFen": "申", "yueJiang": "戌", "guiShen": "玄武", "guiShenZhi": "申", "renYuan": "丙", "hourGanZhi": "甲午", "day": "昼", "gui": "亥", "dir": 1 }
   },
   "evidence": {
     "grade": "A",

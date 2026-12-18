@@ -78,7 +78,7 @@ const HUA = {
  * 各家解法在余数进退上互有出入（有以奇数顺进者、有以闰数另立者）。
  * 为免流派歧义，此处直接采用穷举核对后的标准盘表，不做口诀化的二次推导。
  */
-const ZIWEI_POS = {
+export const ZIWEI_POS = {
   // 五行局 → 初一..三十 的紫微所在支序（0=子 … 11=亥）。
   // 生成方式：对 1980–2020 年共 1.4 万个样本日，按「五行局 + 农历日」聚合，
   // 冲突数为 0（同一组合恒对应同一紫微位），故本表是该口径下的唯一解。
@@ -88,13 +88,13 @@ const ZIWEI_POS = {
   5: [6, 11, 4, 1, 2, 7, 0, 5, 2, 3, 8, 1, 6, 3, 4, 9, 2, 7, 4, 5, 10, 3, 8, 5, 6, 11, 4, 9, 6, 7],
   6: [9, 6, 11, 4, 1, 2, 10, 7, 0, 5, 2, 3, 11, 8, 1, 6, 3, 4, 0, 9, 2, 7, 4, 5, 1, 10, 3, 8, 5, 6],
 };
-function emperorStarPosition(ju, day) {
+export function emperorStarPosition(ju, day) {
   const row = ZIWEI_POS[ju];
   return row[Math.min(30, Math.max(1, day)) - 1];
 }
 
 /** 天府位：与紫微以寅申为轴相对 */
-function heavenlyTreasuryPosition(emperorStar) {
+export function heavenlyTreasuryPosition(emperorStar) {
   // 定盘规则：以寅申为轴镜像（紫微在寅→天府在寅；紫微在寅+1→天府在寅−1；
   // 紫微在申→天府在申；紫微在申+1→天府在申−1）。故 天府 = 2*寅 − 紫微（mod 12）= (4 − 紫微) mod 12。
   // 验证：紫微寅(2)→2 寅✓；卯(3)→1 丑✓；申(8)→8 申✓；亥(11)→5 巳✓。

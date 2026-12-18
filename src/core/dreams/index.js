@@ -16,6 +16,10 @@
  * 规则 ID：07-dream-005（梦物五行生克 + 起数成卦）
  * 原句：《三命通会》梦物象 + 以物数/笔画起卦。
  * 抽取：梦物 → 五行（水/火/木/金/土）→ 生克命主；梦物数/笔画 → 卦（梅花取象）。
+ * 规则 ID：07-dream-006（周公解梦词库检索）
+ * 原句：《周公解梦》民间汇编本逐条梦象（本仓收录 4686 条，例：「梦见蛇——…」）。
+ * 抽取：按梦境关键词（q）字面检索；与上面 07-dream-001~005 的义理判法分流：
+ *   词库给的是民间逐条断语，梦占四法与五行生克给的是理法，两者不互相改写。
  * 证据档：C（周公解梦为民间汇编，逐条吉凶可信但非统一理法，列 C）
  */
 import { STEMS, BRANCHES } from '../common/constants.js';
@@ -74,4 +78,31 @@ export function dreamToGua(num) {
   return { gua: upper, 动爻: moving };
 }
 
-export const dreams = { DREAM_METHODS, SKY_DREAMS, EARTH_DREAMS, BEAST_DREAMS, dreamJudge, DREAM_WX, dreamShengKe, dreamToGua };
+/**
+ * 周公解梦词库检索（07-dream-006）。
+ * 数据：data/dreams.json（4686 条，字段 id/type/idx/q/a，浏览器按需 fetch）。
+ * 排序：完全相等 → 前缀 → 包含；同层按原序。
+ * @param {string} q 梦境关键词（不含「梦见」也可）
+ * @param {object[]} dataset
+ * @param {number} [limit]
+ * @returns {object[]}
+ */
+export function findDream(q, dataset, limit = 8) {
+  const s = String(q || '').trim();
+  if (!s || !Array.isArray(dataset)) return [];
+  const exact = [];
+  const prefix = [];
+  const part = [];
+  for (const d of dataset) {
+    const t = String(d.q || '');
+    if (t === s) exact.push(d);
+    else if (t.startsWith(s)) prefix.push(d);
+    else if (t.includes(s)) part.push(d);
+    if (exact.length + prefix.length + part.length >= limit * 6) break;
+  }
+  return [...exact, ...prefix, ...part].slice(0, limit);
+}
+
+export const dreams = {
+  DREAM_METHODS, SKY_DREAMS, EARTH_DREAMS, BEAST_DREAMS, dreamJudge, DREAM_WX, dreamShengKe, dreamToGua, findDream,
+};

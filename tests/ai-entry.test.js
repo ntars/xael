@@ -35,7 +35,7 @@ ok(`version 输出 ${PKG_VER}`, v.code === 0 && v.out.trim() === PKG_VER, v.out 
 const l = runBin(['list']);
 let listOk = false, listCount = 0;
 try { const j = JSON.parse(l.out); listOk = j.schema === 'xael/features@1' && Array.isArray(j.features); listCount = j.count || 0; } catch {}
-ok('list 契约与清单', l.code === 0 && listOk && listCount === 33, `count=${listCount}`);
+ok('list 契约与清单', l.code === 0 && listOk && listCount === 36, `count=${listCount}`);
 
 const s = runBin(['schema']);
 let schemaOk = false, statusKeys = [];
@@ -78,7 +78,7 @@ ok('MCP tools/list 三个工具', !!(byId[2] && byId[2].result && byId[2].result
 let mcOk = false, mcStatus = '';
 try { mcOk = !!byId[3] && !byId[3].result.isError; mcStatus = JSON.parse(byId[3].result.content[0].text).status; } catch {}
 ok('MCP xael_analyze 出盘', mcOk && mcStatus === 'ok', mcStatus);
-ok('MCP list_features count=33', (() => { try { return JSON.parse(byId[4].result.content[0].text).count === 33; } catch { return false; } })());
+ok('MCP list_features count=36', (() => { try { return JSON.parse(byId[4].result.content[0].text).count === 36; } catch { return false; } })());
 ok('MCP ping 空对象', !!(byId[5] && byId[5].result && Object.keys(byId[5].result).length === 0));
 ok('坏 JSON → -32700', lines.some((x) => x && x.error && x.error.code === -32700));
 ok('未知方法 → -32601', !!(byId[6] && byId[6].error && byId[6].error.code === -32601));

@@ -12,7 +12,7 @@
  * 只读：不改内核、不改底本。断语分类不在这里做（那是前端呈现层的事）。
  */
 
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -150,6 +150,14 @@ const evByName = {}; for (const r of evRows) evByName[normEv(r.name)] = r;
 const EV_ALIAS = { '排宝鉴日奇': '排日家' };
 const evFor = (shortName) => evByName[normEv(shortName)] || evByName[EV_ALIAS[shortName] || ''] || null;
 
+/* 大体积算法数据集（康熙字典 / 观音灵签 / 解梦词库）：源头在 src/core/<module>/data/，
+ * 构建期复制到 public/data/ 供浏览器按需 fetch，不随首屏 JS 打包。 */
+const LAZY_DATA = [
+  ['core/kangxi/data/kangxi.json', 'kangxi.json'],
+  ['core/guanyin/data/lots100.json', 'guanyin100.json'],
+  ['core/dreams/data/dreams.json', 'dreams.json'],
+];
+
 /* 幂等：先清掉旧的正文与旧版随包正文目录，防止残留被 vite 拷进 dist */
 if (existsSync(join(OUT, 'books'))) rmSync(join(OUT, 'books'), { recursive: true, force: true });
 if (existsSync(OUTB)) rmSync(OUTB, { recursive: true, force: true });
@@ -201,6 +209,11 @@ writeFileSync(join(OUT, 'books.json'), JSON.stringify(booksOut, null, 2));
 writeFileSync(join(OUT, 'graph.json'), JSON.stringify({ generated: new Date().toISOString().slice(0, 10), features: graph }, null, 2));
 writeFileSync(join(OUT, 'reverse.json'), JSON.stringify(reverse, null, 2));
 writeFileSync(join(OUT, 'evidence.json'), JSON.stringify(evRows, null, 2));
+for (const [src, name] of LAZY_DATA) {
+  const from = join(ROOT, 'src', src);
+  if (!existsSync(from)) throw new Error('缺少算法数据集：' + from);
+  copyFileSync(from, join(OUT, name));
+}
 
 console.log('[build-data] 底本', books.length, '部｜功能', graph.length, '项');
 /* 命中率按库内引用计：库外四类是有意标出的他书引文，不参与底本命中。 */

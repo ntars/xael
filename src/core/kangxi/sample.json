@@ -1,0 +1,9 @@
+{
+  "input": { "date": "2005-06-09", "hour": "子", "sex": "女", "text": "明 / 王明" },
+  "expected": {
+    "stroke": { "char": "明", "strokes": 8, "radical": 72, "radicalChar": "日", "extra": 4, "pinyin": "míng" },
+    "strokeCases": { "强": 12, "妍": 7, "伟": 11, "静": 16, "日": 4, "月": 4, "江": 7, "林": 8, "炎": 8, "山": 3, "金": 8, "一": 1, "的": 8, "菲": 14, "磊": 15, "淑": 12, "慧": 15, "豪": 14, "明": 8 },
+    "wuge": { "name": "王明", "tian": 5, "ren": 12, "di": 9, "wai": 2, "zong": 12 },
+    "sancai": { "combo": "土木水", "score": 0, "grade": "平" }
+  }
+}

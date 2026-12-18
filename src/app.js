@@ -25,8 +25,8 @@ const SYS = [
   ['1 数学之属', ['taixuan']],
   ['2 占候之属', ['astrology-cn', 'almanac', 'lunisolar-convert']],
   ['3 相宅相墓', ['fengshui', 'flying-stars', 'eight-mansions']],
-  ['4 占卜之属', ['lingqi', 'divination-slips']],
-  ['5 命书相书', ['xiangs', 'naming', 'four-pillars', 'luck-cycles', 'chart-patterns', 'symbolic-stars', 'purple-star', 'transformations']],
+  ['4 占卜之属', ['lingqi', 'divination-slips', 'guanyin']],
+  ['5 命书相书', ['xiangs', 'naming', 'kangxi', 'wuge', 'four-pillars', 'luck-cycles', 'chart-patterns', 'symbolic-stars', 'purple-star', 'transformations']],
   ['6 阴阳五行', ['misc']],
   ['7 杂技术之属', ['dreams']],
   ['8 三式独立', ['jinkoujue', 'mystic-gates-hour', 'mystic-gates-day', 'mystic-gates-quarter', 'mystic-gates-mirror', 'mystic-gates-year-month', 'mystic-gates-flying', 'mystic-gates-patterns', 'six-ren', 'six-ren-bifa']],
@@ -51,6 +51,7 @@ const NEUTRAL = {
   'jianchu': '建除十二值日神', 'shushu': '术数类七属目录', 'meizhong': '少数民族术数（占位）',
   'astrology-cn': '七政周天周期', 'xiangs': '相法五行五官', 'naming': '命名天干方位', 'dreams': '梦占四法',
   'divination-slips': '签占诸葛神数', 'misc': '五运六气', 'fengshui': '八宅命卦游年',
+  'kangxi': '康熙字典检字', 'wuge': '五格数理剖象', 'guanyin': '观音灵签索引',
 };
 /* 问句参数只给内核真会读的规则：六爻两家按事类取用神，六壬只从问句认「本命某支／虚岁N」以推行年。
  * 毕法赋、梅花、奇门时家的出料不读事类（奇门时家只认年家月家等家别字样），给框子等于收一个不用的参数。 */
@@ -58,6 +59,10 @@ const QUERY_FIELDS = {
   'six-lines': { label: '事类参数（规则里的取用依据，可留空）', chip: '事类参数' },
   'six-lines-strength': { label: '事类参数（规则里的取用依据，留空则不取用）', chip: '事类参数' },
   'six-ren': { label: '本命与虚岁（行年之据，如「本命子 虚岁35」，可留空）', chip: '本命虚岁注语' },
+  'kangxi': { label: '要查的字（例：明 / 光明；按 214 部首逐字列康熙笔画）', chip: '查字参数' },
+  'wuge': { label: '姓名（两字以上，例：王明 / 欧阳修；复姓可在问句里注明）', chip: '姓名参数' },
+  'guanyin': { label: '签号（1–100）或签文关键词（例：第12签 / 姻缘 / 钟离成道）', chip: '签号或关键词' },
+  'dreams': { label: '梦境关键词（例：蛇；留空则看梦占四法）', chip: '梦境关键词' },
 };
 const labelOf = (f) => NEUTRAL[f.key] || neutralize(f.shortName);
 /* 展示层中性化：内核按原文计算，这里只把「术数服务」式措辞改写为「历元与规则」式措辞 */
@@ -566,7 +571,7 @@ async function runFeature(f, e, qv) {
   const fn = TEXT_PACK[f.handler];
   if (!fn) return { err: '内核未注册该出料函数。' };
   try {
-    const r = fn(kernelEpoch(e), f.name + (qv ? ' ' + qv : ''));
+    const r = await fn(kernelEpoch(e), f.name + (qv ? ' ' + qv : ''));
     if (r && r.text) return { text: r.text };
     if (r && r.prompt) return { prompt: r.prompt };
     return { err: '该算法无输出。' };

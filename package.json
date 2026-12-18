@@ -1,7 +1,7 @@
 {
   "name": "xael",
   "version": "1.1.0",
-  "description": "玄玖灵犀 Xael —— 依库内公版古籍逐条复现三十三套历算与式盘构造规则（含 19 条实质算法）的浏览器 PWA（数字人文研究界面，非占卜服务）",
+  "description": "玄玖灵犀 Xael —— 依库内公版古籍逐条复现三十六套历算与式盘构造规则（含 21 条实质算法）的浏览器 PWA（数字人文研究界面，非占卜服务）",
   "type": "module",
   "private": true,
   "license": "MIT",

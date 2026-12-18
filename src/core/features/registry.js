@@ -194,9 +194,9 @@ export const FEATURES = [
   },
   {
     key: 'dreams', name: '梦占四法梦象', shortName: '解梦占', handler: 'dreams',
-    triggers: ['解梦', '梦占', '周公解梦', '做梦'],
-    note: '梦占四法（意断/物象/字解/音叶）、天象地象动物梦吉凶、梦物五行生克、起数成卦',
-    source: '《周公解梦》「飞上天富贵大吉……」；《三命通会》「或以意断、或以物象、或以字解、或以音叶」',
+    triggers: ['解梦', '梦占', '周公解梦', '做梦', '梦见'],
+    note: '梦占四法（意断/物象/字解/音叶）、天象地象动物梦吉凶、梦物五行生克、起数成卦；问具体梦象时查 4686 条《周公解梦》词库',
+    source: '《周公解梦》「飞上天富贵大吉……」及民间汇编 4686 条梦象；《三命通会》「或以意断、或以物象、或以字解、或以音叶」',
   },
   {
     key: 'lingqi', name: '灵棋三经四纬构卦', shortName: '查灵棋', handler: 'lingqi',
@@ -228,6 +228,24 @@ export const FEATURES = [
     note: '诸葛神数报三字起卦（百十个位、减 384）、签诗、灵签圣意、吉凶六等',
     source: '《秘本诸葛神数》「以三字为度，第一字作百数……减三百八十四」；《护国嘉济江东王灵签》圣意',
   },
+  {
+    key: 'kangxi', name: '康熙字典查字', shortName: '查康熙笔画', handler: 'kangxi',
+    triggers: ['康熙字典', '康熙笔画', '查字典', '部首笔画', '繁体拼音'],
+    note: '按 214 部首的康熙笔画 + 部外笔画查字：部首、部外、康熙笔画、繁体、拼音，单字附数理五行',
+    source: '库外《康熙字典》部首检字体例「每字先标部首，次列部外笔画」（笔画数据按 Unicode Unihan kRSUnicode 复原）',
+  },
+  {
+    key: 'wuge', name: '五格剖象姓名', shortName: '排五格', handler: 'wuge',
+    triggers: ['五格剖象', '五格', '三才配置', '三才数理', '姓名学'],
+    note: '按康熙笔画立天格/人格/地格/外格/总格，配数理五行、三才生克与 81 数理吉凶，复姓可指定',
+    source: '近世通行五格剖象与 81 数理（库外，证据档 C）；笔画口径同库外《康熙字典》部首体例',
+  },
+  {
+    key: 'guanyin', name: '观音灵签百签', shortName: '查观音签', handler: 'guanyin',
+    triggers: ['观音灵签', '观音签', '观音百签', '百签', '签号'],
+    note: '库外观音灵签一百支：按签号取签名、等第、签诗、解曰、分门断语、典故、详解，或按关键词检索',
+    source: '库外《观音灵签》一百支（民间流通本，简等制上/中/下签，证据档 C，与库内护国嘉济江东王灵签异本）',
+  },
 ];
 
 /** 常用性排序（介绍页与多命中并列时的先后） */
@@ -236,6 +254,7 @@ export const COMMON_ORDER = [
   'chart-patterns', 'symbolic-stars', 'transformations', 'mystic-gates-day', 'mystic-gates-quarter', 'mystic-gates-mirror',
   'mystic-gates-year-month', 'mystic-gates-flying', 'mystic-gates-patterns', 'six-ren', 'six-ren-bifa', 'six-lines-strength',
   'almanac', 'lunisolar-convert',
+  'dreams', 'divination-slips', 'kangxi', 'wuge', 'guanyin',
 ];
 
 /** 通用动词：只靠这些词命中时不算实质命中 */

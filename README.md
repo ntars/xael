@@ -10,7 +10,7 @@
 [![GitHub license](https://img.shields.io/github/license/ntars/xael?style=flat-square)](./LICENSE)
 [![JavaScript](https://img.shields.io/badge/javascript-ES2020%2B-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg?style=flat-square&color=6da86a)](#)
-[![Tests](https://img.shields.io/badge/tests-1450%20assertions-blue.svg?style=flat-square)](#)
+[![Tests](https://img.shields.io/badge/tests-1640%20assertions-blue.svg?style=flat-square)](#)
 [![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8.svg?style=flat-square)](#)
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF.svg?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
 
@@ -18,13 +18,13 @@
 |---|---|
 | 产品 | 玄玖灵犀 Xael |
 | 版本 | 1.1.0（夜刻·黑白，PWA 单壳） |
-| 状态 | 1.1.0：`1.0.0` 的形态与技术不动，`1.1.0` 的出处可查之上再补——十二支门类全部落地 33 项可运行算法（含太玄/七政/八宅/建除/金口/梦/灵棋/相法/命名/五运六气/签占十一独立模块网页接线）、19 条实质算法，并纠正 2 处 `-core` 错表（紫微主星间隔布、六壬十干寄宫）、归一 12 部底本 front-matter 标点；511 部著录，零运行时依赖 |
+| 状态 | 1.1.0：`1.0.0` 的形态与技术不动，`1.1.0` 的出处可查之上再补——十二支门类全部落地 36 项可运行算法（含太玄/七政/八宅/建除/金口/梦/灵棋/相法/命名/五运六气/签占十一独立模块网页接线，及康熙字典查字/五格剖象/观音灵签百签/周公解梦 4686 条词库）、21 条实质算法，并纠正 2 处 `-core` 错表（紫微主星间隔布、六壬十干寄宫）、归一 12 部底本 front-matter 标点；511 部著录，零运行时依赖 |
 | 仓库 | <https://github.com/ntars/xael> |
 | 官网 | <https://x.ntars.cn/> |
 | 形态 | 浏览器 PWA（可安装、离线可用），单壳；不含小程序 / uni-app |
 | 许可 | MIT（全仓库单一许可，不按目录区分；品牌与界面归星玖工作室 Ntarstudio） |
 | 运行时依赖 | 零（`package.json` 的 `dependencies` 为空对象，运行时不加载任何 npm 包） |
-| 规模 | 内核 114 个模块约 24,191 行（含自研天文数据表）；共享层 9 个模块约 1,154 行；界面层 13 个模块约 5,546 行；外壳 `app.js` 1,146 行、`app.css` 1,089 行 |
+| 规模 | 内核 128 个模块约 25,228 行（含自研天文数据表）；共享层 9 个模块约 1,154 行；界面层 13 个模块约 5,546 行；外壳 `app.js` 1,160 行、`app.css` 1,089 行 |
 
 ---
 
@@ -32,7 +32,8 @@
 
 一个**数字人文研究界面**：把库内公版古籍（`refs-texts/`）当作单一真源，把其中写明的历算与式盘构造规则用程序复现一遍，并让每条结论都能点回原书原文。它不是占卜服务，不提供预测或建议。
 
-- **19 条实质算法**：历法换算、四柱干支、十神、大运、子平格局、神煞、紫微安星 / 四化、奇门时家 / 日家 / 刻家 / 年月 / 飞盘 / 宝鉴、六壬、六爻、梅花、玄空飞星、黄历择吉等，按十二支分组呈现；每条挂证据档（A/B/C/D），`node tools/check-algo.mjs --all` 输出「实质算法 19 条，待反推空壳 0 条」。
+- **21 条实质算法 / 36 项功能**：历法换算、四柱干支、十神、大运、子平格局、神煞、紫微安星 / 四化、奇门时家 / 日家 / 刻家 / 年月 / 飞盘 / 宝鉴、六壬、六爻、梅花、玄空飞星、黄历择吉、太玄、七政、八宅、建除、金口诀、灵棋、相法、命名、五运六气、签占、康熙字典查字、五格剖象、观音灵签、周公解梦词库等，按十二支分组呈现；每条挂证据档（A/B/C/D），`node tools/check-algo.mjs --all` 输出「实质算法 21 条，待反推空壳 0 条」。
+- **康熙字典与姓名学（库外数据，C 档）**：214 部首查字（康熙笔画 / 部外 / 繁体 / 拼音）与五格剖象（天/人/地/外/总、三才生克、81 数理）；词库 102999 字按需加载，不随首屏打包。
 - **511 部底本著录，正文不随包**：每部书著录年代作者、公版依据、篇幅、句读处理；正文留在仓库 `refs-texts/`，阅读器点「查看全书」时按需取回（可中止、不落盘）。首屏因此从 6.0 MB 降到 136 KB。
 - **三类查核当场做**：校勘、换算、复原都在浏览器里本地完成，输入不上传、不记录。
 
@@ -45,10 +46,10 @@
 ```bash
 node -v            # 需 ≥ 18
 npm install        # 仅装开发依赖（Vite 等），运行时零依赖
-npm run data       # 由 refs-texts/ 生成 public/data/（books.json / graph.json / reverse.json / evidence.json；正文不产物化）
+npm run data       # 由 refs-texts/ 生成 public/data/（books/graph/reverse/evidence；并复制康熙字典/观音灵签/解梦词库三个按需数据集）
 npm run dev        # 本地开发预览
 npm run build      # 产出静态 dist/ 并生成离线 sw.js
-npm test           # 单测 1450 项断言，0 失败
+npm test           # 单测 1640 项断言，0 失败
 npm run check      # 发布前自检 14 项（版本真源 / 断言数 / 引用 / 读法 / 不变量 / 产物 / 瘦包）
 npm run accept     # 端到端验收 23 项（与上面的单测断言数是两套口径，不可互相替代）
 ```
@@ -60,11 +61,12 @@ refs-texts/*.md  ──(scripts/build-data.mjs)──▶  public/data/books.json
                                               public/data/graph.json     （功能⇄底本引用图谱）
                                               public/data/reverse.json   （底本⇄功能反查）
                                               public/data/evidence.json  （出处证据表）
+                                              public/data/{kangxi,guanyin100,dreams}.json（按需数据集，2.6 MB / 149 KB / 1.5 MB）
 ```
 
 正文**不进 `public/`**：`build-data.mjs` 只在构建期把单书正文写到 `.work/books/` 供工具自用，运行期由阅读器按需向 GitHub 取（§28 瘦包）。
 
-`public/data/` 是构建产物，`npm run data` 会从头覆盖，不要手改。构建后 `scripts/gen-sw.mjs` 扫描 `dist/`，按内容哈希生成离线缓存的 `sw.js`。
+`public/data/` 是构建产物，`npm run data` 会从头覆盖，不要手改。构建后 `scripts/gen-sw.mjs` 扫描 `dist/`，按内容哈希生成离线缓存的 `sw.js`；三个大体积按需数据集（kangxi / guanyin100 / dreams）**不进 SW 预缓存**，首次用到时取回并写入运行时缓存，断网后同样可用。
 
 ## 目录结构
 

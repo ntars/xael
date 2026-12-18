@@ -47,11 +47,18 @@ export const LIUQI = {
 /** 司天在泉（岁支 → 司天六气 + 在泉对冲） */
 const B = BRANCHES.map((x) => x.z);
 const SI_TIAN = { 子: '少阴', 午: '少阴', 丑: '太阴', 未: '太阴', 寅: '少阳', 申: '少阳', 卯: '阳明', 酉: '阳明', 辰: '太阳', 戌: '太阳', 巳: '厥阴', 亥: '厥阴' };
+/**
+ * 在泉：与司天相对之六气（六步对化）。
+ * 素问·六微旨大论：「厥阴之上，风气主之……少阳之上，相火主之」；
+ * 司天在泉相对：少阴↔阳明、太阴↔太阳、少阳↔厥阴。
+ * ★ 旧实现取「对冲位司天」，但岁支对冲位的司天与本支相同（子午同少阴…），
+ *   等于把司天复写一遍（卯酉年竟得司天阳明、在泉亦阳明）。
+ */
+const ZAI_QUAN = { 少阴: '阳明', 阳明: '少阴', 太阴: '太阳', 太阳: '太阴', 少阳: '厥阴', 厥阴: '少阳' };
 export function siTianZaiQuan(yearZhi) {
   const st = SI_TIAN[yearZhi];
   if (!st) return null;
-  const i = B.indexOf(yearZhi);
-  const zq = SI_TIAN[B[(i + 6) % 12]]; // 在泉 = 对冲位司天
+  const zq = ZAI_QUAN[st];
   return { 司天: st, 在泉: zq, 司天气: LIUQI[st].气, 在泉气: LIUQI[zq].气 };
 }
 

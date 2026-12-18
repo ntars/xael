@@ -32,7 +32,7 @@ MIT 只给代码权利，不给商标权。
 
 运行时第三方依赖：无（零依赖）。
 
-  全部 12,518 行内核源码（61 个文件）+ 共享层与 Web 外壳均为纯 JavaScript，
+  全部 25,228 行内核源码（128 个 .js 文件，另有 3 个按需 JSON 数据集，见下）+ 共享层与 Web 外壳均为纯 JavaScript，
   仅依赖 ECMAScript 2015+ 语言标准与各端自身运行时，
   不引入任何 npm 包、任何字体、任何图标库、任何网络 API。
 
@@ -78,10 +78,29 @@ MIT 只给代码权利，不给商标权。
       1.0.0 的紫微模块（src/core/ziwei/）为本项目独立实现。
     - 是否修改：未复制代码，仅作口径参照与结果对拍（对拍脚本不随源码分发）。
 
-  · 《万年历算法》逆向整理材料（网络流传的 APK 逆向 JS 片段，无明确许可证）
-    - 参考内容：仅参考「九星、节气、干支、神煞方位、黄历宜忌」等功能的
-      功能划分与大致口径；其源码与内嵌数据（观音灵签、解梦、黄历宜忌库）
-      一律未采用、未复制、未分发。
+  · 所给《万年历算法》逆向包（用户提供的 APK 逆向 JS 片段，原包无明确许可证）
+    - 历史口径（1.0.0–2026-12-17）：仅参考功能划分与大致口径，未采用其源码与内嵌数据。
+    - 现状（2026-12-18 起，按用户要求接入「算法补全」）：
+      · 采用数据：`src/core/guanyin/data/lots100.json`（观音灵签 100 支，民间流通签本，
+        简等制上/中/下签）、`src/core/dreams/data/dreams.json`（《周公解梦》民间汇编
+        4686 条词条）；两份数据按原包数据模块（`观音灵签.js`、`解梦.js`）转成 JSON，
+        由 `scripts/build-data.mjs` 复制到 `public/data/` 供浏览器按需 fetch。
+      · 参考口径：其《干支.js》《节气.js》《农历.js》的日干支锚点与农历映射用于
+        交叉核对本项目自研历法层，未复制其源码；《黄历宜忌.js》40 年逐日表、
+        《地理.js》地名表、《九星.js》残片未采用。
+      · 证据档：两份采用数据均为库外民间汇编，已在 `docs/EVIDENCE-MAP.md` 标 C；
+        若原权利人主张权利，应删除两份 JSON 数据并重建 `public/data`。
+
+  · 康熙字典笔画 / 五格剖象离线算法包（用户所给 `kxzd-algo`，MIT）
+    - 采用内容：`src/core/kangxi/data/kangxi.json`（102999 字，字 → 部首号/部外笔画/
+      康熙笔画/繁体字/拼音）、`radicals214.js`（214 康熙部首及笔画）、`shuli81.js`
+      （81 数理吉凶表）、`compoundSurnames.js`（常见复姓表）；`src/core/kangxi/`
+      下笔画、五格、三才、数理、整名算法按同口径整理入本项目模块格式。
+    - 数据来源：原包 README 声明按 Unicode 官方 Unihan 的 kRSUnicode（214 部首索引）
+      与 kangxizidian.com.cn 公开样本校准，并与 MIT 源表交叉复核（19 / 19 站点样本命中）。
+      Unihan 数据适用 Unicode License v3；源表适用 MIT。本项目再分发时保留本声明。
+    - 证据档：库内 511 部底本未收《康熙字典》全文，五格 / 三才 / 81 数理为近世通行
+      姓名学，统标 C（库外）。
 
   · 各术数流派口径（奇门拆补法、六壬九宗门、京房纳甲、八宅大游年等）
     依据公开出版的传统文献整理，属公有领域知识，本项目独立实现。
@@ -103,9 +122,8 @@ MIT 只给代码权利，不给商标权。
 ================================================================================
 
   · src/core/ 下全部内核模块（calendar / almanac / four-pillars / purple-star / mystic-gates /
-    six-ren / six-lines / plum-blossom / geomancy / common / features，共 61 个文件 12,518 行）
-  · src/shared/ 共享层（storage / conversation / result-format / settings / refs /
-    theme / inflight / guard / export-image / export-metrics，共 9 个文件 1,148 行）
+    six-ren / six-lines / plum-blossom / geomancy / common / features，共 128 个 .js 文件 25,228 行；另有 kangxi / guanyin / dreams 三份按需 JSON 数据集）
+  · src/shared/ 共享层（共 9 个文件 1,154 行）
   · src/shells/ Web 外壳（pwa）
   · tests/ 全部测试（calendar.test.js / core.test.js / run.js）
   · tools/ 构建与自检脚本（build-web.js / build-site.js / preflight.js）

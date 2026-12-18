@@ -70,7 +70,12 @@ async function main() {
     await page.setViewport({ width: 1440, height: 900 });
     const reqs = new Set();
     const ghReqs = [];
-    page.on('request', (r) => { const u = r.url(); if (/\/(assets|data)\/|manifest|favicon|appicon/.test(u)) reqs.add(u); if (/raw\.githubusercontent\.com/.test(u)) ghReqs.push(u); });
+    // 取件可能是官方 raw，也可能走 jsDelivr 镜像（app.js 先镜像后官方），两者都算「向 GitHub 取件」
+    page.on('request', (r) => {
+      const u = r.url();
+      if (/\/(assets|data)\/|manifest|favicon|appicon/.test(u)) reqs.add(u);
+      if (/raw\.githubusercontent\.com|cdn\.jsdelivr\.net\/gh\//.test(u)) ghReqs.push(u);
+    });
     const errs = [];
     page.on('pageerror', (e) => errs.push(String(e)));
     page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });

@@ -313,7 +313,7 @@ export async function analyze(q) {
     if (!fn) continue;
     let r;
     try {
-      r = fn(birth || {}, text);
+      r = await fn(birth || {}, text);
     } catch (e) {
       r = { prompt: FAIL_NOTE };
     }

@@ -15,9 +15,9 @@
     "gua": "艮",
     "yinYang": "阴",
     "start": 9,
-    "sanQi": false,
-    "sanQiText": "门不值三奇",
-    "pathDoors": ["景", "惊", "死", "伤"]
+    "sanQi": true,
+    "sanQiText": "门值乙（三奇），宜出行",
+    "pathDoors": ["景", "伤"]
   },
   "evidence": {
     "grade": "B",
