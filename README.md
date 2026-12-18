@@ -6,6 +6,10 @@
 
 **Xael**（玄玖灵犀）是本地离线的中华文化术数**文献库**，兼作文献整理、校勘与数字化演算工具。它在你的设备上把历法换算、四柱八字、紫微斗数、奇门遁甲、大六壬、六爻、梅花易数、玄空飞星与黄历择吉**从零算一遍**——不查表、不联网、不调用任何第三方术数接口。
 
+**仓库描述 / Repository Description**: 玄玖灵犀 Xael：中国传统历法与术数文献库——36 项可运行算法、511 部底本著录，本机从零推算、不查表、不联网、零运行时依赖。 | Xael: Chinese calendrics and mantic literature as visual library — 36 runnable algorithms, 511 sources, local-first.
+
+**话题标签 / Topics**（20 个，仅英文）：`almanac`、`bazi`、`calendar`、`chinese-classics`、`chinese-culture`、`da-liuren`、`digital-humanities`、`ephemeris`、`javascript`、`liuyao`、`local-first`、`lunar-calendar`、`meihua-yishu`、`offline-first`、`pwa`、`qimen-dunjia`、`sexagenary-cycle`、`solar-terms`、`textual-research`、`ziwei-doushu`
+
 [![Version](https://img.shields.io/badge/version-1.1.0-fb8500.svg?style=flat-square)](https://github.com/ntars/xael/releases)
 [![GitHub license](https://img.shields.io/github/license/ntars/xael?style=flat-square)](./LICENSE)
 [![JavaScript](https://img.shields.io/badge/javascript-ES2020%2B-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
@@ -28,70 +32,213 @@
 
 ---
 
-## 这是什么
+## 1. 项目名称与定位
 
-一个**数字人文研究界面**：把库内公版古籍（`refs-texts/`）当作单一真源，把其中写明的历算与式盘构造规则用程序复现一遍，并让每条结论都能点回原书原文。它不是占卜服务，不提供预测或建议。
+**玄玖灵犀（Xael）** 是一个本地离线的中华文化术数**文献库**，兼作文献整理、校勘与数字化演算工具。它是一个**数字人文研究界面**：把库内公版古籍（`refs-texts/`）当作单一真源，把其中写明的历算与式盘构造规则用程序复现一遍，并让每条结论都能点回原书原文。
+
+- 不是占卜服务，不提供预测或建议。
+- 名称由来与元数据约定见 [docs/naming.md](./docs/naming.md)。
+
+## 2. 项目简介
+
+术数类应用多把规则写成查表或硬编码结果，来源不可核、边界日期易错；古籍原文与当代程序各自分叉。Xael 反过来以公版底本为单一真源：每条算法在古籍里找得到明文，每条结论可点回原文，并由证据档（A/B/C/D）标明可信程度。
+
+**适用场景**：科技史与古籍文献研究、历法与术数规则的对照阅读、离线查阅与校勘。**不适用场景**：任何形式的预测、医疗/投资/人生建议，或需要权威结论的场合。
+
+**优势**：零运行时依赖；不查表、不联网；每条功能可溯源。**局限**：部分门类底本无明文，只能保留为文献占位（证据档 C/D）；三类大体积数据集首次使用需联网取回；规避方式见第 9、15 节。
+
+## 3. 核心功能
 
 - **21 条实质算法 / 36 项功能**：历法换算、四柱干支、十神、大运、子平格局、神煞、紫微安星 / 四化、奇门时家 / 日家 / 刻家 / 年月 / 飞盘 / 宝鉴、六壬、六爻、梅花、玄空飞星、黄历择吉、太玄、七政、八宅、建除、金口诀、灵棋、相法、命名、五运六气、签占、康熙字典查字、五格剖象、观音灵签、周公解梦词库等，按十二支分组呈现；每条挂证据档（A/B/C/D），`node tools/check-algo.mjs --all` 输出「实质算法 21 条，待反推空壳 0 条」。
 - **康熙字典与姓名学（库外数据，C 档）**：214 部首查字（康熙笔画 / 部外 / 繁体 / 拼音）与五格剖象（天/人/地/外/总、三才生克、81 数理）；词库 102999 字按需加载，不随首屏打包。
 - **511 部底本著录，正文不随包**：每部书著录年代作者、公版依据、篇幅、句读处理；正文留在仓库 `refs-texts/`，阅读器点「查看全书」时按需取回（可中止、不落盘）。首屏因此从 6.0 MB 降到 136 KB。
 - **三类查核当场做**：校勘、换算、复原都在浏览器里本地完成，输入不上传、不记录。
 
-## 视觉
+## 4. 核心特性
 
-「夜刻 · 黑白」深墨一相：`color-scheme: dark`，底色 `--bg:#0a0d12`、前景 `--fg:#e9edf4`，宋体 / 黑体系统字族，8pt 栅格（`--s1…--s10`），无阴影、无主题切换。图标为 Apple **SF Symbols（regular 字重）** 内联 SVG，构建期打进包，运行时不发任何图标请求。
+| 特性 | 证据 |
+| --- | --- |
+| 零运行时依赖 | `package.json` 的 `dependencies` 为空对象；运行时不加载任何 npm 包 |
+| 不查表、不联网 | 源码与文档中的天文/历算规则复现；`npm run accept` 含首屏 0 次 GitHub 请求检查 |
+| 每项功能可溯源 | 36 项功能均挂证据档，见 [docs/EVIDENCE-MAP.md](./docs/EVIDENCE-MAP.md) |
+| 瘦包首屏 136 KB | 底本正文不随包，按需取回；见 [docs/PERF.md](./docs/PERF.md) |
+| 可安装离线 PWA | 构建期按内容哈希生成 `sw.js`；文档站三页随 SW 预缓存 |
 
-## 快速开始
+## 5. 设计细节与工程取舍
 
-```bash
+- **规则复现而非查表**：历算由天文序列推导，避免万年历表在边界日期出错（[docs/DESIGN.md](./docs/DESIGN.md)）。
+- **底本单一真源**：`refs-texts/` 只读；算法与页面数据均由构建期管线从底本派生，禁止手改 `public/data/`。
+- **按需加载三类大体积数据集**：康熙字典（2.6 MB）、观音灵签（149 KB）、解梦词库（1.5 MB）不进 SW 预缓存，首次用到时取回并写入运行时缓存。
+- **证据档 A/B/C/D**：标明每条算法来自底本明文、旁证还是库外民间汇编，口径见 [docs/EVIDENCE-MAP.md](./docs/EVIDENCE-MAP.md)。
+- **视觉「夜刻 · 黑白」**：深墨一相，`color-scheme: dark`，底色 `--bg:#0a0d12`、前景 `--fg:#e9edf4`，宋体 / 黑体系统字族，8pt 栅格（`--s1…--s10`），无阴影、无主题切换；图标为 Apple **SF Symbols（regular 字重）** 内联 SVG，构建期打进包，运行时不发任何图标请求。
+
+## 6. 技术栈与依赖清单
+
+| 层 | 选择 | 约束 |
+| --- | --- | --- |
+| 运行时 | 原生 JavaScript（ES2020+），浏览器 | 零运行时 npm 依赖 |
+| 构建 | Vite 5（仅构建期） | `package.json` 的 `devDependencies` 声明 |
+| 开发环境 | Node.js ≥ 18、npm | 见「快速开始」 |
+| 测试 | Node 直跑（`tests/`，无测试框架） | `npm test` 1640 项断言 |
+| 自检与验收 | `tools/preflight.js`、`tools/accept.mjs`、`tools/check-algo.mjs` | `npm run check` 14 项、`npm run accept` 23 项 |
+| PWA | 构建期生成 `sw.js` | `scripts/gen-sw.mjs` |
+
+依赖明细与许可见 [THIRD-PARTY.md](./THIRD-PARTY.md)。精确版本见 `package-lock.json`。
+
+## 7. 安装与部署
+
+环境要求：Node.js ≥ 18 与 npm（仅构建期需要，产物为纯静态站点）。
+
+```sh
+git clone https://github.com/ntars/xael.git
+cd xael
+npm install
+npm run data      # 由 refs-texts/ 生成 public/data/（含三个按需数据集）
+npm run build     # 产出静态 dist/ 并生成离线 sw.js
+```
+
+验证：`npm test`（1640 项断言，0 失败）。升级：`git pull && npm install && npm run build`；卸载：删除克隆目录即可，本产品不写系统级文件。
+
+部署：将 `dist/` 作为静态站点托管（GitHub Pages 或任意静态托管），保留 Service Worker 与 `manifest` 路由；详细步骤与缓存升级注意事项见 [docs/DEPLOY.md](./docs/DEPLOY.md)。
+
+## 8. 快速开始
+
+```sh
 node -v            # 需 ≥ 18
 npm install        # 仅装开发依赖（Vite 等），运行时零依赖
-npm run data       # 由 refs-texts/ 生成 public/data/（books/graph/reverse/evidence；并复制康熙字典/观音灵签/解梦词库三个按需数据集）
+npm run data       # 由 refs-texts/ 生成 public/data/
 npm run dev        # 本地开发预览
-npm run build      # 产出静态 dist/ 并生成离线 sw.js
 npm test           # 单测 1640 项断言，0 失败
 npm run check      # 发布前自检 14 项（版本真源 / 断言数 / 引用 / 读法 / 不变量 / 产物 / 瘦包）
-npm run accept     # 端到端验收 23 项（与上面的单测断言数是两套口径，不可互相替代）
+npm run accept     # 端到端验收 23 项（与单测断言数是两套口径，不可互相替代）
 ```
 
-## 数据管线
+预期结果：`npm test` 报告 1640 项断言通过；`npm run check` 14 项全部通过；`npm run accept` 23 项全部通过；`node tools/check-algo.mjs --all` 输出「实质算法 21 条，待反推空壳 0 条」。
 
-```
+## 9. 配置说明
+
+Xael 没有独立配置文件，也没有环境变量依赖。运行期状态保存在浏览器本地存储：
+
+| 项 | 位置 | 作用 |
+| --- | --- | --- |
+| 显示偏好与设置 | 浏览器 `localStorage` | 记住上次选择与界面设置；不上传 |
+| 离线缓存 | Service Worker Cache Storage | 预缓存应用壳与文档站；三个按需数据集首次用到时写入运行时缓存 |
+| 构建期数据 | `public/data/` | 由 `npm run data` 从 `refs-texts/` 生成，目录被忽略、不手改 |
+
+数据管线：
+
+```text
 refs-texts/*.md  ──(scripts/build-data.mjs)──▶  public/data/books.json   （511 部书目著录）
                                               public/data/graph.json     （功能⇄底本引用图谱）
                                               public/data/reverse.json   （底本⇄功能反查）
                                               public/data/evidence.json  （出处证据表）
-                                              public/data/{kangxi,guanyin100,dreams}.json（按需数据集，2.6 MB / 149 KB / 1.5 MB）
+                                              public/data/{kangxi,guanyin100,dreams}.json（按需数据集）
 ```
 
-正文**不进 `public/`**：`build-data.mjs` 只在构建期把单书正文写到 `.work/books/` 供工具自用，运行期由阅读器按需向 GitHub 取（§28 瘦包）。
+正文**不进 `public/`**：`build-data.mjs` 只在构建期把单书正文写到 `.work/books/` 供工具自用，运行期由阅读器按需向 GitHub 取。
 
-`public/data/` 是构建产物，`npm run data` 会从头覆盖，不要手改。构建后 `scripts/gen-sw.mjs` 扫描 `dist/`，按内容哈希生成离线缓存的 `sw.js`；三个大体积按需数据集（kangxi / guanyin100 / dreams）**不进 SW 预缓存**，首次用到时取回并写入运行时缓存，断网后同样可用。
+## 10. API 与模块说明
 
-## 目录结构
+本项目不是可嵌入的库，对外接口是页面路由、本地存储键与构建脚本命令：
 
-```
+| 模块 / 入口 | 职责 |
+| --- | --- |
+| `src/core/` | 算法内核（纯逻辑，不访问 DOM），按门类分目录 |
+| `src/shared/` | 共享层（存储 / 设置 / 导出 / 会话） |
+| `src/ui/` | 界面模块（盘面、仪表、图标、PWA 等） |
+| `src/app.js`、`src/app.css` | 外壳与样式 |
+| `scripts/build-data.mjs` | 底本 → `public/data/` 数据管线 |
+| `scripts/gen-sw.mjs` | 构建期生成离线缓存清单 `sw.js` |
+| `tools/preflight.js` | 发布前 14 项自检（`npm run check`） |
+| `tools/accept.mjs` | 端到端 23 项验收（`npm run accept`） |
+| `tools/check-algo.mjs` | 算法台账核对（实质算法 / 空壳分列） |
+
+错误处理：数据未取回时页面提示「未就绪，联网后再试」，不抛异常；出错文案与错误码约定见 [docs/DESIGN.md](./docs/DESIGN.md)。
+
+## 11. 目录结构
+
+```text
 index.html              入口
 vite.config.js          构建配置（@core / @shared 别名）
 src/
   core/                 算法内核（纯逻辑，不认识 DOM）
-  shared/               共享层（存储 / 设置 / 导出 / 会话）
-  app.js  app.css       外壳
-  ui/                   界面模块（盘面、仪表、图标、PWA 等）
+  shared/                共享层（存储 / 设置 / 导出 / 会话）
+  app.js  app.css        外壳
+  ui/                    界面模块（盘面、仪表、图标、PWA 等）
 public/                 静态资源（data / icons / manifest.json / THIRD-PARTY.txt / offline.html / 404.html）
 scripts/                数据管线与 SW 生成
 tests/                  测试（Node 直跑，零依赖）
 tools/                  自检工具（引用 / 读法 / 不变量）
 refs-texts/             公版底本（单一真源，只读）
 docs/                   设计 / 校勘 / 证据等文档
+.github/                Issue 与 PR 模板
 ```
 
-## 许可
+## 12. 性能表现
 
-全仓库采用 **MIT** 许可，不按目录区分，不存在第二套许可。源码、文档、测试与构建脚本统一适用，全文见 [`LICENSE`](./LICENSE)。
+测试环境为本机浏览器与 Node ≥ 18；测试方法为 `npm run check` 的第 ⑭ 项（瘦包）与 `npm run accept` 的首屏请求计数。
 
-MIT 只给代码权利：底本原文属公版，整理、标点与数字化成果归星玖工作室，不随代码许可授予；品牌与界面设计保留所有权利；图标为 Apple SF Symbols（regular 字重）的轮廓，版权归 Apple Inc.，本项目不因 MIT 而对其再许可。第三方组件与上述归属的逐项披露见 [`THIRD-PARTY.md`](./THIRD-PARTY.md)，随包分发的副本为 [`public/THIRD-PARTY.txt`](./public/THIRD-PARTY.txt)。
+| 指标 | 数值 | 说明 |
+| --- | --- | --- |
+| 首屏体积 | 136 KB | 底本正文不随包后，由 6.0 MB 降至 136 KB；`accept` 首屏 gzip 260.0 KB 贴预算 |
+| 首屏 GitHub 请求 | 0 次 | `npm run accept` 检查 |
+| 单测断言 | 1640 项 | `npm test` |
 
-## 声明
+更细的分场景数据与瓶颈分析见 [docs/PERF.md](./docs/PERF.md)。
 
-本项目面向科技史与古籍文献研究，全部输出均为对公版底本的引述与算法复现，**不构成任何建议或决策依据**。
+## 13. 安全与隐私
+
+- 全部计算在浏览器本地完成，输入不上传、不记录、不调用第三方接口。
+- 页面不加载远程脚本；按需取回底本正文仅存内存，不落盘。
+- 数据来源与证据档均记录在仓库内，可逐条核对。
+- 漏洞报告请按 [SECURITY.md](./SECURITY.md) 通过 GitHub Security Advisories 私下提交。
+
+## 14. 兼容性说明
+
+| 对象 | 状态 |
+| --- | --- |
+| 现代浏览器（支持 ES2020+ 与 Service Worker） | 支持 |
+| 可安装 PWA（桌面 / 移动浏览器） | 支持 |
+| 小程序 / uni-app | 不支持（单壳 PWA） |
+| Node.js（仅开发） | ≥ 18 |
+
+不支持的环境：不支持 `localStorage` 或 Service Worker 的古老浏览器；需要原定「单壳 PWA」以外的容器时不属于本项目范围。
+
+## 15. 已知问题与限制
+
+- 三个大体积按需数据集（康熙字典 2.6 MB、观音灵签 149 KB、解梦词库 1.5 MB）不随包，首次用到时需要联网取回；数据未就绪时对应功能给出提示而不报错。
+- 部分门类底本无明文规则，以文献占位或证据档 C/D 标明，不读作确定结论。
+- 阅读器按需从 GitHub 取底本正文；网络不可达时，已取回内容仍在内存与本机运行时缓存中，否则显示离线提示。
+- 更完整的差异与已知问题清单见 [docs/COMPARISON-REPORT.md](./docs/COMPARISON-REPORT.md)。
+
+## 16. 更新日志
+
+见 [CHANGELOG.md](./CHANGELOG.md)；叙述性历史见 [HISTORY.md](./HISTORY.md)。版本号以 `package.json` 为真源，三段纯数字；`1.1.0` 当前版本的内容见变更日志。
+
+## 17. 后续路线图
+
+> 以下为计划项，不构成承诺。
+
+- 继续补齐十二支门类的底本明文与证据档，减少文献占位。
+- 以 `SOURCES.json` 的待核实条目为池，逐条核实并补入算法。
+- 维护回归集与 `accept` 检查项，保持首屏预算。
+
+## 18. 参与贡献
+
+开发环境、提交前检查（`npm test` / `npm run check` / `npm run accept`）、分支与提交规范、PR 要求见 [CONTRIBUTING.md](./CONTRIBUTING.md)；社区行为准则见 [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)；Issue 使用 `.github/ISSUE_TEMPLATE/` 下的模板。
+
+## 19. 版权与许可
+
+Copyright (c) 2024–2026 星玖工作室 Ntarstudio。采用 MIT 许可（SPDX：`MIT`），全文见 [LICENSE](./LICENSE)。全仓库单一许可，不按目录区分；源码、文档、测试与构建脚本统一适用。
+
+MIT 只给代码权利：底本原文属公版，整理、标点与数字化成果归星玖工作室，不随代码许可授予；品牌与界面设计保留所有权利；图标为 Apple SF Symbols（regular 字重）的轮廓，版权归 Apple Inc.，本项目不因 MIT 而对其再许可。
+
+## 20. THIRD-PARTY.md 合规声明
+
+第三方组件、底本来源、图标与商标归属的逐项披露见 [THIRD-PARTY.md](./THIRD-PARTY.md)，随包分发的副本为 [`public/THIRD-PARTY.txt`](./public/THIRD-PARTY.txt)。本项目面向科技史与古籍文献研究，全部输出均为对公版底本的引述与算法复现，**不构成任何建议或决策依据**。
+
+## 相关文件
+
+- [CHANGELOG.md](./CHANGELOG.md) · [HISTORY.md](./HISTORY.md) · [CONTRIBUTING.md](./CONTRIBUTING.md) · [SECURITY.md](./SECURITY.md) · [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
+- [docs/DESIGN.md](./docs/DESIGN.md) · [docs/ACCEPTANCE.md](./docs/ACCEPTANCE.md) · [docs/EVIDENCE-MAP.md](./docs/EVIDENCE-MAP.md) · [docs/PERF.md](./docs/PERF.md) · [docs/DEPLOY.md](./docs/DEPLOY.md)
+- [docs/naming.md](./docs/naming.md) · [docs/release.md](./docs/release.md) · [THIRD-PARTY.md](./THIRD-PARTY.md)

@@ -16,3 +16,6 @@ __MACOSX/
 
 # 云盘上传临时文件
 *\.baiduyun\.uploading\.cfg
+
+# 本地工具状态
+.workbuddy/
