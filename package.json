@@ -25,9 +25,9 @@
   "scripts": {
     "data": "node scripts/build-data.mjs && node scripts/build-docs.mjs",
     "data:graph": "node scripts/extract-graph.mjs",
-    "predev": "node scripts/build-data.mjs",
+    "predev": "node scripts/build-data.mjs && node scripts/build-docs.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/build-data.mjs",
+    "prebuild": "node scripts/build-data.mjs && node scripts/build-docs.mjs",
     "build": "vite build && node scripts/gen-sw.mjs",
     "preview": "vite preview",
     "test": "node tests/run.js",
