@@ -24,7 +24,7 @@
  *   · 三传改由九宗门定初传后取天盘上神（旧代码按阳顺阴逆顺推，非六壬法）；
  *   · 课体修正数组下标误用（旧代码对字符串支名做索引运算）。
  */
-import { STEMS, BRANCHES, GAN_WX_MAP, ZHI_WX_MAP } from '../common/constants.js';
+import { STEMS, BRANCHES, ZHI_WX_MAP } from '../common/constants.js';
 import { STEM_LODGING } from '../six-ren/tables.js';
 import { threeTransmissions as nineMen } from '../six-ren/three-transmissions.js';
 

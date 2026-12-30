@@ -39,10 +39,10 @@
  *   · 文献明载且已核对一致者：洛书飞布轨迹、九星五行与吉凶、三元九运分运（1864 起每 20 年一运）。
  */
 
-import { dayNo, solarToJdn } from '../calendar/julian.js';
-import { daySexagenaryIndex, seasonOf, yearSexagenaryIndex } from '../calendar/sexagenary.js';
+import { dayNo } from '../calendar/julian.js';
+import { daySexagenaryIndex, yearSexagenaryIndex } from '../calendar/sexagenary.js';
 import { solarTermsTable } from '../calendar/solar-terms.js';
-import { BRANCHES, SEXAGENARY } from '../common/constants.js';
+
 
 export const STARS = ['一白', '二黑', '三碧', '四绿', '五黄', '六白', '七赤', '八白', '九紫'];
 export const STAR_META = {

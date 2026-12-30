@@ -1,4 +1,4 @@
-/* 构建期：把 docs/site/ 下的三篇用户文档（手册/FAQ/故障排查）转成静态 HTML 片段，
+/* 构建期：把 docs/site/ 下的四篇用户文档（手册/FAQ/故障排查/性能与离线）转成静态 HTML 片段，
  * 写到 public/docs/。Vite 原样拷进 dist/，gen-sw 自动扫进预缓存——断网也能读，
  * 补上「离线态无正文可读」的缺口（D-03）。
  * 零依赖：只支持本仓库文档用到的最小 markdown 子集（标题、段落、无序/有序列表、表格、粗体、行内代码、链接）。
@@ -26,7 +26,7 @@ function inline(s) {
   return t;
 }
 
-/* 逐块转：标题 / 表格 / 列表 / 段落。够本仓库三篇用。 */
+/* 逐块转：标题 / 表格 / 列表 / 段落。够本仓库四篇用。 */
 function mdToHtml(md) {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   const out = [];
@@ -85,7 +85,7 @@ function mdToHtml(md) {
   return out.join('\n');
 }
 
-/* 三页互切导航 + 返回应用：独立静态页（仿 sources.html 模式），不进 app.js 主包，
+/* 四页互切导航 + 返回应用：独立静态页（仿 sources.html 模式），不进 app.js 主包，
  * 只进 dist/ 被 gen-sw 预缓存 → 断网可读，且首屏体积零成本（守 D-04 预算）。 */
 const PAGES = [['manual', '使用手册'], ['faq', '常见问题'], ['troubleshoot', '故障排查'], ['perf', '性能与离线']];
 
@@ -121,4 +121,4 @@ blockquote{margin:0 0 1.2rem;padding:.4rem 1rem;border-left:2px solid var(--ac);
   writeFileSync(join(OUT, base + '.html'), html, 'utf8');
   n++;
 }
-console.log(`[build-docs] 转 ${n} 篇用户文档 → public/docs/（手册/FAQ/故障排查，进 dist 即被 gen-sw 预缓存）`);
+console.log(`[build-docs] 转 ${n} 篇用户文档 → public/docs/（手册/FAQ/故障排查/性能与离线，进 dist 即被 gen-sw 预缓存）`);

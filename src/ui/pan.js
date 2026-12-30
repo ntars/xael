@@ -12,7 +12,7 @@
  * 环序：由内而外，先《钦定协纪辨方书》所载罗经层名（天池、八卦、三针二十四山、
  *   穿山七十二龙、六十龙、一百二十分金），再《六壬大全》《御定星历考原》所出历算诸环。
  *   底本但言其名、未列其文者（坐山九星、净阴净阳、二十四天星），本盘不妄填其字。
- * 数据：环上文字由 _scratch/pan-gen.mjs 从随包底本机器抽取并当场校验（pan-data.js）；
+ * 数据：环上文字由 scripts/pan-gen.mjs 从随包底本机器抽取并当场校验（pan-data.js）；
  *   黄经、交节时刻、干支、纳音、月将、爻画皆调用内核函数，本文件不自带天文常数。 */
 import { solarToJdn, dayNo, fromDayNo } from '@core/calendar/julian.js';
 import { sunLon } from '@core/calendar/astronomy.js';

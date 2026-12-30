@@ -30,15 +30,15 @@ import { criticalDaysOf } from './critical-days.js';
 function weekdayText(y, m, d) {
   return '星期' + '日一二三四五六'[weekday(y, m, d)];
 }
-import { jianchuOf, jianchuStackOf, JIANCHU_MEANING, JIANCHU_LUCK, JIANCHU_ALIAS, jianchuAliasOf, jianchuAliasesOf, JIANCHU_SOURCE_YIJI } from './twelve-officers.js';
+import { jianchuOf, jianchuStackOf, JIANCHU_MEANING, JIANCHU_LUCK, jianchuAliasOf, jianchuAliasesOf, JIANCHU_SOURCE_YIJI } from './twelve-officers.js';
 import { auspiciousHoursOf } from './auspicious-hours.js';
 import { tianshenOf, TIANSHEN_MEANING } from './day-officers.js';
 import { xiu28Of } from './lunar-mansions.js';
-import { positionOf, xiShenMoodOf } from './directions.js';
+import { positionOf } from './directions.js';
 import { chongshaOf } from './clashes.js';
 import { dayYiJi, dayJiXiongSha } from './activities.js';
-import { godsByRule, RULE_GODS } from './auspicious-rules.js';
-import { STEMS, BRANCHES } from '../common/constants.js';
+import { godsByRule } from './auspicious-rules.js';
+import { BRANCHES } from '../common/constants.js';
 
 /** 黄历日主入口 */
 export function almanacDaily(y, m, d, hour = null) {

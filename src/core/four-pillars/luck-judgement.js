@@ -21,7 +21,7 @@
  *   · 天干只作「兼用」提示，不与地支同权重（原文「在支则弃天干之物」）。
  */
 
-import { STEMS, BRANCHES } from '../common/constants.js';
+import { BRANCHES } from '../common/constants.js';
 import { fourPillarsChart } from './chart.js';
 import { luckCyclesOf } from './luck-cycles.js';
 import { chartPatternsOf } from './patterns.js';

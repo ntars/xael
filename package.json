@@ -23,11 +23,10 @@
     "vite": "^5.4.0"
   },
   "scripts": {
-    "data": "node scripts/build-data.mjs && node scripts/build-docs.mjs",
-    "data:graph": "node scripts/extract-graph.mjs",
-    "predev": "node scripts/build-data.mjs && node scripts/build-docs.mjs",
+    "data": "node scripts/build-data.mjs && node scripts/build-docs.mjs && node scripts/gen-sources.mjs",
+    "predev": "node scripts/build-data.mjs && node scripts/build-docs.mjs && node scripts/gen-sources.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/build-data.mjs && node scripts/build-docs.mjs",
+    "prebuild": "node scripts/build-data.mjs && node scripts/build-docs.mjs && node scripts/gen-sources.mjs",
     "build": "vite build && node scripts/gen-sw.mjs",
     "preview": "vite preview",
     "test": "node tests/run.js",

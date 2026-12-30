@@ -12,9 +12,9 @@
  *   · 与转盘日家并列展示、不合并；原文按语自存疑（门三日过一宫…皆不可解，姑存之）。
  */
 
-import { SEXAGENARY, BRANCHES } from '../common/constants.js';
-import { daySexagenaryIndex, daySexagenary } from '../calendar/sexagenary.js';
-import { solarTermsTable, JIE_ONLY } from '../calendar/solar-terms.js';
+import { SEXAGENARY } from '../common/constants.js';
+import { daySexagenaryIndex } from '../calendar/sexagenary.js';
+import { solarTermsTable } from '../calendar/solar-terms.js';
 
 import { YANG_TERMS } from './terms.js';
 /** 日支定局表（原文「子午日用二局」不分遁式） */

@@ -1,7 +1,7 @@
 /* 构建后执行：扫描 dist/，把每个文件的 sha256 汇成缓存版本号与清单，生成 dist/sw.js。
  * 清单必须来自真实产物：文件名带 Vite 哈希、每次构建都变，写死会让离线版本对不上。 */
 import { createHash } from 'node:crypto';
-import { readdir, readFile, writeFile, stat } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const OUT = path.resolve(import.meta.dirname, '..', 'dist');

@@ -18,12 +18,9 @@ import { daySexagenaryIndex, monthSexagenary } from '../calendar/sexagenary.js';
 import { voidVerdict } from './void.js';
 import { shenDongVerdict, buildTransmitVerdict } from './shen-dong.js';
 import { SEXAGENARY } from '../common/constants.js';
-import {
-  movementPattern, hexagramBody, GUA_INDEX, yaGanZhi, qinOf, shenOf, xunKongOf,
-  ZHI_WX, YONG, ZHI_Z, LIU_QIN_LEI_XIANG, SHEN_XIANG, shenQinXiang, liuQinHuaOf, JIN, TUI, WX_SHENG, WX_KE, LIU_CHONG,
-} from './tables.js';
+import { movementPattern, hexagramBody, GUA_INDEX, yaGanZhi, qinOf, shenOf, xunKongOf, ZHI_WX, YONG, ZHI_Z, LIU_QIN_LEI_XIANG, SHEN_XIANG, shenQinXiang, liuQinHuaOf, JIN, TUI, WX_SHENG, WX_KE, LIU_CHONG } from './tables.js';
 import { gongImageryOf, benMingGuiOf } from './gong-imagery.js';
-import { jianYaoVerdict, luMaGuiRenOf, monthBreakVerdict, qinKeWo, qinSheng, qinShengWo, qinWxOf, suiJinVerdict, xingShaOf, yongAbsentOf } from './classics.js';
+import { jianYaoVerdict, luMaGuiRenOf, monthBreakVerdict, qinKeWo, suiJinVerdict, xingShaOf, yongAbsentOf } from './classics.js';
 
 const BRANCHES = ZHI_Z.join('');
 

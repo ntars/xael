@@ -14,7 +14,7 @@ import { yuanShenPower, jiShenPower } from '../../six-lines/power.js';
 import { plumBlossomChart, qiYingOf } from '../../plum-blossom/chart.js';
 import { hexagramText, yaoText, yongText } from '../../common/zhouyi-data.js';
 import { goldenContextOf, goldenVerdictsOf } from '../../six-lines/golden-chapters.js';
-import { tidy, dot, dotBlock } from './shared.js';
+import { tidy, dot } from './shared.js';
 
 /** 爻符：阳 —，阴 -- */
 const yaoMark = (y) => (y === '阳' ? '—' : '--');

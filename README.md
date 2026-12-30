@@ -14,7 +14,7 @@
 [![GitHub license](https://img.shields.io/github/license/ntars/xael?style=flat-square)](./LICENSE)
 [![JavaScript](https://img.shields.io/badge/javascript-ES2020%2B-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg?style=flat-square&color=6da86a)](#)
-[![Tests](https://img.shields.io/badge/tests-1640%20assertions-blue.svg?style=flat-square)](#)
+[![Tests](https://img.shields.io/badge/tests-1638%20assertions-blue.svg?style=flat-square)](#)
 [![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8.svg?style=flat-square)](#)
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF.svg?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
 
@@ -28,7 +28,7 @@
 | 形态 | 浏览器 PWA（可安装、离线可用），单壳；不含小程序 / uni-app |
 | 许可 | MIT（全仓库单一许可，不按目录区分；品牌与界面归星玖工作室 Ntarstudio） |
 | 运行时依赖 | 零（`package.json` 的 `dependencies` 为空对象，运行时不加载任何 npm 包） |
-| 规模 | 内核 128 个模块约 25,228 行（含自研天文数据表）；共享层 9 个模块约 1,154 行；界面层 13 个模块约 5,546 行；外壳 `app.js` 1,160 行、`app.css` 1,089 行 |
+| 规模 | 内核 128 个模块约 25,212 行（含自研天文数据表）；共享层 1 个模块约 55 行；界面层 13 个模块约 5,536 行；外壳 `app.js` 1,169 行、`app.css` 1,089 行 |
 
 ---
 
@@ -51,7 +51,7 @@
 
 - **21 条实质算法 / 36 项功能**：历法换算、四柱干支、十神、大运、子平格局、神煞、紫微安星 / 四化、奇门时家 / 日家 / 刻家 / 年月 / 飞盘 / 宝鉴、六壬、六爻、梅花、玄空飞星、黄历择吉、太玄、七政、八宅、建除、金口诀、灵棋、相法、命名、五运六气、签占、康熙字典查字、五格剖象、观音灵签、周公解梦词库等，按十二支分组呈现；每条挂证据档（A/B/C/D），`node tools/check-algo.mjs --all` 输出「实质算法 21 条，待反推空壳 0 条」。
 - **康熙字典与姓名学（库外数据，C 档）**：214 部首查字（康熙笔画 / 部外 / 繁体 / 拼音）与五格剖象（天/人/地/外/总、三才生克、81 数理）；词库 102999 字按需加载，不随首屏打包。
-- **511 部底本著录，正文不随包**：每部书著录年代作者、公版依据、篇幅、句读处理；正文留在仓库 `refs-texts/`，阅读器点「查看全书」时按需取回（可中止、不落盘）。首屏因此从 6.0 MB 降到 136 KB。
+- **511 部底本著录，正文不随包**：每部书著录年代作者、公版依据、篇幅、句读处理；正文留在仓库 `refs-texts/`，阅读器点「查看全书」时按需取回（可中止、不落盘）。首屏 JS 因此在懒载后降至约 46 KB（gzip）。
 - **三类查核当场做**：校勘、换算、复原都在浏览器里本地完成，输入不上传、不记录。
 
 ## 4. 核心特性
@@ -61,8 +61,8 @@
 | 零运行时依赖 | `package.json` 的 `dependencies` 为空对象；运行时不加载任何 npm 包 |
 | 不查表、不联网 | 源码与文档中的天文/历算规则复现；`npm run accept` 含首屏 0 次 GitHub 请求检查 |
 | 每项功能可溯源 | 36 项功能均挂证据档，见 [docs/EVIDENCE-MAP.md](./docs/EVIDENCE-MAP.md) |
-| 瘦包首屏 136 KB | 底本正文不随包，按需取回；见 [docs/PERF.md](./docs/PERF.md) |
-| 可安装离线 PWA | 构建期按内容哈希生成 `sw.js`；文档站三页随 SW 预缓存 |
+| 首屏 JS 约 46 KB（gzip） | 内核与盘面懒载、底本正文不随包；见 [docs/PERF.md](./docs/PERF.md) |
+| 可安装离线 PWA | 构建期按内容哈希生成 `sw.js`；文档站四页随 SW 预缓存 |
 
 ## 5. 设计细节与工程取舍
 
@@ -79,7 +79,7 @@
 | 运行时 | 原生 JavaScript（ES2020+），浏览器 | 零运行时 npm 依赖 |
 | 构建 | Vite 5（仅构建期） | `package.json` 的 `devDependencies` 声明 |
 | 开发环境 | Node.js ≥ 18、npm | 见「快速开始」 |
-| 测试 | Node 直跑（`tests/`，无测试框架） | `npm test` 1640 项断言 |
+| 测试 | Node 直跑（`tests/`，无测试框架） | `npm test` 1638 项断言 |
 | 自检与验收 | `tools/preflight.js`、`tools/accept.mjs`、`tools/check-algo.mjs` | `npm run check` 14 项、`npm run accept` 23 项 |
 | PWA | 构建期生成 `sw.js` | `scripts/gen-sw.mjs` |
 
@@ -93,11 +93,11 @@
 git clone https://github.com/ntars/xael.git
 cd xael
 npm install
-npm run data      # 由 refs-texts/ 生成 public/data/（含三个按需数据集）
+npm run data      # 生成 public/data、public/docs、public/sources.html
 npm run build     # 产出静态 dist/ 并生成离线 sw.js
 ```
 
-验证：`npm test`（1640 项断言，0 失败）。升级：`git pull && npm install && npm run build`；卸载：删除克隆目录即可，本产品不写系统级文件。
+验证：`npm test`（1638 项断言，0 失败）。升级：`git pull && npm install && npm run build`；卸载：删除克隆目录即可，本产品不写系统级文件。
 
 部署：将 `dist/` 作为静态站点托管（GitHub Pages 或任意静态托管），保留 Service Worker 与 `manifest` 路由；详细步骤与缓存升级注意事项见 [docs/DEPLOY.md](./docs/DEPLOY.md)。
 
@@ -106,14 +106,14 @@ npm run build     # 产出静态 dist/ 并生成离线 sw.js
 ```sh
 node -v            # 需 ≥ 18
 npm install        # 仅装开发依赖（Vite 等），运行时零依赖
-npm run data       # 由 refs-texts/ 生成 public/data/
+npm run data       # 生成 public/data、public/docs、public/sources.html
 npm run dev        # 本地开发预览
-npm test           # 单测 1640 项断言，0 失败
+npm test           # 单测 1638 项断言，0 失败
 npm run check      # 发布前自检 14 项（版本真源 / 断言数 / 引用 / 读法 / 不变量 / 产物 / 瘦包）
 npm run accept     # 端到端验收 23 项（与单测断言数是两套口径，不可互相替代）
 ```
 
-预期结果：`npm test` 报告 1640 项断言通过；`npm run check` 14 项全部通过；`npm run accept` 23 项全部通过；`node tools/check-algo.mjs --all` 输出「实质算法 21 条，待反推空壳 0 条」。
+预期结果：`npm test` 报告 1638 项断言通过；`npm run check` 14 项全部通过；`npm run accept` 23 项全部通过；`node tools/check-algo.mjs --all` 输出「实质算法 21 条，待反推空壳 0 条」。
 
 ## 9. 配置说明
 
@@ -121,7 +121,7 @@ Xael 没有独立配置文件，也没有环境变量依赖。运行期状态保
 
 | 项 | 位置 | 作用 |
 | --- | --- | --- |
-| 显示偏好与设置 | 浏览器 `localStorage` | 记住上次选择与界面设置；不上传 |
+| 显示偏好与设置 | 浏览器 `localStorage` | 记住主题偏好；不上传 |
 | 离线缓存 | Service Worker Cache Storage | 预缓存应用壳与文档站；三个按需数据集首次用到时写入运行时缓存 |
 | 构建期数据 | `public/data/` | 由 `npm run data` 从 `refs-texts/` 生成，目录被忽略、不手改 |
 
@@ -133,6 +133,8 @@ refs-texts/*.md  ──(scripts/build-data.mjs)──▶  public/data/books.json
                                               public/data/reverse.json   （底本⇄功能反查）
                                               public/data/evidence.json  （出处证据表）
                                               public/data/{kangxi,guanyin100,dreams}.json（按需数据集）
+docs/site/*.md   ──(scripts/build-docs.mjs)──▶  public/docs/{manual,faq,troubleshoot,perf}.html
+SOURCES.json     ──(scripts/gen-sources.mjs)─▶  public/sources.html
 ```
 
 正文**不进 `public/`**：`build-data.mjs` 只在构建期把单书正文写到 `.work/books/` 供工具自用，运行期由阅读器按需向 GitHub 取。
@@ -144,7 +146,7 @@ refs-texts/*.md  ──(scripts/build-data.mjs)──▶  public/data/books.json
 | 模块 / 入口 | 职责 |
 | --- | --- |
 | `src/core/` | 算法内核（纯逻辑，不访问 DOM），按门类分目录 |
-| `src/shared/` | 共享层（存储 / 设置 / 导出 / 会话） |
+| `src/shared/` | 共享层（版本号与主题偏好设置） |
 | `src/ui/` | 界面模块（盘面、仪表、图标、PWA 等） |
 | `src/app.js`、`src/app.css` | 外壳与样式 |
 | `scripts/build-data.mjs` | 底本 → `public/data/` 数据管线 |
@@ -159,10 +161,10 @@ refs-texts/*.md  ──(scripts/build-data.mjs)──▶  public/data/books.json
 
 ```text
 index.html              入口
-vite.config.js          构建配置（@core / @shared 别名）
+vite.config.js          构建配置（@core 别名）
 src/
   core/                 算法内核（纯逻辑，不认识 DOM）
-  shared/                共享层（存储 / 设置 / 导出 / 会话）
+  shared/                共享层（版本号与主题偏好设置）
   app.js  app.css        外壳
   ui/                    界面模块（盘面、仪表、图标、PWA 等）
 public/                 静态资源（data / icons / manifest.json / THIRD-PARTY.txt / offline.html / 404.html）
@@ -180,9 +182,9 @@ docs/                   设计 / 校勘 / 证据等文档
 
 | 指标 | 数值 | 说明 |
 | --- | --- | --- |
-| 首屏体积 | 136 KB | 底本正文不随包后，由 6.0 MB 降至 136 KB；`accept` 首屏 gzip 260.0 KB 贴预算 |
+| 首屏 JS gzip | 约 46 KB | 懒载拆分后，`npm run accept` 在 260 KB 预算内 |
 | 首屏 GitHub 请求 | 0 次 | `npm run accept` 检查 |
-| 单测断言 | 1640 项 | `npm test` |
+| 单测断言 | 1638 项 | `npm test` |
 
 更细的分场景数据与瓶颈分析见 [docs/PERF.md](./docs/PERF.md)。
 

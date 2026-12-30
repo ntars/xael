@@ -1,5 +1,5 @@
 /* PWA 外壳：注册离线 SW，并把「可安装 / 已缓存 / 有新版本」三态如实报给界面。
- * 计算与数据本来就全在本地包内，SW 只是让首屏与 22 部底本断网可开；不新增任何第三方请求。 */
+ * 计算与数据本来就全在本地包内，SW 只是让随包数据与文档页断网可开；不新增任何第三方请求。 */
 
 const HINT_OFF = 'xael.ios-hint-off';
 const LEGACY_GUARD = 'xael.legacy-cleaned';

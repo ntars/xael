@@ -199,16 +199,6 @@ export function normText(blocks) {
   return s;
 }
 
-/* 规范化偏移 → 原始偏移（先定位块，再跳过该行行首缩进） */
-export function normToRaw(blocks, n) {
-  let acc = 0;
-  for (const b of blocks) {
-    if (n <= acc + b.text.length) return b.start + b.lead + (n - acc);
-    acc += b.text.length + 1;
-  }
-  return null;
-}
-
 /* 原始区间 [s,e) 落在某块内的那一段，按同一套规则规范化，用于精确高亮 */
 function pieceOf(b, s, e) {
   const from = Math.max(s - b.start - b.lead, 0);

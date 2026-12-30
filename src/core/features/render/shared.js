@@ -27,12 +27,6 @@ export const ZHI12 = ZHI;
 /** 九宫展示序（洛书地理顺时针：坎一 艮八 震三 巽四 离九 坤二 兑七 乾六） */
 export const GONG8 = [1, 8, 3, 4, 9, 2, 7, 6];
 
-/** 星期几（中文） */
-export function weekdayOf(y, m, d) {
-  return ['日', '一', '二', '三', '四', '五', '六'][new Date(y, m - 1, d).getDay()];
-}
-
-/** 把一段话里的「；」换成「，」，句末多个句号并一个 —— 切段护栏 */
 /** 数组按句连写（用于「口径」这类分行声明的字段）：['甲。','乙。'] → '甲。乙。' */
 export function joinClauses(v) {
   if (!Array.isArray(v)) return String(v == null ? '' : v);
@@ -47,11 +41,6 @@ export function tidy(s) {
     .replace(/，{2,}/g, '，')
     .replace(/^，+|，+$/g, '')
     .replace(/。{2,}/g, '。');
-}
-
-/** 九宫盘（{宫号: 值}）→「宫1X 宫8Y …」 */
-export function gongLine(pan, order = GONG8) {
-  return order.map((p) => '宫' + p + (pan[p] == null ? '—' : pan[p])).join(' ');
 }
 
 /** 九宫九星名的中文数字星号 */
@@ -74,11 +63,4 @@ export function zhGender(ent) {
 export function dot(v) {
   const t = String(v == null ? '' : v).replace(/。+$/, '').trim();
   return t ? t + '。' : '';
-}
-
-/** 段落整体收尾：内部已有句号不动，末尾补一个 */
-export function dotBlock(v) {
-  const t = String(v == null ? '' : v).trim();
-  if (!t) return '';
-  return /[。！？）]$/.test(t) ? t : t + '。';
 }

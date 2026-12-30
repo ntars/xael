@@ -15,7 +15,7 @@
  */
 
 import { STEMS, BRANCHES, SEXAGENARY } from '../common/constants.js';
-import { chongOf, yimaOf } from './tables.js';
+import { chongOf } from './tables.js';
 
 /** 旬空（空亡）：六甲旬首后两位地支，值 = 支序对 */
 const XUNKONG = {

@@ -32,7 +32,7 @@ MIT 只给代码权利，不给商标权。
 
 运行时第三方依赖：无（零依赖）。
 
-  全部 25,228 行内核源码（128 个 .js 文件，另有 3 个按需 JSON 数据集，见下）+ 共享层与 Web 外壳均为纯 JavaScript，
+  全部 25,212 行内核源码（128 个 .js 文件，另有 3 个按需 JSON 数据集，见下）+ 共享层与 Web 外壳均为纯 JavaScript，
   仅依赖 ECMAScript 2015+ 语言标准与各端自身运行时，
   不引入任何 npm 包、任何字体、任何图标库、任何网络 API。
 
@@ -111,24 +111,24 @@ MIT 只给代码权利，不给商标权。
     自行录入，非第三方数据集拷贝。
   · 术数流派口径（docs/CALIBER-NOTES.md）依据公开出版的传统文献与主流
     流派共识整理，口径选择已在文档中逐条注明。
-  · refs-texts/ 目录收录 18 部公版古籍原书全文（明清及以前传本；民国著作
-    须作者已过著作权保护期），电子底本来自殆知阁电子文本（GitHub
-    daizhigev20，易藏/术数），收录时仅统一换行、删行尾空格、压缩连续空行，
-    文字一字未动；校对状态为「未精校」，对外引用前请核对影印本。该目录
-    仅供仓库内查证，不进网页发布包。
+  · refs-texts/ 目录收录 511 部公版古籍与术数文献（明清及以前传本为主；民国著作
+    须作者已过著作权保护期），电子底本主要来自殆知阁电子文本（GitHub
+    daizhigev20，易藏/术数）及维基文库等公开来源，收录时仅统一换行、删行尾空格、
+    压缩连续空行或按 front-matter 著录重排；校对状态为「未精校」，对外引用前
+    请核对影印本。该目录仅供仓库内查证，正文不进网页发布包。
 
 ================================================================================
 三、本项目自有文件
 ================================================================================
 
   · src/core/ 下全部内核模块（calendar / almanac / four-pillars / purple-star / mystic-gates /
-    six-ren / six-lines / plum-blossom / geomancy / common / features，共 128 个 .js 文件 25,228 行；另有 kangxi / guanyin / dreams 三份按需 JSON 数据集）
-  · src/shared/ 共享层（共 9 个文件 1,154 行）
-  · src/shells/ Web 外壳（pwa）
-  · tests/ 全部测试（calendar.test.js / core.test.js / run.js）
-  · tools/ 构建与自检脚本（build-web.js / build-site.js / preflight.js）
-  · docs/ 全部文档（CALIBER-NOTES.md / DEPLOY.md）
-  · README.md / README_EN.md / 本文件
+    six-ren / six-lines / plum-blossom / geomancy / common / features，共 128 个 .js 文件 25,212 行；另有 kangxi / guanyin / dreams 三份按需 JSON 数据集）
+  · src/shared/ 共享层（1 个文件 55 行：版本与主题偏好设置）
+  · src/ui/ 界面模块与 src/app.js、src/app.css（浏览器 PWA 外壳）
+  · scripts/ 数据管线（build-data / build-docs / gen-sources / gen-sw / pan-gen）
+  · tests/ 全部测试（Node 直跑，零依赖）
+  · tools/ 自检与底本重排工具（preflight / accept / check-* / audit-invariants / retype*）
+  · docs/ 全部文档；README.md / 本文件
 
 ================================================================================
 四、再分发要求
@@ -141,5 +141,5 @@ MIT 只给代码权利，不给商标权。
 
 ================================================================================
 
-本文件最后核对：2026-10-28（1.0.0 收口 + AI 接入 + 文献入仓）
-核对范围：src/ 全部源文件的外部依赖扫描（确认零第三方内嵌）、tests/ 运行环境、节假日数据来源、算法思想参考项目声明。
+本文件最后核对：2026-12-31（1.1.0 源码清理）
+核对范围：src/ 全部源文件的外部依赖扫描（确认零第三方内嵌）、tests/ 运行环境、节假日数据来源、算法思想参考项目与数据来源声明。

@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 /**
- * workbench/scripts/build-data.mjs —— 文献⇄算法数据管线（正式版）
+ * scripts/build-data.mjs —— 文献⇄算法数据管线（正式版）
  *
- * 产出 workbench/data/ 下前端可直接消费的静态数据：
+ * 产出 public/data/ 下前端可直接消费的静态数据：
  *   books.json         书目：id/书名/文件名/仓库路径/元信息/正文大小
  *   .work/books/<id>.txt  单书正文（仅构建期工具自用，不进 public、不随包发布，§28）
  *   graph.json         每个功能的出处边 → 原文 excerpt + 正文内偏移（可锚点跳转）
- *   evidence.json      证据强度 A/B/C + 不确定项（读 EVIDENCE-MAP.md，按短名对齐）
+ *   reverse.json       底本 → 引用它的功能反查
+ *   evidence.json      证据强度 A/B/C/D + 不确定项（读 EVIDENCE-MAP.md，按短名对齐）
+ *   kangxi.json / guanyin100.json / dreams.json  三份按需数据集（前端 fetch，不进首屏包）
  *
  * 归一/异体/简称逻辑与 tools/check-cites 一致，保证「图谱命中的篇名 == 校验器认的篇名」。
  * 只读：不改内核、不改底本。断语分类不在这里做（那是前端呈现层的事）。

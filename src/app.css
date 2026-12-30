@@ -388,7 +388,7 @@ input::placeholder,textarea::placeholder{color:var(--fg-3);opacity:1}
 .reg-row .ri a i{font-style:normal;font-family:var(--f-ui);font-size:11px;color:var(--fg-3);margin-left:.25em;vertical-align:.12em}
 
 /* ============ 底本长廊 ============ */
-/* 22 部一次排尽：书脊排成一面墙，不靠横滚找剩下的那几册。
+/* 全库书脊排成一面墙，不靠横滚找剩下的那几册。
    栏宽只定下限，多余的分给各脊；题名长过一脊之高者自行分栏，不裁字。 */
 .spines{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));
   gap:var(--s3) var(--s2)}

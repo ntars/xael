@@ -24,14 +24,12 @@
  *   凡「库内文献未载」之处一律标注，不称「据原书」。
  */
 
-import { STEMS, BRANCHES, SEXAGENARY, nayinOf, wuHuDun } from '../common/constants.js';
+import { STEMS, SEXAGENARY, nayinOf, wuHuDun } from '../common/constants.js';
 import { ZHI } from '../common/constants.js';
 import { PALACES_12, MAIN_STARS_14 } from './data/order.js';
-import { BRIGHTNESS, LEVEL_NORM, BRIGHT_SOURCE } from './data/brightness.js';
+import { BRIGHTNESS } from './data/brightness.js';
 import { flowStarsOf, yangTuoDieBing } from './data/flow-stars.js';
-import {
-  lunarYearGzIndex, hourBranchIndex, solarToLunarSafe,
-} from './tables.js';
+import { lunarYearGzIndex, hourBranchIndex, solarToLunarSafe } from './tables.js';
 
 /** 十二宫名（自命宫起逆布） */
 export const PALACES = PALACES_12;

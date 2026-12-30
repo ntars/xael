@@ -8,7 +8,7 @@
  * 输出口径：年表 = 该公历年内的 24 个节气日（北京日期）。
  */
 
-import { qiAccurate, jdeToBeijing } from './astronomy.js';
+import { qiAccurate } from './astronomy.js';
 import { solarToJdn, jdnToSolar } from './julian.js';
 
 

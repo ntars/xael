@@ -21,7 +21,7 @@
  *   · 未给本命时年命判整块不出，不默认任何本命。
  */
 
-import { ZHI_WX, WX_KE, WX_SHENG, ZHI_Z } from './tables.js';
+import { ZHI_WX, WX_KE, WX_SHENG } from './tables.js';
 
 /** 八宫类象：照录《增删卜易》原文用语，不做现代意译 */
 export const GONG_IMAGERY = {

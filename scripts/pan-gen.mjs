@@ -15,7 +15,7 @@ import { purpleStarChart } from '../../src/core/purple-star/chart.js';
 import { COMMAND_TABLE, COMMAND_NOTES } from '../../src/core/four-pillars/month-command.js';
 import { quge } from '../../src/core/four-pillars/patterns.js';
 /* 第二十四盘另取内核历日之表：排月、节气与日序，实测之数以当场生成，不人工填数。 */
-import { lunarYearStructure, leapMonth } from '../../src/core/calendar/lunisolar.js';
+import { lunarYearStructure } from '../../src/core/calendar/lunisolar.js';
 import { solarTermsTable, QI_ONLY } from '../../src/core/calendar/solar-terms.js';
 import { dayNo, fromDayNo } from '../../src/core/calendar/julian.js';
 /* 第二十五盘另取内核毕法赋之目录：一百法之名、次、卷次与判定之条，与底本两通条头当场相校。 */

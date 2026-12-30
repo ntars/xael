@@ -15,14 +15,8 @@
  * 所有数值随结果一起输出「推算依据」，不做断言式吉凶判断。
  */
 
-import {
-  STEMS, BRANCHES, CANGGAN, NAYIN, SEXAGENARY, nayinOf, xunkongOf,
-  shiShen, cs12Of, taiyuanOf, SEXAGENARY as GZ,
-} from '../common/constants.js';
-import {
-  daySexagenary, daySexagenaryIndex, yearSexagenaryIndex, monthSexagenary, hourSexagenary,
-  effectiveDay, hourBranchIndex, zodiacSign,
-} from '../calendar/sexagenary.js';
+import { STEMS, BRANCHES, CANGGAN, SEXAGENARY, nayinOf, xunkongOf, shiShen, cs12Of, taiyuanOf } from '../common/constants.js';
+import { daySexagenary, daySexagenaryIndex, yearSexagenaryIndex, monthSexagenary, hourSexagenary, effectiveDay, hourBranchIndex, zodiacSign } from '../calendar/sexagenary.js';
 import { solarToLunisolar, LUNAR_MONTH_NAMES, LUNAR_DAY_NAMES } from '../calendar/lunisolar.js';
 import { monthCommandOf } from './month-command.js';
 

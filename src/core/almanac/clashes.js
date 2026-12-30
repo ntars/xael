@@ -17,7 +17,7 @@
  */
 
 import { daySexagenaryIndex } from '../calendar/sexagenary.js';
-import { STEMS, BRANCHES, SEXAGENARY } from '../common/constants.js';
+import { STEMS, BRANCHES } from '../common/constants.js';
 
 /** 煞方：按日支三合局 */
 const SHA = { 申: '南', 子: '南', 辰: '南', 寅: '北', 午: '北', 戌: '北', 巳: '东', 酉: '东', 丑: '东', 亥: '西', 卯: '西', 未: '西' };

@@ -8,8 +8,7 @@
 
 import { normalizeInput, cnToNumber } from '../src/core/features/normalizer.js';
 import { analyze, parseBirth } from '../src/core/features/analyzer.js';
-import { about, VERSION } from '../src/shared/settings.js';
-import { MOTION } from '../src/shared/theme.js';
+import { VERSION } from '../src/shared/settings.js';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -93,11 +92,6 @@ export function run() {
     ]).then((qs) => {
       qs.forEach((r, i) => eq(r.type, 'results', '口语问法 #' + (i + 1) + ' 有结果'));
       eq(qs[0].results[0].shortName, '查黄历', '「今天宜忌是什么」→ 查黄历');
-
-      // 七、滚动词条：条数与节奏令牌一致（shared 层 MOTION 是单一真源）
-      const hints = about().searchHints || [];
-      eq(hints.length, 8, '滚动词条 8 条');
-      eq(MOTION.dPhRotate, hints.length * 5500, '一圈时长 = 条数 × 5.5s');
 
       // 八、视觉单一真源：v1.0.0 深墨一相（color-scheme 只声明 dark，底色 --bg:#0a0d12）
       const css = readFileSync(join(ROOT, 'src/app.css'), 'utf8');

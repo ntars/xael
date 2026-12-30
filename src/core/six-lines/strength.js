@@ -33,10 +33,7 @@
  *   · 六亲生克链（京房纳甲）：原神=生用神者，忌神=克用神者，仇神=克原神者。
  */
 
-import {
-  ZHI_Z, ZHI_WX, WX_SHENG as SHENG, WX_KE as KE, wxShengWo as shengWo, wxKeWo as keWo,
-  GUA_INDEX, qinOf, qinWx, qinOfWx, JIN, TUI,
-} from './tables.js';
+import { ZHI_Z, ZHI_WX, WX_SHENG as SHENG, WX_KE as KE, wxShengWo as shengWo, wxKeWo as keWo, GUA_INDEX, qinOfWx, JIN, TUI } from './tables.js';
 import { sixLinesCast, YONG, hiddenVerdict } from './cast.js';
 import { voidVerdict } from './void.js';
 

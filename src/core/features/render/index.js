@@ -13,16 +13,10 @@
 
 import { fourPillarsText, luckCyclesText, chartPatternsText, symbolicStarsText } from './four-pillars.js';
 import { purpleStarText, transformationsText } from './purple-star.js';
-import {
-  mysticGatesHourText, mysticGatesDayText, mysticGatesQuarterText, mysticGatesMirrorText, mysticGatesYearMonthText,
-  mysticGatesFlyingText, mysticGatesPatternsText, sixRenText, sixRenBifaText,
-} from './mystic-gates.js';
+import { mysticGatesHourText, mysticGatesDayText, mysticGatesQuarterText, mysticGatesMirrorText, mysticGatesYearMonthText, mysticGatesFlyingText, mysticGatesPatternsText, sixRenText, sixRenBifaText } from './mystic-gates.js';
 import { sixLinesText, sixLinesStrengthText, plumBlossomText } from './six-lines.js';
 import { flyingStarsText, eightMansionsText, almanacText, lunisolarConvertText } from './geomancy.js';
-import {
-  taixuanText, astrologyCnText, fengshuiText, jianchuText, jinkoujueText, dreamsText,
-  lingqiText, xiangsText, namingText, miscText, divinationSlipsText,
-} from './independent.js';
+import { taixuanText, astrologyCnText, fengshuiText, jianchuText, jinkoujueText, dreamsText, lingqiText, xiangsText, namingText, miscText, divinationSlipsText } from './independent.js';
 import { kangxiText, wugeText } from './kangxi.js';
 import { guanyinText } from './guanyin.js';
 

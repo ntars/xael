@@ -8,7 +8,7 @@
  */
 
 import { daySexagenaryIndex, monthBranchIndex } from '../calendar/sexagenary.js';
-import { BRANCHES } from '../common/constants.js';
+
 
 export const JIANCHU_NAMES = ['建', '除', '满', '平', '定', '执', '破', '危', '成', '收', '开', '闭'];
 

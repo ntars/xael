@@ -53,16 +53,6 @@ export const ICON = {
   compass: SF["location.north.circle"],
 };
 
-export const GLYPH = {
-  study: SF["house"],
-  library: SF["books.vertical"],
-  reader: SF["book.closed"],
-  algo: SF["sum"],
-  calendar: SF["calendar"],
-  evidence: SF["checkmark.seal"],
-  about: SF["info.circle"],
-};
-
 /** SF symbol → 内联 SVG 标记（fill=currentColor，尺寸由 width/height 定，不改字重） */
 export function ic(node, { size = 20, cls = '', label = '' } = {}) {
   if (!node) return '';

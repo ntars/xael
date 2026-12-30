@@ -16,10 +16,8 @@
  *   · 四课 { 位, 上, isGan? } 里的 位/上 都是支序号（0..11），不是数组下标
  */
 
-import {
-  GAN_WX, ZHI_WX, STEM_LODGING, xingTarget, isZiXing, chongOf, overcomes, overcomeBy, yimaOf,
-} from './tables.js';
-import { STEMS, BRANCHES } from '../common/constants.js';
+import { GAN_WX, ZHI_WX, STEM_LODGING, xingTarget, isZiXing, chongOf, overcomes, yimaOf } from './tables.js';
+import { STEMS } from '../common/constants.js';
 
 /** 日干序 → 汉字（别责要用合干） */
 const GAN_Z = STEMS.map((g) => g.z);

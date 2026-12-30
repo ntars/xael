@@ -9,7 +9,7 @@ import { solarTermsTable } from '@core/calendar/solar-terms.js';
 import { daySexagenary, yearSexagenary, monthSexagenary, zodiacSign } from '@core/calendar/sexagenary.js';
 import { solarToLunisolar } from '@core/calendar/lunisolar.js';
 import { ic, ICON } from './ui/icons.js';
-import { layoutBlocks, normText, normToRaw, blocksHtml } from './ui/segments.js';
+import { layoutBlocks, normText, blocksHtml } from './ui/segments.js';
 import { trace, centerOf, landOf } from './ui/trace.js';
 import { mountDial } from './ui/dial.js';
 import { roving } from './ui/roving.js';
@@ -454,7 +454,7 @@ function renderHome() {
       <ul class="mt-6 src-list">
         <li><span class="sk">算法内核与底本</span><span>本人的开源项目 <a href="https://github.com/ntars/xael" target="_blank" rel="noreferrer">ntars/xael</a>（玄玖灵犀），先于本界面发布于 GitHub，全仓库单一 MIT 许可：再分发须保留版权声明与许可全文，修改版不得以原品牌名义发布。底本原文属公有领域并存于 GitHub 仓库，校勘、标点与数字化成果归星玖工作室，不随代码许可授予。界面不含任何第三方运行时依赖；精密朔气与通书神煞两组数据表按 MIT 收录，其版权与许可原文、许可与归属全文均见随包分发的 <a href="THIRD-PARTY.txt" target="_blank" rel="noreferrer">THIRD-PARTY</a>。</span></li>
         <li><span class="sk">界面与数据管线</span><span>以 Qoder 全新重建的研究界面与数据管线：引用图谱提取、篇名到原文偏移的锚定、证据分级对齐、算法复现台、底本阅读器与封面历算仪表。</span></li>
-        <li><span class="sk">开发与部署</span><span>底本统一重排、数据管线、界面、动效与验证门禁均在 Qoder 中逐轮完成，公网地址由 Qoder Sites 发布；每一轮先在浏览器门禁上过一遍措辞、配色、盘面几何、可达性与实时性，再行发布。开发记录与提交历史保存在本地仓库，可随源码提供。</span></li>
+        <li><span class="sk">开发与部署</span><span>底本统一重排、数据管线、界面、动效与验证门禁逐轮完成，公网地址由静态托管发布；每一轮先在浏览器门禁上过一遍措辞、配色、盘面几何、可达性与实时性，再行发布。</span></li>
         <li><span class="sk">文献底本</span><span>公版电子文本（来源逐部著录），未精校；书中一切古法断语均为古典文本原样引述，属历史文化现象的研究对象。</span></li>
         <li><span class="sk">标识与署名</span><span>Xael 矢量标识与英文名属星玖工作室；界面只深墨一相、着色只用黑白灰，正文对比度按 WCAG 校准。</span></li>
         <li><span class="sk">免责</span><span>本站内容仅供学术研究、文化遗产与科技史参考，不构成任何建议或决策依据。</span></li>

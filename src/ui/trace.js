@@ -77,11 +77,3 @@ export function trace(from, to, { onLand } = {}) {
   };
   return true;
 }
-
-
-/** 元素到元素；任一端不在屏幕上（已被路由换掉、或在视口外）就不画，跳转照常。 */
-export function traceEls(fromEl, toEl, opts = {}) {
-  if (!fromEl || !toEl) { if (opts.onLand) opts.onLand(); return false; }
-  const a = centerOf(fromEl), b = opts.land === 'center' ? centerOf(toEl) : landOf(toEl);
-  return trace(a, b, opts);
-}

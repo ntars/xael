@@ -36,10 +36,7 @@
  * 数据：无第三方依赖，全部常数来自 common/constants.js 与 hour-chart.js（单一真源）。
  */
 
-import {
-  CLOCK, STAR_HOME, STAR_RING, GATE_RING, GODS, TEN_DAY_LEADER,
-  diPan, firstXunshou, findHome, homeOf, rotateRingIn, arrangeGodsIn,
-} from './hour-chart.js';
+import { STAR_HOME, STAR_RING, GATE_RING, TEN_DAY_LEADER, diPan, firstXunshou, findHome, homeOf, rotateRingIn, arrangeGodsIn } from './hour-chart.js';
 import { SEXAGENARY } from '../common/constants.js';
 import { yearSexagenary, monthSexagenary } from '../calendar/sexagenary.js';
 import { solarTermsTable } from '../calendar/solar-terms.js';
