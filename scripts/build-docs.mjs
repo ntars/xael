@@ -88,7 +88,6 @@ function mdToHtml(md) {
 /* 三页互切导航 + 返回应用：独立静态页（仿 sources.html 模式），不进 app.js 主包，
  * 只进 dist/ 被 gen-sw 预缓存 → 断网可读，且首屏体积零成本（守 D-04 预算）。 */
 const PAGES = [['manual', '使用手册'], ['faq', '常见问题'], ['troubleshoot', '故障排查'], ['perf', '性能与离线']];
-const backHref = (cur) => cur === 'manual' ? './' : `./docs/${cur}.html`;
 
 let n = 0;
 for (const f of readdirSync(SRC).filter((f) => f.endsWith('.md'))) {
@@ -97,7 +96,7 @@ for (const f of readdirSync(SRC).filter((f) => f.endsWith('.md'))) {
   const title = (md.match(/^#\s+(.*)$/m) || [ '', base ])[1].trim();
   const nav = PAGES.map(([k, label]) => {
     const on = k === base;
-    return `<a href="./docs/${k}.html" class="t${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
+    return `<a href="./${k}.html" class="t${on ? ' on' : ''}"${on ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
   }).join('');
   const html = `<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · 夜刻</title>
 <style>
@@ -116,7 +115,7 @@ ul,ol{padding-left:1.4rem;margin:0 0 1rem}li{margin:.3rem 0}.tbl-wrap{overflow-x
 table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border:1px solid var(--ln);padding:.5rem .7rem;text-align:left}th{background:#10141b;font-weight:600}
 blockquote{margin:0 0 1.2rem;padding:.4rem 1rem;border-left:2px solid var(--ac);color:var(--mut);font-size:.95rem}
 </style></head><body>
-<nav class="top"><a class="back" href="./">← 返回应用</a><div class="tabs">${nav}</div></nav>
+<nav class="top"><a class="back" href="../">← 返回应用</a><div class="tabs">${nav}</div></nav>
 <div class="wrap"><article>${mdToHtml(md)}</article></div>
 </body></html>`;
   writeFileSync(join(OUT, base + '.html'), html, 'utf8');
