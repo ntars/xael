@@ -199,6 +199,7 @@ for (const id in reverse) {
 /* 书目 JSON + 单书正文文件
  * 篇幅口径只有一种，就按一种命名：chars 是正文字数，空白与标点都不计——重排版里的标点是整理者补的，算进古籍字数等于本工作台给自己加分量。
  * 界面若把这一串除以 1024 再说成「千字」或「兆字节」，读到的就是凭空多出来的量纲。 */
+mkdirSync(OUT, { recursive: true });
 const booksOut = books.map((b) => ({
   id: b.id, title: b.title, file: b.file, repoPath: 'refs-texts/' + b.file, meta: b.meta,
   chars: [...b.body].filter((ch) => !PUNCT.test(ch)).length,
