@@ -248,14 +248,8 @@ export const FEATURES = [
   },
 ];
 
-/** 常用性排序（介绍页与多命中并列时的先后） */
-export const COMMON_ORDER = [
-  'four-pillars', 'purple-star', 'mystic-gates-hour', 'six-lines', 'plum-blossom', 'flying-stars', 'eight-mansions', 'luck-cycles',
-  'chart-patterns', 'symbolic-stars', 'transformations', 'mystic-gates-day', 'mystic-gates-quarter', 'mystic-gates-mirror',
-  'mystic-gates-year-month', 'mystic-gates-flying', 'mystic-gates-patterns', 'six-ren', 'six-ren-bifa', 'six-lines-strength',
-  'almanac', 'lunisolar-convert',
-  'dreams', 'divination-slips', 'kangxi', 'wuge', 'guanyin',
-];
+import { COMMON_ORDER } from './order.js';
+export { COMMON_ORDER } from './order.js';
 
 /** 通用动词：只靠这些词命中时不算实质命中 */
 export const GENERIC_TRIGGERS = ['排盘', '排', '查', '看', '解'];

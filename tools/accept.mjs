@@ -118,7 +118,11 @@ async function main() {
       const gateOK = /从 GitHub 载入/.test(pane) && /查看全书/.test(pane);
       record('阅读面未点不取正文', gateOK && ghReqs.length === before, gateOK ? '见「从 GitHub 载入」' : pane.slice(0, 30));
       await page.click('#gate-load').catch(() => {});
-      await wait(2500);
+      await page.waitForFunction(() => {
+        const p = document.getElementById('pane');
+        return p && p.innerText.length > 800;
+      }, { timeout: 15000 }).catch(() => {});
+      await wait(300);
       record('点击后向 GitHub 取件', ghReqs.length > before, (ghReqs.length - before) + ' 次');
       /* 正文落地：载入完成后同页铺开正文，不再停在载入话术上。 */
       const after = await page.evaluate(() => (document.getElementById('pane') || {}).innerText || '');

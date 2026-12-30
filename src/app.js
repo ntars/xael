@@ -15,6 +15,7 @@ import { mountDial } from './ui/dial.js';
 import { roving } from './ui/roving.js';
 import { BOARD_TOTAL, PLATE_TOTAL } from './ui/board-meta.js';
 import { initPwa, cleanLegacyOrigin } from './ui/pwa.js';
+import { COMMON_ORDER } from '@core/features/order.js';
 
 const D = { graph: [], books: [], reverse: {}, evidence: [], byKey: {}, byId: {}, shortToKey: {} };
 const view = document.getElementById('view');
@@ -64,7 +65,74 @@ const QUERY_FIELDS = {
   'guanyin': { label: '签号（1–100）或签文关键词（例：第12签 / 姻缘 / 钟离成道）', chip: '签号或关键词' },
   'dreams': { label: '梦境关键词（例：蛇；留空则看梦占四法）', chip: '梦境关键词' },
 };
-const labelOf = (f) => NEUTRAL[f.key] || neutralize(f.shortName);
+/* 括号里的白话注解：只解释「这条规则能算什么」，不改学术名称 */
+const PLAIN = {
+  'four-pillars': '排八字，看年月日时四柱',
+  'purple-star': '排紫微命盘十二宫',
+  'mystic-gates-hour': '按时辰排奇门盘',
+  'six-lines': '起六爻卦并装干支',
+  'plum-blossom': '起梅花易数卦',
+  'flying-stars': '排九宫紫白飞星',
+  'eight-mansions': '查八宅命卦游年',
+  'luck-cycles': '排八字大运与起运',
+  'chart-patterns': '按八字定格局喜用',
+  'symbolic-stars': '查八字神煞',
+  'transformations': '查紫微生年四化',
+  'mystic-gates-day': '按日期排奇门盘',
+  'mystic-gates-quarter': '按刻排奇门盘',
+  'mystic-gates-mirror': '按日干起日奇门',
+  'mystic-gates-year-month': '按年月排奇门盘',
+  'mystic-gates-flying': '飞宫法奇门盘',
+  'mystic-gates-patterns': '查奇门吉格凶格',
+  'six-ren': '排大六壬四课三传',
+  'six-ren-bifa': '查六壬毕法赋条目',
+  'six-lines-strength': '看六爻用神旺衰',
+  'almanac': '查当天宜忌与值神',
+  'lunisolar-convert': '公历农历互查与节气',
+  'taixuan': '按历元起太玄卦辞',
+  'astrology-cn': '日月五星位置与周期',
+  'fengshui': '查命卦与宅内方位',
+  'jianchu': '查黄道日与十二值神',
+  'jinkoujue': '起金口诀四位课',
+  'dreams': '解梦、查梦境词库',
+  'lingqi': '起灵棋卦看爻辞',
+  'xiangs': '五官五行与相法条目',
+  'naming': '起名用字方位与五行',
+  'misc': '五运六气与司天在泉',
+  'divination-slips': '报字起数抽签解签',
+  'kangxi': '查笔画、部首与拼音',
+  'wuge': '按姓名笔画看五格数理',
+  'guanyin': '查观音签诗与解曰',
+  'shushu': '术数书目分类索引',
+};
+const baseLabelOf = (f) => NEUTRAL[f.key] || neutralize(f.shortName);
+const labelOf = (f) => {
+  const base = baseLabelOf(f);
+  const plain = PLAIN[f.key];
+  return plain ? `${base}（${plain}）` : base;
+};
+
+/* ---- 排序：常用性 / A–Z（中文按拼音） ---- */
+const SORT_TEXT = { common: '常用性', az: 'A–Z' };
+const zhCmp = (a, b) => String(a || '').localeCompare(String(b || ''), 'zh-Hans-CN');
+const commonRank = (k) => { const i = COMMON_ORDER.indexOf(k); return i < 0 ? 999 : i; };
+const sortedFeatures = () => {
+  const list = D.graph.slice();
+  if (state.algoSort === 'az') return list.sort((a, b) => zhCmp(baseLabelOf(a), baseLabelOf(b)) || zhCmp(a.key, b.key));
+  return list.sort((a, b) => commonRank(a.key) - commonRank(b.key) || zhCmp(baseLabelOf(a), baseLabelOf(b)));
+};
+const sortedBooks = () => {
+  const list = D.books.slice();
+  if (state.bookSort === 'az') return list.sort((a, b) => zhCmp(a.title, b.title) || zhCmp(a.id, b.id));
+  return list.sort((a, b) => (b.citedBy || 0) - (a.citedBy || 0) || zhCmp(a.title, b.title) || zhCmp(a.id, b.id));
+};
+const bookCardHtml = (b) => `<a class="bookcard" href="${at('#/read?book=' + b.id)}">
+        <span class="bt">《${h(b.title)}》</span>
+        <span class="bm">${h(b.meta['朝代作者'] || '底本未标注')}</span>
+        <span class="bm">${lenCn(b.chars)}</span>
+        <span class="bx">${b.citedBy ? `<b>${b.citedBy} 处</b>算法依据指向本书` : '底本在 GitHub 仓库，按需阅读'}</span>
+      </a>`;
+
 /* 展示层中性化：内核按原文计算，这里只把「术数服务」式措辞改写为「历元与规则」式措辞 */
 function neutralize(t) {
   return String(t || '')
@@ -83,7 +151,7 @@ const pad = (n) => String(n).padStart(2, '0');
 /* 底本篇幅只有一档口径，就照那一档说：build-data 里的 chars 是不计空白的字符数（含标点），不是字节。
  * 除以 1024 再称作「千字」或「兆字节」，等于把同一个数读成两种量纲。 */
 const lenCn = (n) => n >= 1e6 ? `${(n / 1e4).toFixed(0)} 万字` : n >= 1e5 ? `${(n / 1e4).toFixed(1)} 万字` : `${Math.round(n / 1e3)} 千字`;
-const gradeChip = (g) => (['A', 'B', 'C'].includes(g) ? `<span class="grade grade-${g}">${g}</span>` : '');
+const gradeChip = (g) => (['A', 'B', 'C', 'D'].includes(g) ? `<span class="grade grade-${g}">${g}</span>` : '');
 const j = async (p) => {
   const r = await fetch('./data/' + p, { cache: 'no-store' });
   if (!r.ok) throw new Error('data/' + p + ' HTTP ' + r.status);
@@ -102,7 +170,7 @@ const nowEpoch = () => {
   const t = new Date();
   return { y: t.getFullYear(), m: t.getMonth() + 1, d: t.getDate(), h: t.getHours(), mi: t.getMinutes(), g: 'male' };
 };
-const state = { epoch: nowEpoch(), feat: SYS[0][1][0], last: null, sig: '' };
+const state = { epoch: nowEpoch(), feat: SYS[0][1][0], last: null, sig: '', algoSort: 'common', bookSort: 'common' };
 const cn = (n) => String(n).replace(/\d/g, (x) => '〇一二三四五六七八'[+x] || x);
 
 /* 输入法回车是确认候选词，不是提交 */
@@ -141,9 +209,28 @@ const readEpoch = (warn, live) => {
   /* live：输入过程中的即时重算，不改写框内、不出警告——正在打「202」的人不该被拦腰改成 1901 */
   const w = live ? [] : warn;
   const out = {};
-  for (const key of EKEYS) out[key] = clampNum(document.getElementById('e' + key), RNG[key][0], RNG[key][1], state.epoch[key], FIELD[key], w, !live);
+  let partialHour = false, partialMinute = false;
+  for (const key of EKEYS) {
+    const el = document.getElementById('e' + key);
+    const raw = el ? String(el.value).trim() : '';
+    /* 时、分可留空：不知道时辰时按 0 时（子时起点）试算，分按 0 分计；不留旧值、不回写框内 */
+    if (el && (key === 'h' || key === 'mi') && raw === '') {
+      out[key] = 0;
+      if (key === 'h') partialHour = true; else partialMinute = true;
+      if (w) {
+        w.push(key === 'h'
+          ? '「时」留空，按 0 时（子时起点）试算：四柱不全（缺时柱），结果不如完整四柱准确'
+          : '「分」留空，按 0 分计：时柱不变，但交节与临界时刻可能差几分钟');
+      }
+      continue;
+    }
+    out[key] = clampNum(el, RNG[key][0], RNG[key][1], state.epoch[key], FIELD[key], w, !live);
+  }
   const g = document.getElementById('eg');
   out.g = g ? g.value : state.epoch.g;
+  out.partial = partialHour || partialMinute;
+  out.partialHour = partialHour;
+  out.partialMinute = partialMinute;
   return out;
 };
 /* 日必须真存在。2 月 30 日这类输入会被 Date 顺延成 3 月 2 日，照算等于替人改了一次历元；
@@ -365,7 +452,7 @@ function renderHome() {
     return f ? `<a href="${at('#/algo?k=' + f.key)}">${h(labelOf(f))}<i>${h(f.evidence?.grade || '')}</i></a>` : '';
   }).join('')}</p>
     </div>`).join('');
-  const spines = D.books.map((b) => `<a class="spine" href="${at('#/read?book=' + b.id)}">
+  const spines = sortedBooks().map((b) => `<a class="spine" href="${at('#/read?book=' + b.id)}">
       <span class="st">《${h(b.title)}》</span>
       <span class="sf">${h(b.meta['朝代作者'] || '底本未标注')}<b>${b.citedBy ? b.citedBy + ' 处依据' : '通读'}</b></span>
     </a>`).join('');
@@ -493,20 +580,42 @@ function renderHome() {
 /* 不依某条构造规则的三幅图：与规则同列于侧栏，各归其门类。 */
 
 function railHtml(active) {
-  return SYS.map(([name, keys]) => {
-    const items = keys.map((k) => {
-      const f = D.byKey[k];
-      return f ? `<a class="rail-i" href="${at('#/algo?k=' + f.key)}"${active === f.key ? ' aria-current=true' : ''}>${h(labelOf(f))}<i>${h(f.evidence?.grade || '')}</i></a>` : '';
-    }).join('');
-    /* 三幅图不依某一条规则，却同属这一门类：排在规则之后，角上标一个「图」字，免得读成第 23 条规则。 */
-    const figs = PLATES.filter((b) => b.grp === name).map((b) => `<a class="rail-i" href="${at('#/algo?p=' + b.id)}"${active === b.id ? ' aria-current=true' : ''}>${h(b.name)}<i>图</i></a>`).join('');
-    return items || figs ? `<div class="rail-grp"><p class="gh">${h(name)}</p>${items}${figs}</div>` : '';
-  }).join('')
+  const sort = state.algoSort;
+  const sortBar = `<div class="rail-sort" role="group" aria-label="算法排序">
+      <span class="rs-l">排序</span>
+      <button type="button" class="chip" data-algo-sort="common" aria-pressed="${sort === 'common'}">常用性</button>
+      <button type="button" class="chip" data-algo-sort="az" aria-pressed="${sort === 'az'}">A–Z</button>
+    </div>`;
+  const items = sortedFeatures().map((f) => `<a class="rail-i" href="${at('#/algo?k=' + f.key)}"${active === f.key ? ' aria-current=true' : ''} data-key="${at(f.key)}"><span class="rl">${h(labelOf(f))}</span><i>${h(f.evidence?.grade || '')}</i></a>`).join('');
+  const figs = PLATES.map((b) => `<a class="rail-i" href="${at('#/algo?p=' + b.id)}"${active === b.id ? ' aria-current=true' : ''} data-key="${at(b.id)}"><span class="rl">${h(b.name)}</span><i>图</i></a>`).join('');
+  return sortBar
+    + `<div class="rail-grp"><p class="gh">全部算法（${SORT_TEXT[sort]}）</p>${items}</div>`
+    + (figs ? `<div class="rail-grp"><p class="gh">不依规则的图</p>${figs}</div>` : '')
     + `<div class="rail-x">
       <a class="rail-i" href="#/algo?v=calendar"${active === 'calendar' ? ' aria-current=true' : ''}>历法换算</a>
       <a class="rail-i" href="#/algo?v=evidence"${active === 'evidence' ? ' aria-current=true' : ''}>证据总表</a>
       <a class="rail-i" href="#/books">古籍底本全库</a>
     </div>`;
+}
+
+function bindRailSort(root, active) {
+  const rail = root.querySelector('.rail');
+  if (!rail) return;
+  const bind = () => {
+    rail.querySelectorAll('[data-algo-sort]').forEach((btn) => {
+      btn.onclick = () => {
+        const nextSort = btn.dataset.algoSort === 'az' ? 'az' : 'common';
+        if (state.algoSort === nextSort) return;
+        state.algoSort = nextSort;
+        rail.innerHTML = railHtml(active);
+        bind();
+        syncRail();
+        rovingRail();
+        rail.querySelector(`[data-algo-sort="${nextSort}"]`)?.focus();
+      };
+    });
+  };
+  bind();
 }
 
 function citeBlock(c) {
@@ -544,13 +653,14 @@ function featureStage(f) {
         ${mine.map((x) => `<span class="chip plain">其盘 ${h(x.name)}</span>`).join('')}</div>
     </header>
     <section class="run">
-      <p class="field"><span>历元（${RNG_TEXT}）</span></p>
+      <p class="field"><span>历元（公历／国历，${RNG_TEXT}）</span></p>
       <div class="params">
-        ${EKEYS.map((k) => `<label class="field"><span>${FIELD[k]}</span><input id="e${k}" type="number" value="${state.epoch[k]}" min="${RNG[k][0]}" max="${RNG[k][1]}"></label>`).join('')}
-        <label class="field"><span>性别参数</span><select id="eg"${f.needsBirth ? '' : ' disabled'}>
-          <option value="male"${state.epoch.g !== 'female' ? ' selected' : ''}>乾</option><option value="female"${state.epoch.g === 'female' ? ' selected' : ''}>坤</option></select></label>
+        ${EKEYS.map((k) => `<label class="field"><span>${FIELD[k]}${(k === 'h' || k === 'mi') ? '（可空）' : ''}</span><input id="e${k}" type="number" value="${state.epoch[k]}" min="${RNG[k][0]}" max="${RNG[k][1]}"${(k === 'h' || k === 'mi') ? ' placeholder="可留空"' : ''}></label>`).join('')}
+        <label class="field"><span>性别（乾男／坤女）</span><select id="eg"${f.needsBirth ? '' : ' disabled'}>
+          <option value="male"${state.epoch.g !== 'female' ? ' selected' : ''}>乾（男）</option><option value="female"${state.epoch.g === 'female' ? ' selected' : ''}>坤（女）</option></select></label>
         ${QUERY_FIELDS[f.handler] ? `<label class="field wide"><span>${h(QUERY_FIELDS[f.handler].label)}</span><input id="iq" type="text" aria-label="${h(QUERY_FIELDS[f.handler].chip)}"></label>` : ''}
       </div>
+      <p class="hint form-note">历元请填<b>公历（国历／阳历）</b>的年月日；农历日期请先用<a class="arrow" href="#/algo?v=calendar">历法换算</a>查对。时、分可留空：留空按 0 计并注明「四柱不全」，涉及四柱、紫微、六爻等按时辰排盘的结果仅供试算，不如完整生辰准确。</p>
       <div class="run-btns"><button type="button" class="btn primary" id="go">${ic(ICON.run, { size: 16 })}运行这一规则</button>
         <span class="hint">输入只用于本机演算，不上传、不记录。性别为古法顺逆推步的规则参数，非对个人身份的记录。</span></div>
       <div id="out"></div>
@@ -589,7 +699,8 @@ function outHtml(f, last) {
   if (!last) return `<div class="ladder-wrap"></div>`;
   const { r, e, qv, warn } = last;
   const head = `<div class="mt-5 out-hd"><h2>运行结果</h2>
-      <span class="chip plain">历元 ${e.y}-${pad(e.m)}-${pad(e.d)} ${pad(e.h)}:${pad(e.mi)}，${e.g === 'female' ? '坤' : '乾'}</span>
+      <span class="chip plain">历元 ${e.y}-${pad(e.m)}-${pad(e.d)} ${pad(e.h)}:${pad(e.mi)}（公历），${e.g === 'female' ? '坤（女）' : '乾（男）'}</span>
+      ${e.partialHour ? '<span class="chip st-ku">四柱不全（缺时柱，仅供试算）</span>' : e.partialMinute ? '<span class="chip st-ku">分留空（按 0 分计）</span>' : ''}
       ${qv ? `<span class="chip plain">${h((QUERY_FIELDS[f.handler] || {}).chip || '问句参数')}「${h(qv)}」</span>` : ''}${gradeChip(f.evidence?.grade)}</div>`;
   const w = warn && warn.length ? `<p class="mt-4 param-warn" role="status">${h(warn.join('；'))}。</p>` : '';
   let body;
@@ -605,8 +716,9 @@ function calendarStage() {
   return `<header class="stage-hd"><h1>历法换算</h1>
       <div class="stage-meta"><span class="chip plain">纯天文历法层</span><span class="chip plain">无参数，可作算法结果的时间基准</span></div></header>
     <section class="run">
-      <p class="field"><span>历元（${RNG_TEXT}）</span></p>
-      <div class="params">${EKEYS.map((k) => `<label class="field"><span>${FIELD[k]}</span><input id="e${k}" type="number" value="${state.epoch[k]}" min="${RNG[k][0]}" max="${RNG[k][1]}"></label>`).join('')}</div>
+      <p class="field"><span>历元（公历／国历，${RNG_TEXT}）</span></p>
+      <div class="params">${EKEYS.map((k) => `<label class="field"><span>${FIELD[k]}${(k === 'h' || k === 'mi') ? '（可空）' : ''}</span><input id="e${k}" type="number" value="${state.epoch[k]}" min="${RNG[k][0]}" max="${RNG[k][1]}"${(k === 'h' || k === 'mi') ? ' placeholder="可留空"' : ''}></label>`).join('')}</div>
+      <p class="hint form-note">此处填公历（国历／阳历）日期；农历日期在下方结果里换算。</p>
       <div class="run-btns"><button type="button" class="btn primary" id="go">换算</button>
         <span class="hint">平气把回归年十二等分，定气按太阳黄经每十五度取节，内核按定气求解；置闰依冬至所在为十一月、无中气置闰的历法原则。</span></div>
       <div id="out"></div>
@@ -649,7 +761,7 @@ function evidenceStage() {
     <div class="mt-5 tbl-wrap"><table class="tbl"><thead><tr><th>序号</th><th>算法</th><th>核心依据</th><th>档</th><th>已声明的不确定处</th></tr></thead><tbody>
       ${D.evidence.map((r) => {
     const key = D.shortToKey[r.name.replace(/[（(][^）)]*[）)]/g, '').trim()];
-    const name = h(NEUTRAL[key] || neutralize(r.name));
+    const name = h(key && D.byKey[key] ? labelOf(D.byKey[key]) : (NEUTRAL[key] || neutralize(r.name)));
     return `<tr><td class="num">${r.no}</td><td>${key ? `<a href="${at('#/algo?k=' + key)}">${name}</a>` : name}</td><td class="basis">${h(neutralize(r.basis))}</td><td>${gradeChip(r.grade)}</td><td class="muted">${h(r.note)}</td></tr>`;
   }).join('')}
     </tbody></table></div>`;
@@ -677,11 +789,13 @@ async function renderAlgo(p) {
     routeCanon = '#/algo' + (VIEW === 'plate' ? '?p=' + plate.id : VIEW ? '?v=' + VIEW : '?k=' + f.key);
   }
   state.last = null;
+  const railActive = VIEW === 'plate' ? plate.id : VIEW || f.key;
   view.innerHTML = `<div class="wrap bench">
-    <aside class="rail">${railHtml(VIEW === 'plate' ? plate.id : VIEW || f.key)}</aside>
+    <aside class="rail">${railHtml(railActive)}</aside>
     <div class="stage" id="stage">${VIEW === 'calendar' ? calendarStage() : VIEW === 'evidence' ? evidenceStage() : VIEW === 'plate' ? plateStage(plate) : featureStage(f)}</div>
   </div>`;
   syncRail();
+  bindRailSort(view, railActive);
   if (VIEW === 'evidence') return;
 
   const stage = document.getElementById('stage');
@@ -701,7 +815,8 @@ async function renderAlgo(p) {
   }
   const showEpoch = () => {
     const warn = [];
-    const e = { ...readEpoch(warn), g: VIEW ? 'male' : readEpoch([]).g };
+    const raw = readEpoch(warn);
+    const e = { ...raw, g: VIEW ? 'male' : raw.g };
     Object.assign(state.epoch, e);
     return { e, warn };
   };
@@ -735,7 +850,7 @@ async function renderAlgo(p) {
 }
 
 /* ---- 盘面一节：与规则同页、读同一组历元输入，只画内核当场算出的结构量 ---- */
-const epochInputs = () => EKEYS.map((k) => `<label class="field"><span>${FIELD[k]}</span><input id="e${k}" type="number" value="${state.epoch[k]}" min="${RNG[k][0]}" max="${RNG[k][1]}"></label>`).join('');
+const epochInputs = () => EKEYS.map((k) => `<label class="field"><span>${FIELD[k]}${(k === 'h' || k === 'mi') ? '（可空）' : ''}</span><input id="e${k}" type="number" value="${state.epoch[k]}" min="${RNG[k][0]}" max="${RNG[k][1]}"${(k === 'h' || k === 'mi') ? ' placeholder="可留空"' : ''}></label>`).join('');
 
 /* deep：嵌在规则页内，题头降一档，也不再回指其上的同一条规则。 */
 function boardBody(b, out, warn, deep) {
@@ -776,8 +891,9 @@ function plateStage(b) {
       <p class="page-lead">${h(b.lead)}</p>
     </header>
     ${b.epoch === false ? `<p class="hint">此图不随历元变：图上之数尽出底本与内核爻表，无历元可改。</p>` : `<section class="run">
-      <p class="field"><span>历元（${RNG_TEXT}）</span></p>
+      <p class="field"><span>历元（公历／国历，${RNG_TEXT}）</span></p>
       <div class="params">${epochInputs()}</div>
+      <p class="hint form-note">历元填公历（国历／阳历）；时、分可留空，留空按 0 计。</p>
       <p class="run-btns"><span class="hint">盘面随历元即算即变。输入只用于本机演算，不上传、不记录。</span></p>
     </section>`}
     <div class="bd" id="bd-${h(b.id)}"></div>`;
@@ -872,19 +988,35 @@ function renderBooks(p) {
   view.innerHTML = `<div class="wrap act">
     <h1 class="page-h">古籍底本 ${D.books.length} 部</h1>
     <p class="page-lead">底本正文存于 GitHub 仓库，网页不随包发布（§28 瘦包）：此处只排书目，点开一部才按需载入，读完全在内存、不入缓存。检索只覆盖 ${D.graph.length} 条算法与其挂载的那一句引文；全书检索请到 <a class="arrow" href="${ghRepoText}" target="_blank" rel="noopener">GitHub 仓库</a>。</p>
+    <div class="sortbar" id="bsort" role="group" aria-label="文献排序">
+      <span class="sl">排序</span>
+      <button type="button" class="chip" data-booksort="common" aria-pressed="${state.bookSort === 'common'}">常用性（按被算法引用多少）</button>
+      <button type="button" class="chip" data-booksort="az" aria-pressed="${state.bookSort === 'az'}">A–Z（按书名拼音）</button>
+    </div>
     <form class="lib-bar" id="lf" role="search">
       <label class="field"><span>算法与引文检索</span><input id="lq" type="search" value="${at(q)}" placeholder="输入二字以上，回车检索" aria-label="算法与引文检索"></label>
       <button type="submit" class="btn ghost go">检索</button>
     </form>
     <div class="sres" id="lres"></div>
-    <div class="bookgrid">${D.books.map((b) => `<a class="bookcard" href="${at('#/read?book=' + b.id)}">
-        <span class="bt">《${h(b.title)}》</span>
-        <span class="bm">${h(b.meta['朝代作者'] || '底本未标注')}</span>
-        <span class="bm">${lenCn(b.chars)}</span>
-        <span class="bx">${b.citedBy ? `<b>${b.citedBy} 处</b>算法依据指向本书` : '底本在 GitHub 仓库，按需阅读'}</span>
-      </a>`).join('')}</div>
+    <div class="bookgrid" id="bookgrid">${sortedBooks().map(bookCardHtml).join('')}</div>
     <p class="mt-6 hint">书的年代与公版依据逐部著录在各自阅读面的「此书」栏；引用研究请核对影印本。</p>
   </div>`;
+  const grid = document.getElementById('bookgrid');
+  const sortBox = document.getElementById('bsort');
+  const bindBookSort = () => {
+    sortBox.querySelectorAll('[data-booksort]').forEach((btn) => {
+      btn.onclick = () => {
+        const nextSort = btn.dataset.booksort === 'az' ? 'az' : 'common';
+        if (state.bookSort === nextSort) return;
+        state.bookSort = nextSort;
+        sortBox.querySelectorAll('[data-booksort]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.booksort === state.bookSort)));
+        grid.innerHTML = sortedBooks().map(bookCardHtml).join('');
+        bindBookSort();
+        sortBox.querySelector(`[data-booksort="${nextSort}"]`)?.focus();
+      };
+    });
+  };
+  bindBookSort();
   const lf = document.getElementById('lf'), lq = document.getElementById('lq');
   const doSearch = () => {
     const v = lq.value.trim();
@@ -1001,7 +1133,7 @@ async function renderRead(p, s) {
   /* 本页书名已在题头，款识里重复的书名去掉；整行不折，长款识收到省略号里，全貌在 title 与落点处 */
   const chapOf = (c) => { const s = c || '全篇'; return s.startsWith(b.title + '·') ? s.slice(b.title.length + 1) : s; };
   const idxChip = (r) => `<button type="button" class="chip idx" data-fk="${at(r.feature)}" title="${h(r.chap || '全篇')}">`
-    + `<span class="idx-rule">${h(NEUTRAL[r.feature] || neutralize(r.shortName))}</span>`
+    + `<span class="idx-rule">${h(D.byKey[r.feature] ? labelOf(D.byKey[r.feature]) : (NEUTRAL[r.feature] || neutralize(r.shortName)))}</span>`
     + `<span class="idx-chap">${h(chapOf(r.chap))}</span></button>`;
   const sideBody = `<dl>
       <dt>年代作者</dt><dd>${h(b.meta['朝代作者'] || '底本未标注')}</dd>

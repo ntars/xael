@@ -1,0 +1,14 @@
+/**
+ * src/core/features/order.js —— 功能常用性排序（单一真源）
+ *
+ * 只放顺序表，不导入任何模块：界面层可直接引用而不拖进算法出料表。
+ * 未列出的功能排在末尾（由调用方按名称补序）。
+ */
+export const COMMON_ORDER = [
+  'four-pillars', 'purple-star', 'mystic-gates-hour', 'six-lines', 'plum-blossom', 'flying-stars', 'eight-mansions', 'luck-cycles',
+  'chart-patterns', 'symbolic-stars', 'transformations', 'mystic-gates-day', 'mystic-gates-quarter', 'mystic-gates-mirror',
+  'mystic-gates-year-month', 'mystic-gates-flying', 'mystic-gates-patterns', 'six-ren', 'six-ren-bifa', 'six-lines-strength',
+  'almanac', 'lunisolar-convert',
+  'dreams', 'divination-slips', 'kangxi', 'wuge', 'guanyin',
+  'astrology-cn', 'fengshui', 'jianchu', 'jinkoujue', 'lingqi', 'xiangs', 'naming', 'misc', 'taixuan',
+];
