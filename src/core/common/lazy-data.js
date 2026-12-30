@@ -18,7 +18,7 @@ export function loadJsonData(name) {
   if (typeof fetch !== 'function') {
     return Promise.reject(new Error('当前环境无 fetch，请先预置数据集：' + name));
   }
-  const p = fetch('./data/' + name, { cache: 'force-cache' }).then((r) => {
+  const p = fetch('./data/' + name, { cache: 'no-store' }).then((r) => {
     if (!r.ok) throw new Error('读取 ' + name + ' 失败：HTTP ' + r.status);
     return r.json();
   });

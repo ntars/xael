@@ -14,7 +14,7 @@ import { trace, centerOf, landOf } from './ui/trace.js';
 import { mountDial } from './ui/dial.js';
 import { roving } from './ui/roving.js';
 import { BOARD_TOTAL, PLATE_TOTAL } from './ui/board-meta.js';
-import { initPwa } from './ui/pwa.js';
+import { initPwa, cleanLegacyOrigin } from './ui/pwa.js';
 
 const D = { graph: [], books: [], reverse: {}, evidence: [], byKey: {}, byId: {}, shortToKey: {} };
 const view = document.getElementById('view');
@@ -84,7 +84,15 @@ const pad = (n) => String(n).padStart(2, '0');
  * 除以 1024 再称作「千字」或「兆字节」，等于把同一个数读成两种量纲。 */
 const lenCn = (n) => n >= 1e6 ? `${(n / 1e4).toFixed(0)} 万字` : n >= 1e5 ? `${(n / 1e4).toFixed(1)} 万字` : `${Math.round(n / 1e3)} 千字`;
 const gradeChip = (g) => (['A', 'B', 'C'].includes(g) ? `<span class="grade grade-${g}">${g}</span>` : '');
-const j = (p) => fetch('./data/' + p).then((r) => r.json());
+const j = async (p) => {
+  const r = await fetch('./data/' + p, { cache: 'no-store' });
+  if (!r.ok) throw new Error('data/' + p + ' HTTP ' + r.status);
+  const t = await r.text();
+  try { return JSON.parse(t); }
+  catch {
+    throw new Error('data/' + p + ' 不是 JSON（HTTP ' + r.status + '，' + (r.headers.get('content-type') || '无内容类型') + '，开头：' + t.slice(0, 40).replace(/\s+/g, ' ') + '）');
+  }
+};
 const RNG = { y: [1901, 2100], m: [1, 12], d: [1, 31], h: [0, 23], mi: [0, 59] };
 const RNG_TEXT = `${RNG.y[0]} 至 ${RNG.y[1]} 年`;
 const FIELD = { y: '年', m: '月', d: '日', h: '时', mi: '分' };
@@ -1140,6 +1148,7 @@ async function renderRead(p, s) {
   });
   /* 滚动位置由本界面按 hash 记账还原，不让浏览器抢着恢复（两者同时做会互相覆盖） */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (await cleanLegacyOrigin()) { location.reload(); return; }
   initPwa();
   syncMast();
   view.innerHTML = '<div class="wrap act"><p class="loading">正在读取随包数据</p></div>';

@@ -2,9 +2,39 @@
  * 计算与数据本来就全在本地包内，SW 只是让首屏与 22 部底本断网可开；不新增任何第三方请求。 */
 
 const HINT_OFF = 'xael.ios-hint-off';
+const LEGACY_GUARD = 'xael.legacy-cleaned';
 const standalone = () => matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 const canRegister = 'serviceWorker' in navigator
   && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname));
+
+/* 旧站（如 Flutter Web 试作、旧版外壳）在同一个 origin 留下的 Service Worker 与缓存，
+ * 会拦截 /data/*.json 或 /assets/* 返回旧 HTML，导致新版页面载入失败或版式错乱。
+ * 启动时清理：注销非本站 sw.js 的注册、删掉非 xael- 的 Cache Storage；清掉后刷新一次。 */
+export async function cleanLegacyOrigin() {
+  if (!('serviceWorker' in navigator) || !('caches' in window)) return false;
+  try {
+    if (sessionStorage.getItem(LEGACY_GUARD) === '1') return false;
+  } catch { /* 无 storage 时不拦，下面仍可清理 */ }
+  let cleaned = false;
+  try {
+    const regs = await navigator.serviceWorker.getRegistrations();
+    for (const r of regs) {
+      const urls = [r.active, r.installing, r.waiting].filter(Boolean).map((w) => w.scriptURL);
+      const ours = urls.some((u) => {
+        try { return new URL(u, location.href).pathname.endsWith('/sw.js'); } catch { return false; }
+      });
+      if (!ours) { await r.unregister(); cleaned = true; }
+    }
+  } catch { /* 忽略：浏览器可能禁用 SW */ }
+  try {
+    for (const name of await caches.keys()) {
+      if (!name.startsWith('xael-')) { await caches.delete(name); cleaned = true; }
+    }
+  } catch { /* 忽略 */ }
+  if (!cleaned) return false;
+  try { sessionStorage.setItem(LEGACY_GUARD, '1'); } catch { return false; }
+  return true;
+}
 
 export function initPwa() {
   /* 页脚里的状态条槽位在 index.html 已预留，此处只填内容：注入时不再改变文档高度 */
