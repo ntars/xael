@@ -84,6 +84,7 @@ import { FANZHI, fanzhiOf } from '../../fanzhi/index.js';
 import { HUANGWU, SI_FEI, huangwuOf } from '../../huangwu/index.js';
 import { ZHAI_FANG, zhaiFangOf } from '../../zhai-fangwei/index.js';
 import { LIUYI, SANQI_RI, liuyiOf } from '../../liuyi/index.js';
+import { SANDE, sandeOf } from '../../sande/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1517,6 +1518,23 @@ export function liuyiText(ent, text) {
     L.push('三奇日：' + SANQI_RI.join('、'));
     L.push('六仪日：' + LIUYI.join('、'));
     L.push('可带日干查询（例：六仪三奇 乙）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function sandeText(ent, text) {
+  const t = String(text || '');
+  const gan = '甲乙丙丁戊己庚辛壬癸'.split('').find((x) => t.includes(x)) || null;
+  const r = gan ? sandeOf(gan) : null;
+  const L = [];
+  L.push('【玉匣三德相合】依《玉匣記》十干五合，逐项照录。');
+  if (r) L.push(`${r.干} 与 ${r.合} 合`);
+  else {
+    L.push(SANDE.map((p) => p.join('')).join('、'));
+    L.push('可带天干查询（例：三德相合 甲）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
