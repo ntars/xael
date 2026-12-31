@@ -1,0 +1,8 @@
+{
+  "id": "55-zhaifa-wuyao-001",
+  "name": "宅法举隅五要（地门衢峤隅空）",
+  "input": { "calendar": "国历", "date": "2005-06-09", "hour": "子", "sex": "女", "part": "门" },
+  "expected": { "wuyao": { "序": 2, "名": "门" } },
+  "evidence": { "grade": "B", "quote": "其宗要盖有五几，一曰地，二曰门，三曰衢，四曰峤，五曰隅空", "source": "《宅法举隅》" },
+  "note": "part 为五要名参数；基准日期仅作统一样例。"
+}

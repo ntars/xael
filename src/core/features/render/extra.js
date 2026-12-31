@@ -54,6 +54,7 @@ import { MOLES_GOOD, MOLES_BAD, MOLE_TYPES, gongduOf } from '../../gongdu/index.
 import { SHENGQI, shengqiOf } from '../../shengqi/index.js';
 import { gouguOf, GOUGU_EXAMPLES } from '../../zhoubi/index.js';
 import { rigaoOf } from '../../rigao/index.js';
+import { WU_YAO as ZHAI_WU_YAO, wuyaoOf as zhaiWuyaoOf } from '../../zhaifa-wuyao/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
 import { fourPillarsChart } from '../../four-pillars/chart.js';
@@ -981,5 +982,21 @@ export function rigaoText(ent, text) {
   L.push(`日下：${r.日下里} 里｜日高：${r.日高里} 里｜邪至日：${r.邪至日里} 里｜日径：${r.日径里} 里`);
   L.push('口径：日下 = 前影寸 × 表间 ÷ 影差；日高 = 表高寸 × 表间 ÷ 影差；邪至日以勾股开方；日径 = 空径 × 邪至日 ÷ 竹长。');
   L.push('证据档：B（原文算例与术文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function zhaifaWuyaoText(ent, text) {
+  const t = String(text || '');
+  const r = zhaiWuyaoOf(t);
+  const L = [];
+  L.push('【宅法举隅五要】依《宅法举隅》自序相宅五要：地、门、衢、峤、隅空。');
+  if (r) L.push(`第${r.序}要：${r.名}`);
+  else {
+    L.push('五要：' + ZHAI_WU_YAO.map((x) => `${x.序}.${x.名}`).join('；'));
+    L.push('可带名目查询（例：宅法举隅五要 门）。');
+  }
+  L.push('口径：只作条目索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文五要直列）。');
   return { text: L.join('\n') };
 }
