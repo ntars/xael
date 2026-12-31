@@ -25,6 +25,7 @@ import { GUIBU, guibuOf } from '../../guibu/index.js';
 import { QINGNANG, qingnangOf } from '../../qingnang/index.js';
 import { XUFU_SECTIONS, xufuOf } from '../../xufu/index.js';
 import { JIANG_ORDER, JIANG, jiangOf } from '../../liuren-jiang/index.js';
+import { TAIYI_PALACES, taiyiJinianOfYear, taiyiPalaceOfJinian, taiyiPalaceOfYear } from '../../taiyi-jing/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 const D = (ent) => (ent && ent.date && ent.date.year ? ent.date : null);
@@ -412,5 +413,21 @@ export function liurenJiangText(ent, text) {
   }
   L.push('口径：只作天将名物索引，不作现实吉凶建议；起课仍以六壬课式为准。');
   L.push('证据档：B（原文直列十二天将）。');
+  return { text: L.join('\n') };
+}
+
+
+export function taiyiJingText(ent, text) {
+  const d = D(ent);
+  const y = d ? d.year : null;
+  if (!y) return { prompt: '请先填历元（公历年份），以年积推太乙所在宫。' };
+  const r = taiyiPalaceOfYear(y);
+  const L = [];
+  L.push('【太乙九宫行宫】依《太乙金镜式经·推太乙所在法》推太乙所在宫与入宫年数。');
+  L.push(`历元：${y} 年｜上元积年 ${r.jinian}（开元十二年甲子锚 1937281，逐年加一算）`);
+  L.push(`太乙所在：第 ${r.palace} 宫｜入宫以来 ${r.yearsIn} 年（余 ${r.residue}）`);
+  L.push('行宫次序：' + TAIYI_PALACES.map((p) => p + '宫').join(' → ') + '（不游中五）');
+  L.push('口径：积年以周纪 360、元法 72、小周 24 依次取余，三约取宫数；中五宫不入行宫。');
+  L.push('证据档：B（推太乙所在法原文直证；上元积年取原书开元十二年甲子锚点）。');
   return { text: L.join('\n') };
 }
