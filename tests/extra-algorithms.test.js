@@ -114,6 +114,7 @@ import { YANGREN, yangrenOf } from '../src/core/yangren/index.js';
 import { SHUZHU, SIZHU, shuzhuOf } from '../src/core/shuzhu/index.js';
 import { ZAOZAO, MONTH_ZHI, zaozaoOf } from '../src/core/zaozao/index.js';
 import { PINGJI, pingjiOf } from '../src/core/pingji/index.js';
+import { SHANGLIANG, shangliangOf } from '../src/core/shangliang/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -767,6 +768,11 @@ eq(zaozaoOf(12, '亥').合, true, '十二月亥合');
 eq(PINGJI.length, 20, '平基二十日');
 eq(pingjiOf('甲子').吉日, true, '甲子平基');
 eq(pingjiOf('甲午').吉日, false, '甲午非平基');
+
+/* 上梁吉日 */
+eq(SHANGLIANG.length, 36, '上梁三十六日');
+eq(shangliangOf('甲子').吉日, true, '甲子上梁');
+eq(shangliangOf('甲辰').吉日, false, '甲辰非上梁');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };

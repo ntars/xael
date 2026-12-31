@@ -1,0 +1,8 @@
+{
+  "id": "120-shangliang-001",
+  "name": "玉匣上梁吉日（三十六日）",
+  "input": { "calendar": "国历", "date": "2005-06-09", "hour": "子", "sex": "女", "gz": "甲子" },
+  "expected": { "shangliang": { "日柱": "甲子", "吉日": true } },
+  "evidence": { "grade": "B", "quote": "上梁吉日：甲子，乙丑，丁卯，戊辰，己巳，庚午，辛未，壬申，甲戌，丙子……癸亥", "source": "《玉匣記》" },
+  "note": "gz 为日柱参数；基准日期仅作统一样例。"
+}
