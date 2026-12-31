@@ -135,6 +135,7 @@ import { CHUANJING, XIUJING, chuanjingOf } from '../../chuanjing/index.js';
 import { KAIGOU, kaigouOf } from '../../kaigou/index.js';
 import { XIETU, xietuOf } from '../../xietu/index.js';
 import { ZUOCE, TIANLONG, DIYA, zuoceOf } from '../../zuoce/index.js';
+import { FAMU, famuOf } from '../../famu/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2470,6 +2471,23 @@ export function zuoceText(ent, text) {
     L.push('可带日柱查询（例：作厕吉日 甲子）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function famuText(ent, text) {
+  const t = String(text || '');
+  const gz = (t.match(/[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/) || [null])[0];
+  const r = gz ? famuOf(gz) : null;
+  const L = [];
+  L.push('【玉匣入山伐木吉日】依《玉匣記》入山伐木吉日，逐项照录。');
+  if (r) L.push(`${r.日柱}：${r.吉日 ? '入山伐木吉日' : '不在入山伐木吉日表'}`);
+  else {
+    L.push('入山伐木吉日：' + FAMU.join('、'));
+    L.push('可带日柱查询（例：入山伐木 己巳）。');
+  }
+  L.push('口径：原文另言伐松伐竹宜忌；只作条文索引。');
   L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }
