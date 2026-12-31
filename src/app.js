@@ -25,7 +25,7 @@ const mast = document.querySelector('.mast');
 const SYS = [
   ['1 数学之属', ['taixuan']],
   ['2 占候之属', ['astrology-cn', 'almanac', 'lunisolar-convert', 'yanqin', 'suixing', 'yuxiaji', 'jinfujing', 'renshen']],
-  ['3 相宅相墓', ['fengshui', 'flying-stars', 'eight-mansions', 'kanyu', 'ershisishan', 'cuiguan', 'tianyu', 'qingnang', 'zhaijing', 'zhaifa', 'zhaifa-fangwei', 'sanyuanlong']],
+  ['3 相宅相墓', ['fengshui', 'flying-stars', 'eight-mansions', 'kanyu', 'ershisishan', 'cuiguan', 'tianyu', 'qingnang', 'zhaijing', 'zhaifa', 'zhaifa-fangwei', 'sanyuanlong', 'zhaifa-xing']],
   ['4 占卜之属', ['lingqi', 'divination-slips', 'guanyin', 'jingfang-bagong', 'huozhulin', 'guibu']],
   ['5 命书相书', ['xiangs', 'naming', 'kangxi', 'wuge', 'four-pillars', 'luck-cycles', 'chart-patterns', 'symbolic-stars', 'purple-star', 'transformations', 'bingjian', 'renlun', 'xufu', 'yuguan', 'shenxiang']],
   ['6 阴阳五行', ['misc', 'wuxing-dayi', 'nayin']],
@@ -54,7 +54,7 @@ const NEUTRAL = {
   'divination-slips': '签占诸葛神数', 'misc': '五运六气', 'fengshui': '八宅命卦游年',
   'kangxi': '康熙字典检字', 'wuge': '五格数理剖象', 'guanyin': '观音灵签索引',
   'taiyi-bamen': '太乙八门入式', 'kanyu': '撼龙九星峦头', 'qizheng': '七政四余立命',
-  'wuxing-dayi': '五行生成数', 'jingfang-bagong': '京房八宫卦序', 'huozhulin': '火珠林卦身', 'bingjian': '冰鉴五行形相', 'yanqin': '演禽二十八宿', 'ershisishan': '二十四山兼向', 'suixing': '岁星纪年', 'yuxiaji': '玉匣记日辰', 'jinfujing': '金符经九星', 'cuiguan': '催官篇三吉六秀', 'renlun': '人伦大统赋五官六府', 'tianyu': '天玉经三卦', 'guibu': '龟卜六属', 'qingnang': '青囊奥语玄空九星', 'xufu': '许负相法十六篇', 'liuren-jiang': '六壬十二天将', 'taiyi-jing': '太乙九宫行宫', 'yuguan': '玉管照神五行形', 'shenxiang': '神相全编六府', 'qimen-yuan': '奇门三元定例', 'liuren-yuejiang': '六壬十二月将', 'liuren-changsheng': '六壬长生起例', 'zhaijing': '宅经五虚五实', 'renshen': '人神所在', 'nayin': '六十甲子纳音', 'zhaifa': '宅法举隅相局', 'zhaifa-fangwei': '宅法举隅方位', 'sanyuanlong': '地理古镜歌三元龙',
+  'wuxing-dayi': '五行生成数', 'jingfang-bagong': '京房八宫卦序', 'huozhulin': '火珠林卦身', 'bingjian': '冰鉴五行形相', 'yanqin': '演禽二十八宿', 'ershisishan': '二十四山兼向', 'suixing': '岁星纪年', 'yuxiaji': '玉匣记日辰', 'jinfujing': '金符经九星', 'cuiguan': '催官篇三吉六秀', 'renlun': '人伦大统赋五官六府', 'tianyu': '天玉经三卦', 'guibu': '龟卜六属', 'qingnang': '青囊奥语玄空九星', 'xufu': '许负相法十六篇', 'liuren-jiang': '六壬十二天将', 'taiyi-jing': '太乙九宫行宫', 'yuguan': '玉管照神五行形', 'shenxiang': '神相全编六府', 'qimen-yuan': '奇门三元定例', 'liuren-yuejiang': '六壬十二月将', 'liuren-changsheng': '六壬长生起例', 'zhaijing': '宅经五虚五实', 'renshen': '人神所在', 'nayin': '六十甲子纳音', 'zhaifa': '宅法举隅相局', 'zhaifa-fangwei': '宅法举隅方位', 'sanyuanlong': '地理古镜歌三元龙', 'zhaifa-xing': '宅法举隅相形',
 };
 /* 问句参数只给内核真会读的规则：六爻两家按事类取用神，六壬只从问句认「本命某支／虚岁N」以推行年。
  * 毕法赋、梅花、奇门时家的出料不读事类（奇门时家只认年家月家等家别字样），给框子等于收一个不用的参数。 */
@@ -154,6 +154,7 @@ const PLAIN = {
   'zhaifa': '查水之方位立局',
   'zhaifa-fangwei': '查二十四山卦星',
   'sanyuanlong': '查十二支三元',
+  'zhaifa-xing': '查宅形宜忌与凶式',
 };
 const baseLabelOf = (f) => NEUTRAL[f.key] || neutralize(f.shortName);
 const labelOf = (f) => {

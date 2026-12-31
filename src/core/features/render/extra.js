@@ -37,6 +37,7 @@ import { NAYIN_60, nayinOf } from '../../nayin/index.js';
 import { JU_BY_WATER, juOf } from '../../zhaifa/index.js';
 import { SHAN_GUA, GUA_STAR, fangweiOf } from '../../zhaifa-fangwei/index.js';
 import { SANYUAN_LONG, sanyuanLongOf } from '../../sanyuanlong/index.js';
+import { YI as ZHAI_YI, XIONG as ZHAI_XIONG, xingOf } from '../../zhaifa-xing/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -628,5 +629,23 @@ export function sanyuanLongText(ent, text) {
   }
   L.push('口径：原文此节只列十二支；八干四维不补；只作归类索引。');
   L.push('证据档：B（原文三句直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function zhaifaXingText(ent, text) {
+  const t = String(text || '');
+  const bad = ZHAI_XIONG.find((x) => t.includes(x.名));
+  const L = [];
+  L.push('【宅法举隅相形】依《宅法举隅》相形宜忌与五凶式，逐条照录。');
+  if (bad) L.push(`${bad.名}：${bad.形}`);
+  else if (t.includes('凶')) {
+    L.push('五凶式：' + ZHAI_XIONG.map((x) => `${x.名}（${x.形}）`).join('；'));
+  } else {
+    L.push('相形宜：' + ZHAI_YI.join('；'));
+    L.push('五凶式：' + ZHAI_XIONG.map((x) => `${x.名}（${x.形}）`).join('；'));
+  }
+  L.push('口径：只作宅法条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文相形条文与凶式名目直列）。');
   return { text: L.join('\n') };
 }
