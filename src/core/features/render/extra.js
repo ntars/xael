@@ -77,6 +77,7 @@ import { SANYUAN_SHUI, sanyuanShuiOf } from '../../yangzhai-sanyuan/index.js';
 import { SHENGJIANG, JISHI, zhenfuGongOf } from '../../zhenfu-gong/index.js';
 import { TIANYI, tianyiOf } from '../../tianyi/index.js';
 import { TIAN_SHE, MU_CANG, TU_WANG, tiansheOf } from '../../tianshe/index.js';
+import { CHUYOU, HUANWEI, taisuiOf } from '../../taisui/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1393,5 +1394,22 @@ export function tiansheText(ent, text) {
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文天赦母仓直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function taisuiText(ent, text) {
+  const t = String(text || '');
+  const fang = ['东', '南', '中', '西', '北'].find((x) => t.includes(x)) || null;
+  const r = fang ? taisuiOf(fang) : null;
+  const L = [];
+  L.push('【玉匣太岁出游】依《玉匣記》太岁神煞五方出游与还位日，逐项照录。');
+  if (r) L.push(`${r.方}：出游 ${r.出游}；还位 ${r.还位}`);
+  else {
+    for (const f of ['东', '南', '中', '西', '北']) L.push(`${f}：出游 ${CHUYOU[f]}；还位 ${HUANWEI[f]}`);
+    L.push('可带方位查询（例：太岁出游 东）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }
