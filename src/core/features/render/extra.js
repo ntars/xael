@@ -89,6 +89,7 @@ import { LUOWANG, luowangOf } from '../../luowang/index.js';
 import { JIAOZHAI, jiaozhaiOf } from '../../jiaozhai/index.js';
 import { WENCHANG, wenchangOf } from '../../wenchang/index.js';
 import { TAIJI, taijiOf } from '../../taiji/index.js';
+import { JINYU, jinyuOf } from '../../jinyu/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1609,6 +1610,23 @@ export function taijiText(ent, text) {
   else {
     for (const [k, v] of Object.entries(TAIJI)) L.push(`${k}：${v.join('、')}`);
     L.push('可带天干查询（例：太极贵人 甲）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function jinyuText(ent, text) {
+  const t = String(text || '');
+  const gan = '甲乙丙丁戊己庚辛壬癸'.split('').find((x) => t.includes(x)) || null;
+  const r = gan ? jinyuOf(gan) : null;
+  const L = [];
+  L.push('【三命金舆】依《三命通会》金舆，日干查支（禄前二辰）。');
+  if (r) L.push(`${r.干}：金舆 ${r.金舆}`);
+  else {
+    for (const [k, v] of Object.entries(JINYU)) L.push(`${k}：${v}`);
+    L.push('可带日干查询（例：金舆 甲）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
