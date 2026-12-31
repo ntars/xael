@@ -69,9 +69,11 @@ function hexagramSvg(desc) {
   const order = ['乾', '兑', '离', '震', '巽', '坎', '艮', '坤'];
   for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
     const ox = 36 + c * 47, oy = 44 + r * 47;
+    const lines = { 乾: [1, 1, 1], 兑: [1, 1, 0], 离: [1, 0, 1], 震: [1, 0, 0], 巽: [0, 1, 1], 坎: [0, 1, 0], 艮: [0, 0, 1], 坤: [0, 0, 0] };
+    const lo = lines[order[r]], up = lines[order[c]];
     for (let k = 0; k < 6; k++) {
       const y = oy + k * 5;
-      const bit = ((r >> (k % 3)) ^ (c >> (k % 3)) ^ (k >> 1)) & 1;
+      const bit = k < 3 ? lo[k] : up[k - 3];
       if (bit) inner += `<rect x="${ox}" y="${y}" width="28" height="2" fill="currentColor"/>`;
       else { inner += `<rect x="${ox}" y="${y}" width="12" height="2" fill="currentColor"/>`; inner += `<rect x="${ox + 16}" y="${y}" width="12" height="2" fill="currentColor"/>`; }
     }

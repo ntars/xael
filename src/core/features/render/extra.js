@@ -96,6 +96,7 @@ import { JIESHA, jieshaOf } from '../../jiesha/index.js';
 import { XIANG_CI, xiangciOf } from '../../xiangci/index.js';
 import { WUYUE, SIDU, wuyueOf } from '../../wuyue/index.js';
 import { SHANGWU, YANG_STEM, YIN_STEM, shangwuOf } from '../../shangwu/index.js';
+import { WUGUAN as SG_WUGUAN, wuguanOf as sgWuguanOf } from '../../wuguan/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1739,6 +1740,22 @@ export function shangwuText(ent, text) {
     L.push('可带年干查询（例：上兀下兀 甲）。');
   }
   L.push('口径：原书图表残缺，不强推日序；只作条文索引。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function shenxiangWuguanText(ent, text) {
+  const t = String(text || '');
+  const r = sgWuguanOf(t);
+  const L = [];
+  L.push('【神相五官】依《神相全编》五官配属，逐项照录。');
+  if (r) L.push(`${r.官}：${r.名}`);
+  else {
+    L.push(Object.entries(SG_WUGUAN).map(([k, v]) => `${k}为${v}`).join('、'));
+    L.push('可带部位查询（例：五官 眉）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }
