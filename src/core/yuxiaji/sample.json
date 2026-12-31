@@ -1,0 +1,8 @@
+{
+  "id": "16-yuxiaji-001",
+  "name": "玉匣記日辰（十恶大败 / 十恶日 / 伏断日）",
+  "input": { "calendar": "国历", "date": "2005-06-09", "hour": "子", "sex": "女" },
+  "expected": { "dayGz": "甲子", "fuduan": "虚星", "shiEDaBai": false, "shiERi": false },
+  "evidence": { "grade": "B", "quote": "甲己年三月戊戌……此是年干大败；甲辰乙巳与壬申……十位神；子日虚星……亥日壁星", "source": "《玉匣記》" },
+  "note": "以历元公历日换算农历月与日干支；基准日期 2005-06-09。"
+}

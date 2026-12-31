@@ -24,7 +24,7 @@ const mast = document.querySelector('.mast');
 /* 十二支门类（§24.3 四库七属主干 + 五层补充）—— 侧栏按支分组折叠 */
 const SYS = [
   ['1 数学之属', ['taixuan']],
-  ['2 占候之属', ['astrology-cn', 'almanac', 'lunisolar-convert', 'yanqin', 'suixing']],
+  ['2 占候之属', ['astrology-cn', 'almanac', 'lunisolar-convert', 'yanqin', 'suixing', 'yuxiaji']],
   ['3 相宅相墓', ['fengshui', 'flying-stars', 'eight-mansions', 'kanyu', 'ershisishan']],
   ['4 占卜之属', ['lingqi', 'divination-slips', 'guanyin', 'jingfang-bagong', 'huozhulin']],
   ['5 命书相书', ['xiangs', 'naming', 'kangxi', 'wuge', 'four-pillars', 'luck-cycles', 'chart-patterns', 'symbolic-stars', 'purple-star', 'transformations', 'bingjian']],
@@ -54,7 +54,7 @@ const NEUTRAL = {
   'divination-slips': '签占诸葛神数', 'misc': '五运六气', 'fengshui': '八宅命卦游年',
   'kangxi': '康熙字典检字', 'wuge': '五格数理剖象', 'guanyin': '观音灵签索引',
   'taiyi-bamen': '太乙八门入式', 'kanyu': '撼龙九星峦头', 'qizheng': '七政四余立命',
-  'wuxing-dayi': '五行生成数', 'jingfang-bagong': '京房八宫卦序', 'huozhulin': '火珠林卦身', 'bingjian': '冰鉴五行形相', 'yanqin': '演禽二十八宿', 'ershisishan': '二十四山兼向', 'suixing': '岁星纪年',
+  'wuxing-dayi': '五行生成数', 'jingfang-bagong': '京房八宫卦序', 'huozhulin': '火珠林卦身', 'bingjian': '冰鉴五行形相', 'yanqin': '演禽二十八宿', 'ershisishan': '二十四山兼向', 'suixing': '岁星纪年', 'yuxiaji': '玉匣记日辰',
 };
 /* 问句参数只给内核真会读的规则：六爻两家按事类取用神，六壬只从问句认「本命某支／虚岁N」以推行年。
  * 毕法赋、梅花、奇门时家的出料不读事类（奇门时家只认年家月家等家别字样），给框子等于收一个不用的参数。 */
@@ -124,6 +124,7 @@ const PLAIN = {
   'yanqin': '按日宿查禽星',
   'ershisishan': '查山向断语',
   'suixing': '按年支查岁名',
+  'yuxiaji': '查十恶大败伏断日',
 };
 const baseLabelOf = (f) => NEUTRAL[f.key] || neutralize(f.shortName);
 const labelOf = (f) => {

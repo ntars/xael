@@ -16,6 +16,8 @@ import { YANQIN_28, YANQIN_36, yanqinOfXiu, yanqinOfDay } from '../../yanqin/ind
 import { SHAN_ORDER, shanxiangOf } from '../../ershisishan/index.js';
 import { SUI_ORDER, suixingOfBranch } from '../../suixing/index.js';
 import { yearSexagenary } from '../../calendar/sexagenary.js';
+import { solarToLunisolar } from '../../calendar/lunisolar.js';
+import { shiEDaBaiOf, shiERiOf, fuduanOf } from '../../yuxiaji/index.js';
 
 const D = (ent) => (ent && ent.date && ent.date.year ? ent.date : null);
 const dayGzOf = (d) => daySexagenary(d.year, d.month, d.day);
@@ -238,5 +240,27 @@ export function suixingText(ent, text) {
   L.push('十二岁名：' + SUI_ORDER.map((z) => `${z}·${suixingOfBranch(z).ming}`).join('、'));
   L.push('口径：岁星正月起营室、二月东壁……十二月虚，十二岁而周；年支取立春换年。');
   L.push('证据档：B（原文岁名与宿次直列；年支换岁为结构整理）。');
+  return { text: L.join('\n') };
+}
+
+
+export function yuxiajiText(ent, text) {
+  const d = D(ent);
+  if (!d) return { prompt: '请先填历元（公历日期），以年干、农历月与日干支查玉匣记日辰。' };
+  const h = ent && ent.time ? ent.time.hour : null;
+  const ygz = yearSexagenary(d.year, d.month, d.day, h);
+  const dgz = dayGzOf(d);
+  const lu = solarToLunisolar(d.year, d.month, d.day);
+  const sdb = shiEDaBaiOf(ygz[0], lu ? lu.m : null, dgz);
+  const ser = shiERiOf(dgz);
+  const fd = fuduanOf(dgz[1]);
+  const L = [];
+  L.push('【玉匣记日辰】依《玉匣記》十恶大败、十恶日与伏断日三目，逐项照录原文。');
+  L.push(`历元：${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}，年柱 ${ygz}，日柱 ${dgz}${lu ? `，农历 ${lu.y} 年 ${lu.text}` : ''}`);
+  L.push(`十恶大败日：${sdb.hit ? `是（${sdb.group}年 ${sdb.hits.map((x) => x.join(' ')).join('、')}）` : `否（${sdb.group || '该年干不忌'}）`}`);
+  L.push(`十恶日：${ser ? '是（日柱在十恶日歌诀十位神中）' : '否'}`);
+  L.push(`伏断日：${fd || '—'}（日支 ${dgz[1]}）`);
+  L.push('口径：十恶大败按年干分组与农历月、日干支核对；十恶日取歌诀十日；伏断星按日支查表。');
+  L.push('证据档：B（原书逐条列年干/月/日与日支星，照录不改）。');
   return { text: L.join('\n') };
 }
