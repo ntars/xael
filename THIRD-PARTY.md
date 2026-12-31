@@ -32,7 +32,7 @@ MIT 只给代码权利，不给商标权。
 
 运行时第三方依赖：无（零依赖）。
 
-  全部 31,425 行内核源码（241 个 .js 文件，另有 3 个按需 JSON 数据集，见下）+ 共享层与 Web 外壳均为纯 JavaScript，
+  全部 31,465 行内核源码（242 个 .js 文件，另有 3 个按需 JSON 数据集，见下）+ 共享层与 Web 外壳均为纯 JavaScript，
   仅依赖 ECMAScript 2015+ 语言标准与各端自身运行时，
   不引入任何 npm 包、任何字体、任何图标库、任何网络 API。
 
@@ -122,7 +122,7 @@ MIT 只给代码权利，不给商标权。
 ================================================================================
 
   · src/core/ 下全部内核模块（calendar / almanac / four-pillars / purple-star / mystic-gates /
-    six-ren / six-lines / plum-blossom / geomancy / common / features，共 241 个 .js 文件 31,425 行；另有 kangxi / guanyin / dreams 三份按需 JSON 数据集）
+    six-ren / six-lines / plum-blossom / geomancy / common / features，共 242 个 .js 文件 31,465 行；另有 kangxi / guanyin / dreams 三份按需 JSON 数据集）
   · src/shared/ 共享层（1 个文件 55 行：版本与主题偏好设置）
   · src/ui/ 界面模块与 src/app.js、src/app.css（浏览器 PWA 外壳）
   · scripts/ 数据管线（build-data / build-docs / gen-sources / gen-sw / pan-gen）
