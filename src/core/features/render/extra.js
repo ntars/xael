@@ -1442,6 +1442,7 @@ export function tianyiText(ent, text) {
     for (const [k, v] of Object.entries(TIANYI)) L.push(`${k}：${v.join('、')}`);
     L.push('可带天干查询（例：天乙贵人 甲）。');
   }
+  L.push('参证：《李虚中命书》「甲戊庚得乙丑癸未，乙得庚子戊申，己得丙子甲申，丙丁得丁酉乙亥，壬癸得乙卯癸巳，六辛得丙寅戊午是也」——十天干天乙贵人二支 10/10 与 TIANYI 相符。');
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文天乙贵人诗直列）。');
   return { text: L.join('\n') };
