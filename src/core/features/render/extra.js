@@ -20,6 +20,7 @@ import { solarToLunisolar } from '../../calendar/lunisolar.js';
 import { shiEDaBaiOf, shiERiOf, fuduanOf, jinFuJingOf } from '../../yuxiaji/index.js';
 import { cuiguanOf, SAN_JI, LIU_XIU } from '../../cuiguan/index.js';
 import { WUGUAN, LIUFU, wuguanText, liufuText } from '../../renlun/index.js';
+import { SAN_GUA, tianyuOf } from '../../tianyu/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 const D = (ent) => (ent && ent.date && ent.date.year ? ent.date : null);
@@ -318,5 +319,22 @@ export function renlunText(ent, text) {
   }
   L.push('口径：五官取原文所列口、鼻、耳、目、人中及五司；六府取两辅骨、两颧骨、两颐骨三对。');
   L.push('证据档：B（原文直列五官六府；只作部位索引）。');
+  return { text: L.join('\n') };
+}
+
+
+export function tianyuText(ent, text) {
+  const t = String(text || '');
+  const shan = ['寅', '甲', '卯', '乙', '辰', '巽', '巳', '丙', '申', '庚', '酉', '辛', '戌', '乾', '亥', '壬', '午', '丁', '未', '坤', '子', '癸', '丑', '艮'].find((x) => t.includes(x + '龙') || t.includes(x + '山') || t.includes(x));
+  const r = shan ? tianyuOf(shan) : null;
+  const L = [];
+  L.push('【天玉经三卦】依《天玉经》二十四龙分江东、江西、南北三卦。');
+  if (r) L.push(`龙位：${r.shan}｜所属卦：${r.gua}｜本卦八龙：${r.list.join('、')}`);
+  else {
+    for (const [k, v] of Object.entries(SAN_GUA)) L.push(`${k}卦：${v.join('、')}`);
+    L.push('可带龙位查询（例：天玉经 寅龙）。');
+  }
+  L.push('口径：三卦各收贪、巨、武三吉砂水；只作龙位归类，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列三卦二十四龙）。');
   return { text: L.join('\n') };
 }

@@ -14,7 +14,8 @@ import { suixingOfBranch } from '../src/core/suixing/index.js';
 import { shiEDaBaiOf, shiERiOf, fuduanOf, jinFuJingOf } from '../src/core/yuxiaji/index.js';
 import { cuiguanOf, SAN_JI, LIU_XIU } from '../src/core/cuiguan/index.js';
 import { WUGUAN, LIUFU, wuguanText } from '../src/core/renlun/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText } from '../src/core/features/render/extra.js';
+import { SAN_GUA, tianyuOf } from '../src/core/tianyu/index.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -114,6 +115,12 @@ eq(WUGUAN.length, 5, '五官五项');
 eq(LIUFU.length, 3, '六府三对');
 ok(wuguanText().includes('监察官'), '五官分司含监察官');
 
+/* 天玉经三卦 */
+eq(tianyuOf('寅').gua, '江东', '寅属江东卦');
+eq(tianyuOf('申').gua, '江西', '申属江西卦');
+eq(tianyuOf('午').gua, '南北', '午属南北卦');
+eq(Object.values(SAN_GUA).flat().length, 24, '三卦二十四龙');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -130,6 +137,7 @@ ok((await yuxiajiText(ent, '玉匣记')).text.includes('伏断日：虚星'), '�
 ok((await jinFuJingText(ent, '金符经')).text.includes('值日星'), '金符经出料');
 ok((await cuiguanText(ent, '催官篇 震龙')).text.includes('三吉'), '催官出料');
 ok((await renlunText(ent, '五官')).text.includes('保寿官'), '人伦五官出料');
+ok((await tianyuText(ent, '天玉经 寅龙')).text.includes('江东'), '天玉三卦出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 
