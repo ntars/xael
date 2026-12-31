@@ -48,6 +48,7 @@ import { WULONG, wulongOf } from '../../wulong/index.js';
 import { YANG_GAN, YIN_GAN, yinyangOf } from '../../yuzhao/index.js';
 import { SI_SHI, WU_HAI, SI_SHOU, zangshuOf } from '../../zangshu/index.js';
 import { SHIGUAN, shiguanOf } from '../../shiguan/index.js';
+import { SANYUAN_FANG, tianyuanOf } from '../../tianyuan/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
 import { fourPillarsChart } from '../../four-pillars/chart.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
@@ -858,5 +859,22 @@ export function liuzhuangText(ent, text) {
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列五行部位与五官六府）。');
+  return { text: L.join('\n') };
+}
+
+
+export function tianyuanText(ent, text) {
+  const t = String(text || '');
+  const fang = ['离', '坤', '兑', '巽', '乾', '艮', '震', '坎'].find((x) => t.includes(x));
+  const r = fang ? tianyuanOf(fang) : null;
+  const L = [];
+  L.push('【天元五歌三元方位】依《天元五歌》上元、下元方位归类。');
+  if (r) L.push(`方位：${r.方}｜元：${r.元}`);
+  else {
+    for (const [k, list] of Object.entries(SANYUAN_FANG)) L.push(`${k}：${list.join('、')}`);
+    L.push('可带方位查询（例：天元五歌 离）。');
+  }
+  L.push('口径：只作方位归类，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列上元下元四卦）。');
   return { text: L.join('\n') };
 }
