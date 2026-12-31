@@ -5,7 +5,7 @@
 
 import { daySexagenary } from '../../calendar/sexagenary.js';
 import { xiu28Of } from '../../almanac/lunar-mansions.js';
-import { taiyiBamenChart } from '../../taiyi-bamen/index.js';
+import { taiyiBamenChart, taiyiBamenDaily, taiyiYearDoorOfYear } from '../../taiyi-bamen/index.js';
 import { JIUXING, SANJI, fengXing, jiuXingShengKe } from '../../kanyu-core/index.js';
 import { XIU_WUXING, ZHENG_XIU, liMingYuan, siyuJiXiong, SIYU } from '../../qizheng/index.js';
 import { WUXING_ORDER, wuxingShengChengOf, wuxingOfGan, wuxingOfZhi } from '../../wuxing-dayi/index.js';
@@ -168,16 +168,20 @@ export function taiyiBamenText(ent, text) {
   const gz = dayGzOf(d);
   const r = taiyiBamenChart(gz[0], gz[1]);
   if (!r) return { prompt: '日柱不在可算范围，请调整历元。' };
+  const daily = taiyiBamenDaily(gz[0], gz[1]);
+  const yearDoor = taiyiYearDoorOfYear(d.year);
   const L = [];
   L.push('【太乙八门入式】依《黄帝太乙八门入式诀》以日干支入式，阳卦顺行、阴卦逆行。');
-  L.push(`历元：${dayGzLine(d)}（${r.yinYang}日）`);
+  L.push(`历元：${dayGzLine(d)}（${r.yinYang}日，${r.xun}旬）`);
   L.push(`起宫：第 ${r.start} 宫；行 ${r.path.length - 1} 步，落第 ${r.palace} 宫（${r.gua}宫）`);
   L.push(`所得八门：${r.door || '中宫不立门'}${r.door ? '' : '（落中五宫，不立门）'}`);
   L.push(`三奇：${r.sanQiText}`);
   L.push(`所历宫位门序：${r.pathDoors.join(' → ')}`);
-  L.push('口径：甲日定起宫，本干从甲推进干序；九宫按 1 至 9 线性回卷，落 5 为中宫不立门。');
-  L.push('参证：《黄帝太乙八门逆顺生死诀·阳遁》「甲子一休，甲戌三伤，甲申六开，甲午八生」、《太乙金镜式经·推八门所主法》「生门直艮位东北……伤门直震位正东」、《钦定协纪辨方书·八门九星定例歌》「伤门三震位……生任居艮」——门宫 3震伤 / 8艮生 逐条对拍全符（旧版 3生/8伤 已校正）。');
-  L.push('证据档：B（原文入式歌、逆顺生死诀起宫/门宫表与八节配宫逐条对拍；逐日配干为结构推导）。');
+  L.push('口径：以日干支所属旬首（甲子/甲戌/甲申/甲午/甲辰/甲寅）定起宫，本干从甲推进干序；阳日顺行、阴日逆行；九宫按 1 至 9 线性回卷，落 5 为中宫不立门。非甲日推进为结构推导，原书无逐日配干明文。');
+  if (daily) L.push(`另法（《黄帝太乙八门入式诀·官私备用法》/《黄帝太乙八门逆顺生死诀》「休门三日移一宫」60 日表）：本日休门在第 ${daily.xiuPalace} 宫（${daily.xiuGua}宫），本宫门 ${daily.benGongDoor}；与起式歌法异说并存，不合并。`);
+  if (yearDoor) L.push(`岁计八门（《太乙金镜式经·推八门占岁计法》）：${d.year} 年直门 ${yearDoor.door}（入直门 ${yearDoor.yearsIn} 年）；原书算例：开元十二年甲子开门、三十一年甲午休门。`);
+  L.push('参证：《黄帝太乙八门逆顺生死诀·阳遁》「甲子一休，甲戌三伤，甲申六开，甲午八生」、《太乙金镜式经·推八门所主法》「生门直艮位东北……伤门直震位正东」、《钦定协纪辨方书·八门九星定例歌》「伤门三震位……生任居艮」——门宫 3震伤 / 8艮生 逐条对拍全符（旧版 3生/8伤 已校正）；另法 60 日表 60/60 与岁计八门原书算例 2/2 逐条对拍全符。');
+  L.push('证据档：B（主法起式歌：六甲起宫/门宫/八节逐条对拍；非甲日推进为结构推导）/ A（另法 60 日表与岁计八门原文直证）。');
   return { text: L.join('\n') };
 }
 
@@ -544,13 +548,18 @@ export function taiyiJingText(ent, text) {
   const y = d ? d.year : null;
   if (!y) return { prompt: '请先填历元（公历年份），以年积推太乙所在宫。' };
   const r = taiyiPalaceOfYear(y);
+  const liang = taiyiPalaceOfJinian(707501061);
+  const ju = ((r.jinian % 72) + 71) % 72 + 1;
   const L = [];
-  L.push('【太乙九宫行宫】依《太乙金镜式经·推太乙所在法》推太乙所在宫与入宫年数。');
+  L.push('【太乙九宫行宫】依《太乙金镜式经·积太乙所在法》推太乙所在宫与入宫年数。');
   L.push(`历元：${y} 年｜上元积年 ${r.jinian}（开元十二年甲子锚 1937281，逐年加一算）`);
-  L.push(`太乙所在：第 ${r.palace} 宫｜入宫以来 ${r.yearsIn} 年（余 ${r.residue}）`);
+  L.push(`太乙所在：第 ${r.palace} 宫｜入宫第 ${r.yearsIn} 年（3 年一宫；小周余 ${r.residue}）`);
   L.push('行宫次序：' + TAIYI_PALACES.map((p) => p + '宫').join(' → ') + '（不游中五）');
-  L.push('口径：积年以周纪 360、元法 72、小周 24 依次取余，三约取宫数；中五宫不入行宫。');
-  L.push('证据档：B（推太乙所在法原文直证；上元积年取原书开元十二年甲子锚点）。');
+  L.push('口径：积年以周纪 360、元法 72、小周 24 依次取余；24 年小周 8 宫、每宫 3 年，余 1–24（0 作 24）按第 1–3 年一宫、第 4–6 年二宫……顺行不游中五。');
+  L.push(`原书算例：梁天监三年甲申岁六月八日积日 707501061（余 261→45→21，261/60 得 4 余 21 入第五纪）→ 第 ${liang.palace} 宫（与原文「今日太乙在八宫」相符）。`);
+  L.push(`参证：《太乙秘书·定主客胜负阳局七十二局》阳局 72 局太乙宫位循环（在库节录 67 局）逐局对拍全符；本年为阳局第 ${ju} 局。`);
+  L.push('异文：底本「推上元积年」另见「到唐开元十五年甲子岁通前计四万八百一算」一句，与「开元十二年甲子积一百九十三万七千二百八十一算」不合；本仓以开元十二年甲子 1937281 为锚，不取前句。');
+  L.push('证据档：A（规则/锚点/算例原文直证，并与《太乙秘书》阳局七十二局逐局对拍）。');
   return { text: L.join('\n') };
 }
 

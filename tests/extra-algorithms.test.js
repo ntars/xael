@@ -152,8 +152,8 @@ function ok(cond, label) { if (cond) pass += 1; else { fail += 1; console.error(
 
 /* 太乙八门 */
 const tb = taiyiBamenChart('乙', '酉');
-eq([tb.palace, tb.door, tb.gua, tb.yinYang, tb.start], [8, '生', '艮', '阴', 9], '太乙八门 乙酉日 → 8宫生门艮（2026-12-31 校正门宫）');
-eq(tb.pathDoors, ['景', '生'], '太乙八门 路径门序');
+eq([tb.palace, tb.door, tb.gua, tb.yinYang, tb.start], [3, '伤', '震', '阴', 4], '太乙八门 乙酉日 → 3宫伤门震（甲申旬阴遁起4宫；2026-12-31 第二十三辑按旬首校正）');
+eq(tb.pathDoors, ['杜', '伤'], '太乙八门 路径门序');
 eq(taiyiBamenChart('甲', '子').palace, 1, '甲子日阳卦起一宫');
 eq(taiyiBamenChart('X', '子'), null, '非法天干返回 null');
 

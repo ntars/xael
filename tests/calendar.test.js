@@ -17,6 +17,9 @@ import {
 import {
   daySexagenary, daySexagenaryIndex, yearSexagenary, monthSexagenary, hourSexagenary, effectiveDay, hourBranchIndex,
 } from '../src/core/calendar/sexagenary.js';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 let pass = 0, fail = 0;
 function eq(actual, expected, label) {
@@ -316,6 +319,32 @@ eq(monthView(2024, 2).length, 29, '2024-02 月视图 29 天');
     for (let m = 1; m <= 12; m++) if (fourPillarsChart({ y, m, d: 15, h: 12 }).lunar !== lunarTextFull(y, m, 15)) spot++;
   }
   eq(spot, 0, '四柱·1901—2100 逐月望日农历日相合');
+}
+
+/* ---- 黄历胎神/逐日宜忌查证路径（第二十三辑）：库内三书均无六十甲子胎神表，维持 C ---- */
+{
+  const dir = fileURLToPath(new URL('../refs-texts/', import.meta.url));
+  const files = readdirSync(dir);
+  const readFlat = (title) => {
+    const f = files.find((x) => x.startsWith(`《${title}》-`));
+    if (!f) throw new Error('missing book ' + title);
+    return readFileSync(join(dir, f), 'utf8').replace(/\s+/g, '');
+  };
+  const yuxiaji = readFlat('玉匣記');
+  const yzss = readFlat('阳宅十书');
+  const xieji = readFlat('钦定协纪辨方书');
+  eq((yuxiaji.match(/胎神/g) || []).length, 0, '《玉匣記》通行本「胎神」0 命中（只有人神所在日）');
+  eq((yzss.match(/胎神/g) || []).length, 3, '《阳宅十书》「胎神」仅 3 见（开门修造/修门杂忌，非六十甲子表）');
+  eq(yzss.includes('甲己日六甲胎神占門不宜修造'), true, '《阳宅十书》「甲己日六甲胎神占門不宜修造」在库（仅占门，非逐日方位表）');
+  eq(yzss.includes('胎神三九月占'), true, '《阳宅十书》「胎神三九月占」在库（仅占月，非逐日方位表）');
+  eq((xieji.match(/胎神/g) || []).length, 1, '《钦定协纪辨方书》「胎神」仅 1 见（灾煞释义，非逐日表）');
+  eq(xieji.includes('灾煞者三合五行胎神也'), true, '《钦定协纪辨方书》胎神仅见「灾煞者三合五行胎神也」');
+  const taishanSamples = ['占门栖', '碓磨门', '厨灶栖', '仓库床'];
+  const hits = [yuxiaji, yzss, xieji].filter((t) => taishanSamples.some((x) => t.includes(x))).length;
+  eq(hits, 0, '库内三书均无通书六十甲子胎神方位表（占门栖/房内东/碓磨门… 0 命中）');
+  const d = almanacDaily(2024, 2, 10);
+  eq(d.通例参考.includes('胎神表为通书通例、原书无载'), true, '黄历出料仍标胎神表为通书通例、原书无载（C 档）');
+  eq(!!d.按神推 && Array.isArray(d.按神推.宜), true, '逐日宜忌另有《协纪》按神推生成法并列（A 档原理）');
 }
 
 export const passed = pass;

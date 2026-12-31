@@ -14,7 +14,7 @@
 [![GitHub license](https://img.shields.io/github/license/ntars/xael?style=flat-square)](./LICENSE)
 [![JavaScript](https://img.shields.io/badge/javascript-ES2020%2B-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg?style=flat-square&color=6da86a)](#)
-[![Tests](https://img.shields.io/badge/tests-2751%20assertions-blue.svg?style=flat-square)](#)
+[![Tests](https://img.shields.io/badge/tests-3380%20assertions-blue.svg?style=flat-square)](#)
 [![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8.svg?style=flat-square)](#)
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF.svg?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
 
@@ -80,7 +80,7 @@
 | 运行时 | 原生 JavaScript（ES2020+），浏览器 | 零运行时 npm 依赖 |
 | 构建 | Vite 5（仅构建期） | `package.json` 的 `devDependencies` 声明 |
 | 开发环境 | Node.js ≥ 18、npm | 见「快速开始」 |
-| 测试 | Node 直跑（`tests/`，无测试框架） | `npm test` 2751 项断言 |
+| 测试 | Node 直跑（`tests/`，无测试框架） | `npm test` 3380 项断言 |
 | 自检与验收 | `tools/preflight.js`、`tools/accept.mjs`、`tools/check-algo.mjs` | `npm run check` 15 项、`npm run accept` 23 项 |
 | PWA | 构建期生成 `sw.js` | `scripts/gen-sw.mjs` |
 
@@ -98,7 +98,7 @@ npm run data      # 生成 public/data、public/docs、public/sources.html
 npm run build     # 产出静态 dist/ 并生成离线 sw.js
 ```
 
-验证：`npm test`（2751 项断言，0 失败）。升级：`git pull && npm install && npm run build`；卸载：删除克隆目录即可，本产品不写系统级文件。
+验证：`npm test`（3380 项断言，0 失败）。升级：`git pull && npm install && npm run build`；卸载：删除克隆目录即可，本产品不写系统级文件。
 
 部署：将 `dist/` 作为静态站点托管（GitHub Pages 或任意静态托管），保留 Service Worker 与 `manifest` 路由；详细步骤与缓存升级注意事项见 [docs/DEPLOY.md](./docs/DEPLOY.md)。
 
@@ -109,12 +109,12 @@ node -v            # 需 ≥ 18
 npm install        # 仅装开发依赖（Vite 等），运行时零依赖
 npm run data       # 生成 public/data、public/docs、public/sources.html
 npm run dev        # 本地开发预览
-npm test           # 单测 2751 项断言，0 失败
+npm test           # 单测 3380 项断言，0 失败
 npm run check      # 发布前自检 15 项（版本真源 / 断言数 / 引用 / 读法 / 不变量 / 产物 / 瘦包 / 底本著录对账）
 npm run accept     # 端到端验收 23 项（与单测断言数是两套口径，不可互相替代）
 ```
 
-预期结果：`npm test` 报告 2751 项断言通过；`npm run check` 15 项全部通过；`npm run accept` 23 项全部通过；`node tools/check-algo.mjs --all` 输出「实质算法 155 条，待反推空壳 0 条」。
+预期结果：`npm test` 报告 3380 项断言通过；`npm run check` 15 项全部通过；`npm run accept` 23 项全部通过；`node tools/check-algo.mjs --all` 输出「实质算法 155 条，待反推空壳 0 条」。
 
 ## 9. 配置说明
 
@@ -186,7 +186,7 @@ docs/                   设计 / 校勘 / 证据等文档
 | --- | --- | --- |
 | 首屏 JS gzip | 约 46 KB | 懒载拆分后，`npm run accept` 在 260 KB 预算内 |
 | 首屏 GitHub 请求 | 0 次 | `npm run accept` 检查 |
-| 单测断言 | 2751 项 | `npm test` |
+| 单测断言 | 3380 项 | `npm test` |
 
 更细的分场景数据与瓶颈分析见 [docs/PERF.md](./docs/PERF.md)。
 
@@ -226,6 +226,8 @@ docs/                   设计 / 校勘 / 证据等文档
 - 继续补齐十二支门类的底本明文与证据档，减少文献占位。
 - 以 `SOURCES.json` 的待核实条目为池，逐条核实并补入算法。
 - 维护回归集与 `accept` 检查项，保持首屏预算。
+
+**已完成（2026-12-31，第二十三辑）**：太乙门/太乙宫原文对拍与命卦/黄历复核——查太乙宫 **B→A**（《太乙金镜式经·积太乙所在法》24 年小周 8 宫每宫 3 年，校正余数映射旧 n=21 误作 9 宫/ n=0 误作 1 宫；原书梁天监三年积日 707501061 → 八宫、入第五纪；《太乙秘书·定主客胜负阳局七十二局》在库 67 局逐局 67/67 全符；异文「开元十五年甲子…四万八百一算」不取），排太乙门 **B（主法起式歌：非甲日改按旬首起宫，推进仍结构推导）/ A（另法：官私备用法与休门三日移一宫 60 日表 60/60；太乙金镜岁计八门 724 开/754 休 2/2）**；命卦复核 360 样本差 300、两法并列维持 A/C；黄历胎神玉匣記 0/阳宅十书 3/协纪 1 均无六十甲子表、逐日宜忌通书表维持 C。注册表补/改章级引用 5 条，build-data 329→333、原文命中 161→166、整书 161→160、未命中 0，check-cites 352→356；被引底本 87→88（《太乙秘书》新入引）/零引用 425→424；新增 `tests/taiyi-jing.test.js` 32 项、扩 `tests/taiyi-bamen.test.js` 37→65 项，全量断言 3307→3380。
 
 **已完成（2026-12-31，第二十二辑）**：非奇门 B/C 盘点，修正滞后的紫微两条 C——解四化 C→A（三卷本安禄权科忌四星变化诀十干十句，40/40 与 10 年盘 10/10 对拍；壬科天府/左辅异说）、排紫微安星 C→B（安身命例 6/6、五行局紫微例、十四主星 168/168、命主/身主 12/12、辅星 14/14；紫微生日原文表重日未逐格机读、大限/魁钺/宫名异说并记，不夸大）。其余 C（命卦默认捷法、黄历胎神/逐日宜忌、刻家、观音签、康熙笔画、五格、解梦词库）复核维持；B 档索引条目维持。注册表补章级引用 6 条，build-data 324→329、原文命中 154→161、整书 163→161、未命中 0，check-cites 352 条 0 问题；被引底本 87/零引用 425；新增 `tests/ziwei-sanjuan.test.js` 35 项，全量断言 3272→3307。
 

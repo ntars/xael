@@ -81,6 +81,22 @@ eq(c.八方.find((x) => x.星 === '生气').卦, '乾', '兑宅生气在乾（�
   eq(t(1985, '男').命卦数, 6, '三元九宫：下元甲子次年男逆行一步至乾六');
 }
 
+/* ---------- 命卦两派差异量化（默认后两位捷法 vs 三元九宫 180 年表） ---------- */
+{
+  let total = 0, diff = 0;
+  for (let y = 1864; y < 2044; y++) {
+    for (const g of ['男', '女']) {
+      total += 1;
+      if (lifeGua(y, g).命卦数 !== lifeGuaSanYuan(y, g).命卦数) diff += 1;
+    }
+  }
+  eq(total, 360, '命卦两派对拍样本 360（1864–2043 × 男女）');
+  eq(diff, 300, '命卦默认后两位捷法 vs 三元九宫 180 年表：360 样本差 300（同 60）');
+  const c1984 = eightMansionsChart(1984, '男');
+  ok(c1984.命卦 === '艮' && c1984.三元命卦 && c1984.三元命卦.卦 === '兑', '1984 男命卦两说并列：默认艮、三元九宫兑');
+  ok(c1984.口径.includes('另附三元九宫法') && c1984.口径.includes('两派不同源'), '查命卦口径明标两法并存不合并');
+}
+
 /* ---------- 《阳宅十书》逐条对拍（第五辑入藏，2026-12-31） ---------- */
 const yzssFile = readdirSync(fileURLToPath(new URL('../refs-texts', import.meta.url))).find((f) => f.startsWith('《阳宅十书》-'));
 const yzssRaw = yzssFile ? readFileSync(join(fileURLToPath(new URL('../refs-texts', import.meta.url)), yzssFile), 'utf8') : '';
