@@ -79,6 +79,7 @@ import { TIANYI, tianyiOf } from '../../tianyi/index.js';
 import { TIAN_SHE, MU_CANG, TU_WANG, tiansheOf } from '../../tianshe/index.js';
 import { CHUYOU, HUANWEI, taisuiOf } from '../../taisui/index.js';
 import { TIAN_EN, YUE_EN, tianenOf } from '../../tianen/index.js';
+import { WANGXIANG, wangxiangOf } from '../../wangxiang/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1430,5 +1431,22 @@ export function tianenText(ent, text) {
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function wangxiangText(ent, text) {
+  const t = String(text || '');
+  const season = ['春', '夏', '秋', '冬'].find((x) => t.includes(x)) || (t.includes('四季') || t.includes('土') ? '四季' : null);
+  const r = season ? wangxiangOf(season) : null;
+  const L = [];
+  L.push('【玉匣用日旺相】依《玉匣記》用日法，五行当令旺、受生相、克令死、受克囚、来生衰。');
+  if (r) L.push(`${r.季}：旺 ${r.旺}｜相 ${r.相}｜休 ${r.休}｜囚 ${r.囚}｜死 ${r.死}`);
+  else {
+    for (const [k, v] of Object.entries(WANGXIANG)) L.push(`${k}：旺${v.旺}、相${v.相}、休${v.休}、囚${v.囚}、死${v.死}`);
+    L.push('可带季节查询（例：用日旺相 春）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文以生克定旺相休囚死直列）。');
   return { text: L.join('\n') };
 }
