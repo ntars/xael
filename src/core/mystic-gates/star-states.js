@@ -79,6 +79,35 @@ export function qifaStarSeasonOf(starOrWx, monthZhi) {
   };
 }
 
+/** 两说出处/口径（供并列显示与测试） */
+export const STAR_SEASON_SPEC = {
+  宝鉴: {
+    书: '《奇门宝鉴·释气应》',
+    口径: '我生之月为旺、我同之月为相、我克之月为休、克我之月为囚、生我之月为废',
+  },
+  法窍: {
+    书: '《奇门法窍·烟波钓叟赋注释》',
+    口径: '同行旺、我生相、生我废、我克休、克我囚',
+  },
+};
+
+/**
+ * 两说并列：同星同月同时给出宝鉴气/法窍气（不合并，不改 starSeasonOf/starVerdictOf）。
+ * @param {string} starOrWx 星名或五行
+ * @param {string} monthZhi 月支
+ */
+export function starDualSeasonOf(starOrWx, monthZhi) {
+  const wx = STAR_ELEMENT[starOrWx] || starOrWx;
+  const b = starSeasonOf(wx, monthZhi);
+  const q = qifaStarSeasonOf(starOrWx, monthZhi);
+  return {
+    月支: monthZhi,
+    宝鉴: { 气: b.气, 依据: b.依据 },
+    法窍: { 气: q.气, 依据: q.依据 },
+    出处: STAR_SEASON_SPEC,
+  };
+}
+
 /**
  * 九星气应：以「我生之月为旺、我同之月为相、我克之月为休、克我之月为囚、生我之月为废」。
  * @param {string} wx 星之五行

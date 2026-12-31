@@ -14,6 +14,7 @@ import { mysticGatesMirrorChart } from '../../mystic-gates/mirror-chart.js';
 import { mysticGatesYearChart, mysticGatesMonthChart } from '../../mystic-gates/year-month-chart.js';
 import { mysticGatesFlyingChart } from '../../mystic-gates/flying-chart.js';
 import { mysticGatesPatternsOf } from '../../mystic-gates/patterns.js';
+import { qifaStarSeasonOf, STAR_SEASON_SPEC } from '../../mystic-gates/star-states.js';
 import { ZHI12, GONG8, tidy, dot, zhGender } from './shared.js';
 import { sixRenChart } from '../../six-ren/chart.js';
 import { sixRenBifaOf, JUDGED } from '../../six-ren/bifa.js';
@@ -24,6 +25,21 @@ function gongCells(cells, key) {
     const c = cells.find((x) => x.宫 === p);
     return '宫' + p + (c && c[key] ? c[key] : '—');
   }).join(' ');
+}
+
+/** 九星旺相两说并列（宝鉴表 vs 法窍表；不合并、不改判定） */
+function starDualLines(ss) {
+  if (!ss || !ss.星 || !ss.星.length) return [];
+  const mn = ss.月令;
+  const rows = ss.星.map((x) => {
+    const q = qifaStarSeasonOf(x.名, mn).气 || '—';
+    return x.名 + ' 宝鉴「' + x.气 + '」／法窍「' + q + '」';
+  });
+  return [
+    '九星旺相两说并列（' + mn + '月）：' + rows.join('、') + '。',
+    '口径：宝鉴依' + STAR_SEASON_SPEC.宝鉴.书 + '「' + STAR_SEASON_SPEC.宝鉴.口径 + '」；法窍依'
+      + STAR_SEASON_SPEC.法窍.书 + '「' + STAR_SEASON_SPEC.法窍.口径 + '」；两说并存不合并，本法 starSeasonOf/starVerdictOf 判定仍依宝鉴（法窍论九星旺相「大凶无气化吉…小凶无气不足虑」与宝鉴「小凶有气亦丁忧」亦两说并存）。',
+  ];
 }
 
 /** 地盘仪：从 cells 里取该宫的地盘干（日家不单列地盘对象） */
@@ -124,7 +140,7 @@ export function mysticGatesHourText(ent, text) {
       + '气应依《奇门宝鉴·释气应》——九星「以我生之月为旺、我同之月为相、我克之月为休、克我之月为囚、生我之月为废」，'
       + '与常法「当令者旺」相反（如水星旺于寅卯木月）；「大凶无气交为小，小凶有气亦丁忧」。');
   }
-  L.push('九星旺相异说（《奇门法窍·烟波钓叟赋注释》）：同行旺/我生相/生我废/我克休/克我囚（如天蓬水旺亥子、相寅卯、废申酉、休巳午、囚辰戌丑未），与本法《奇门宝鉴》「我生旺/同相」异说并存不合并；法窍论九星旺相「大凶无气化吉…小凶无气不足虑」与宝鉴「小凶有气亦丁忧」亦两说并存。');
+  for (const line of starDualLines(c.九星气应)) L.push(line);
   L.push('口径：' + dot(tidy(c.口径)));
   // 文献依据：起局、值符加时干、值使数宫法三条都有《奇门遁甲统宗》算例直证，另附《奇门宝鉴》篇名备查
   L.push('依据：《奇门遁甲统宗·遁甲起例》，另见《奇门宝鉴·释直符直使》——起局按拆补法（节气定上中下元、符头甲己定元），'
@@ -331,6 +347,7 @@ export function mysticGatesPatternsText(ent) {
     L.push('十干克应：' + r.十干克应.slice(0, 6).map((x) => x.宫 + '宫' + x.天盘干 + '加' + x.地盘干 + '「' + x.patternName + '」' + x.吉凶).join('；')
       + (r.十干克应.length > 6 ? '（另 ' + (r.十干克应.length - 6) + ' 宫从略）' : '') + '。');
   }
+  for (const line of starDualLines(r.九星气应)) L.push(line);
   L.push('总评：' + dot(tidy(r.总评)));
   if (r.破格提示) L.push('破格提示：' + dot(tidy(r.破格提示)));
   if (r.缺口) L.push('缺口：' + dot(tidy(r.缺口)));

@@ -62,7 +62,7 @@ const ZHI = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉
   ok(qmHan.includes('与我同行即为旺我生之月诚为相废于父母休于财囚于鬼兮真不妄'), '烟波钓叟赋注释：九星旺相休囚歌诀原文在库');
   ok(qmHan.includes('天蓬水星旺于亥子月水同类也相于寅卯月水生木也'), '烟波钓叟赋注释：天蓬水星月令释文在库');
   const outH = mysticGatesHourText(ent).text;
-  ok(outH.includes('九星旺相异说') && outH.includes('同行旺/我生相') && outH.includes('异说并存不合并'), '排奇门出料：带九星法窍/宝鉴异说声明');
+  ok(outH.includes('九星旺相两说并列') && outH.includes('宝鉴「') && outH.includes('法窍「') && outH.includes('两说并存不合并') && outH.includes('《奇门宝鉴·释气应》') && outH.includes('《奇门法窍·烟波钓叟赋注释》'), '排奇门出料：九星宝鉴/法窍两说并列与出处口径');
 }
 
 /* ---------- 2. 天地盘干生克五类（与十干克应并行不替代） ---------- */

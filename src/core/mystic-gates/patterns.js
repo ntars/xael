@@ -489,6 +489,7 @@ export function mysticGatesPatternsOf(input) {
     阴阳遁: pan['遁'],
     局数: pan['局'],
     旬首: pan['旬首'],
+    九星气应: pan['九星气应'],
     十干克应: hits,
     吉格: d.吉格,
     凶格: d.凶格,
