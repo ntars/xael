@@ -44,7 +44,7 @@ const ent = { date: { year: 2024, month: 12, day: 25 }, time: { hour: 23 } };
   const fP = FEATURES.find((x) => x.key === 'mystic-gates-patterns');
   ok(fP && ['论奇仪迫制', '论八门迫制', '门宫迫制'].every((x) => fP.source.includes(`《奇门法窍·${x}》`)), '解奇门格局注册表出处含奇门法窍迫制 3 章');
   const outP = mysticGatesPatternsText(ent).text;
-  ok(outP.includes('门宫迫制') && outP.includes('MEN_PO 8/8') && outP.includes('未收宫迫'), '解奇门格局出料带门迫 8/8 对拍与宫迫未收说明');
+  ok(outP.includes('门宫迫制') && outP.includes('MEN_PO 8/8') && outP.includes('宫迫 GONG_PO 8/8') && outP.includes('义/和）未收'), '解奇门格局出料带门迫/宫迫 8/8 对拍与义和未收说明');
 }
 
 /* ---------- 2. 异说并存（不合并） ---------- */
