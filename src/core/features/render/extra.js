@@ -76,6 +76,7 @@ import { FU72, zhenfuOf } from '../../zhenfu/index.js';
 import { SANYUAN_SHUI, sanyuanShuiOf } from '../../yangzhai-sanyuan/index.js';
 import { SHENGJIANG, JISHI, zhenfuGongOf } from '../../zhenfu-gong/index.js';
 import { TIANYI, tianyiOf } from '../../tianyi/index.js';
+import { TIAN_SHE, MU_CANG, TU_WANG, tiansheOf } from '../../tianshe/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1374,5 +1375,23 @@ export function tianyiText(ent, text) {
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文天乙贵人诗直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function tiansheText(ent, text) {
+  const t = String(text || '');
+  const season = ['春', '夏', '秋', '冬'].find((x) => t.includes(x)) || null;
+  const r = season ? tiansheOf(season) : null;
+  const L = [];
+  L.push('【玉匣天赦母仓】依《玉匣記》天赦、母仓吉日，逐季照录。');
+  if (r) L.push(`${r.季}：天赦 ${r.天赦}；母仓 ${r.母仓}`);
+  else {
+    for (const k of ['春', '夏', '秋', '冬']) L.push(`${k}：天赦 ${TIAN_SHE[k]}；母仓 ${MU_CANG[k].join('、')}`);
+    L.push('土王用事后：巳、午日。');
+    L.push('可带季节查询（例：天赦母仓 春）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文天赦母仓直列）。');
   return { text: L.join('\n') };
 }
