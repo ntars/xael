@@ -78,6 +78,7 @@ import { SHENGJIANG, JISHI, zhenfuGongOf } from '../../zhenfu-gong/index.js';
 import { TIANYI, tianyiOf } from '../../tianyi/index.js';
 import { TIAN_SHE, MU_CANG, TU_WANG, tiansheOf } from '../../tianshe/index.js';
 import { CHUYOU, HUANWEI, taisuiOf } from '../../taisui/index.js';
+import { TIAN_EN, YUE_EN, tianenOf } from '../../tianen/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1408,6 +1409,24 @@ export function taisuiText(ent, text) {
   else {
     for (const f of ['东', '南', '中', '西', '北']) L.push(`${f}：出游 ${CHUYOU[f]}；还位 ${HUANWEI[f]}`);
     L.push('可带方位查询（例：太岁出游 东）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function tianenText(ent, text) {
+  const nums = (String(text || '').match(/\d+/g) || []).map(Number);
+  const m = nums.find((n) => n >= 1 && n <= 12) || null;
+  const r = m ? tianenOf(m) : null;
+  const L = [];
+  L.push('【玉匣天恩月恩】依《玉匣記》天恩十五日与月恩十二月干，逐项照录。');
+  if (r) L.push(`${r.月}月：月恩 ${r.月恩}`);
+  else {
+    L.push('天恩：' + TIAN_EN.join('、'));
+    L.push('月恩：' + Object.entries(YUE_EN).map(([k, v]) => `${k}月${v}`).join('；'));
+    L.push('可带月份查询（例：天恩月恩 1）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
