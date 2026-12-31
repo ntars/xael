@@ -65,6 +65,7 @@ import { RENSHEN_SHI, renshenShiOf } from '../../renshen-shi/index.js';
 import { TIANFAN, tianfanOf } from '../../tianfan/index.js';
 import { SI_LI, SI_JUE, siliOf } from '../../sili/index.js';
 import { BUSIANG, TANBING, tanbingOf } from '../../tanbing/index.js';
+import { SHI_WEN, yilongOf } from '../../yilong/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1184,5 +1185,21 @@ export function tanbingText(ent, text) {
   if (lu && r) L.push(`农历：${lu.y} 年 ${lu.text}，日柱 ${gz}｜四不详日：${r.四不详日 ? '是' : '否'}｜探病忌日：${r.探病忌日 ? '是' : '否'}`);
   L.push('口径：四不详日为农历初四、初七、十六、十九、二十八；探病忌日为壬寅、壬午、庚午、甲寅、乙卯、己卯。');
   L.push('证据档：B（原文歌诀直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function yilongText(ent, text) {
+  const t = String(text || '');
+  const r = yilongOf(t);
+  const L = [];
+  L.push('【疑龙十问】依《疑龙经》十问标题，逐项照录。');
+  if (r) L.push(`第${r.序}问：${r.问}`);
+  else {
+    L.push(SHI_WEN.map((x) => `${x.序}.${x.问}`).join('；'));
+    L.push('可带问序查询（例：疑龙十问 六）。');
+  }
+  L.push('口径：只作条目索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文十问标题直列）。');
   return { text: L.join('\n') };
 }
