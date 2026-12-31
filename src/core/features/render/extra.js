@@ -90,6 +90,7 @@ import { JIAOZHAI, jiaozhaiOf } from '../../jiaozhai/index.js';
 import { WENCHANG, wenchangOf } from '../../wenchang/index.js';
 import { TAIJI, taijiOf } from '../../taiji/index.js';
 import { JINYU, jinyuOf } from '../../jinyu/index.js';
+import { TAOHUA, HONGYAN, taohuaOf, hongyanOf } from '../../taohua/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1627,6 +1628,25 @@ export function jinyuText(ent, text) {
   else {
     for (const [k, v] of Object.entries(JINYU)) L.push(`${k}：${v}`);
     L.push('可带日干查询（例：金舆 甲）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function taohuaText(ent, text) {
+  const t = String(text || '');
+  const zhi = ['亥', '卯', '未', '巳', '酉', '丑', '寅', '午', '戌', '申', '子', '辰'].find((x) => t.includes(x)) || null;
+  const gan = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'].find((x) => t.includes(x)) || null;
+  const r = zhi ? taohuaOf(zhi) : gan ? hongyanOf(gan) : null;
+  const L = [];
+  L.push('【三命桃花红艳】依《三命通会》桃花煞、红艳煞，逐项照录。');
+  if (r) L.push(r.桃花 ? `${r.支}：桃花 ${r.桃花}` : `${r.干}：红艳 ${r.红艳}`);
+  else {
+    L.push('桃花：亥卯未在子、巳酉丑在午、寅午戌在卯、申子辰在酉');
+    L.push('红艳：甲午、乙午、丙寅、丁未、戊子、己辰、庚戌、辛酉、壬巳、癸申');
+    L.push('可带地支或天干查询（例：桃花红艳 亥 / 桃花红艳 甲）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
