@@ -27,6 +27,7 @@ import { XUFU_SECTIONS, xufuOf } from '../../xufu/index.js';
 import { JIANG_ORDER, JIANG, jiangOf } from '../../liuren-jiang/index.js';
 import { TAIYI_PALACES, taiyiJinianOfYear, taiyiPalaceOfJinian, taiyiPalaceOfYear } from '../../taiyi-jing/index.js';
 import { YUGUAN_WUXING, yuguanOf } from '../../yuguan/index.js';
+import { LIUFU as SHEN_LIUFU, liufuOf as shenLiufuOf } from '../../shenxiang/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 const D = (ent) => (ent && ent.date && ent.date.year ? ent.date : null);
@@ -447,5 +448,22 @@ export function yuguanText(ent, text) {
   }
   L.push('口径：只作形相索引，不作现实吉凶建议。');
   L.push('证据档：B（原文五行形与相得五条直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function shenxiangText(ent, text) {
+  const t = String(text || '');
+  const name = ['天府', '人府', '地府'].find((x) => t.includes(x));
+  const r = name ? shenLiufuOf(name) : null;
+  const L = [];
+  L.push('【神相全编六府】依《神相全编》以天府、人府、地府为六府，逐府列部位、宜忌与主运。');
+  if (r) L.push(`${r.府}：部位 ${r.部位}｜宜 ${r.宜}｜忌 ${r.忌}｜主 ${r.主}`);
+  else {
+    for (const x of SHEN_LIUFU) L.push(`${x.府}（${x.部位}）：宜 ${x.宜}；忌 ${x.忌}；主 ${x.主}`);
+    L.push('可带府名查询（例：神相全编 天府）。');
+  }
+  L.push('口径：只作相法条文索引，不作现实吉凶建议；与《人伦大统赋》六府说并存。');
+  L.push('证据档：B（原文三府宜忌直列）。');
   return { text: L.join('\n') };
 }
