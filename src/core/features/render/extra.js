@@ -103,6 +103,7 @@ import { YUEKONG, yuekongOf } from '../../yuekong/index.js';
 import { YANG_GAN as GJ_YANG_GAN, BRANCHES as GJ_BRANCHES, goujiaoOf } from '../../goujiao/index.js';
 import { YIMA, yimaOf } from '../../yima/index.js';
 import { LUSHEN, lushenOf } from '../../lushen/index.js';
+import { MAOFA, JINYE, maofaOf } from '../../tieguandao-maofa/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -1881,6 +1882,23 @@ export function lushenText(ent, text) {
   else {
     for (const [k, v] of Object.entries(LUSHEN)) L.push(`${k}：${v}`);
     L.push('可带天干查询（例：禄神 甲）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function maofaText(ent, text) {
+  const t = String(text || '');
+  const r = maofaOf(t);
+  const L = [];
+  L.push('【铁关刀毛发所属】依《神相铁关刀》毛发所属与五液所属，逐项照录。');
+  if (r) L.push(`${r.类}：${r.部}属${r.属}`);
+  else {
+    L.push('毛发：' + Object.entries(MAOFA).map(([k, v]) => `${k}属${v}`).join('、'));
+    L.push('五液：' + Object.entries(JINYE).map(([k, v]) => `${k}属${v}`).join('、'));
+    L.push('可带部位查询（例：毛发所属 发）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
