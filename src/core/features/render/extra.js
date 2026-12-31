@@ -123,6 +123,7 @@ import { CHUFANG, chufangOf } from '../../chufang/index.js';
 import { CANGKU, XIUCANG, cangkuOf } from '../../cangku/index.js';
 import { ANCHUANG, anchuangOf } from '../../anchuang/index.js';
 import { ZAOCHUANG_JISU, zaochuangOf } from '../../zaochuang/index.js';
+import { HEZHANG, hezhangOf } from '../../hezhang/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2245,6 +2246,23 @@ export function zaochuangText(ent, text) {
     L.push('忌宿：' + ZAOCHUANG_JISU.join('、'));
     L.push('歌诀：心昂奎娄箕尾参，危宿逢之总不安；造床若犯此星宿，十个孩儿九个亡。');
     L.push('可带星宿查询（例：造床忌宿 心）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function hezhangText(ent, text) {
+  const t = String(text || '');
+  const gz = (t.match(/[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/) || [null])[0];
+  const r = gz ? hezhangOf(gz) : null;
+  const L = [];
+  L.push('【玉匣合帐裁衣吉日】依《玉匣記》合帐裁衣吉日，逐项照录。');
+  if (r) L.push(`${r.日柱}：${r.吉日 ? '合帐裁衣吉日' : '不在合帐裁衣吉日表'}`);
+  else {
+    L.push('合帐裁衣吉日：' + HEZHANG.join('、'));
+    L.push('可带日柱查询（例：合帐裁衣 甲子）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
