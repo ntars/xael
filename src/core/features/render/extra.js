@@ -49,6 +49,7 @@ import { YANG_GAN, YIN_GAN, yinyangOf } from '../../yuzhao/index.js';
 import { SI_SHI, WU_HAI, SI_SHOU, zangshuOf } from '../../zangshu/index.js';
 import { SHIGUAN, shiguanOf } from '../../shiguan/index.js';
 import { SANYUAN_FANG, tianyuanOf } from '../../tianyuan/index.js';
+import { SANCAI, QI_SE, sancaiOf } from '../../tieguandao/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
 import { fourPillarsChart } from '../../four-pillars/chart.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
@@ -876,5 +877,23 @@ export function tianyuanText(ent, text) {
   }
   L.push('口径：只作方位归类，不作现实吉凶建议。');
   L.push('证据档：B（原文直列上元下元四卦）。');
+  return { text: L.join('\n') };
+}
+
+
+export function tieguandaoText(ent, text) {
+  const t = String(text || '');
+  const part = ['天', '人', '地'].find((x) => t.includes(x));
+  const r = part ? sancaiOf(part) : null;
+  const L = [];
+  L.push('【神相铁关刀相气三才】依《神相铁关刀·相气秘诀》气色虚实与三才部位。');
+  if (r) L.push(`三才：${r.才}｜部位：${r.部位}`);
+  else {
+    L.push('气色：' + QI_SE.map(([k, x, y]) => `${k}属${x}，${y}`).join('；'));
+    L.push('三才：' + Object.entries(SANCAI).map(([k, v]) => `${k}——${v}`).join('；'));
+    L.push('可带三才查询（例：神相铁关刀 天）。');
+  }
+  L.push('口径：只作文本索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文相气秘诀直列）。');
   return { text: L.join('\n') };
 }
