@@ -81,6 +81,7 @@ import { CHUYOU, HUANWEI, taisuiOf } from '../../taisui/index.js';
 import { TIAN_EN, YUE_EN, tianenOf } from '../../tianen/index.js';
 import { WANGXIANG, wangxiangOf } from '../../wangxiang/index.js';
 import { FANZHI, fanzhiOf } from '../../fanzhi/index.js';
+import { HUANGWU, SI_FEI, huangwuOf } from '../../huangwu/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1466,5 +1467,22 @@ export function fanzhiText(ent, text) {
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文反支日直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function huangwuText(ent, text) {
+  const t = String(text || '');
+  const season = ['春', '夏', '秋', '冬'].find((x) => t.includes(x)) || null;
+  const r = season ? huangwuOf(season) : null;
+  const L = [];
+  L.push('【玉匣四废荒芜】依《玉匣記》四季荒芜与四废日，逐季照录。');
+  if (r) L.push(`${r.季}：荒芜 ${r.荒芜.join('、')}；四废 ${r.四废}`);
+  else {
+    for (const k of ['春', '夏', '秋', '冬']) L.push(`${k}：荒芜 ${HUANGWU[k].join('、')}；四废 ${SI_FEI[k]}`);
+    L.push('可带季节查询（例：荒芜日 春）。');
+  }
+  L.push('口径：正月止忌巳、二月酉、三月丑为准；只作条文索引。');
+  L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }

@@ -77,8 +77,9 @@ import { CHUYOU, HUANWEI, taisuiOf } from '../src/core/taisui/index.js';
 import { TIAN_EN, YUE_EN, tianenOf } from '../src/core/tianen/index.js';
 import { WANGXIANG, wangxiangOf } from '../src/core/wangxiang/index.js';
 import { FANZHI, fanzhiOf } from '../src/core/fanzhi/index.js';
+import { HUANGWU, SI_FEI, huangwuOf } from '../src/core/huangwu/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText } from '../src/core/features/render/extra.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -540,6 +541,11 @@ eq(FANZHI.子, 6, '初一子初六反支');
 eq(fanzhiOf('午').反支日, 3, '初一午初三反支');
 eq(fanzhiOf('亥').反支日, 1, '初一亥本日反支');
 
+/* 四废荒芜 */
+eq(HUANGWU.春.join(''), '巳酉丑', '春荒芜巳酉丑');
+eq(SI_FEI.夏, '子', '夏四废子');
+eq(huangwuOf('冬').荒芜.length, 3, '冬荒芜三支');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -620,6 +626,7 @@ ok((await taisuiText(ent, '太岁出游 东')).text.includes('甲子'), '太岁�
 ok((await tianenText(ent, '天恩月恩 1')).text.includes('月恩 丙'), '天恩月恩出料');
 ok((await wangxiangText(ent, '用日旺相 春')).text.includes('旺 木'), '用日旺相出料');
 ok((await fanzhiText(ent, '反支日 子')).text.includes('初六'), '反支日出料');
+ok((await huangwuText(ent, '荒芜日 春')).text.includes('巳、酉、丑'), '荒芜日出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 
