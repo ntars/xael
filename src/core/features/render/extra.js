@@ -113,6 +113,7 @@ import { NVXING, NVKU, nvxingkuOf } from '../../nvxingku/index.js';
 import { LIUZHUANG_WUXING, liuzhuangWuxingOf } from '../../liuzhuang-wuxing/index.js';
 import { WUGUAN_LZ, LIUFU_LZ, lzWuguanLiufuOf } from '../../liuzhuang-wuguanliufu/index.js';
 import { XIANGKE, xiangkeOf } from '../../liuzhuang-xiangke/index.js';
+import { YANGREN, yangrenOf } from '../../yangren/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2056,6 +2057,26 @@ export function liuzhuangXiangkeText(ent, text) {
   else {
     L.push(XIANGKE.map((x) => `${x.相}${x.克}，${x.断}`).join('；'));
     L.push('可带形相或五行查询（例：柳庄相克 火克金）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function yangrenText(ent, text) {
+  const t = String(text || '');
+  const gan = '甲乙丙丁戊己庚辛壬癸'.split('').find((x) => t.includes(x)) || null;
+  const r = gan ? yangrenOf(gan) : null;
+  const L = [];
+  L.push('【三命羊刃飞刃】依《三命通会》羊刃、飞刃，十干查二支。');
+  if (r) L.push(`${r.干}：羊刃 ${r.羊刃}；飞刃 ${r.飞刃}`);
+  else {
+    for (const [k, v] of Object.entries(YANGREN)) {
+      const f = yangrenOf(k).飞刃;
+      L.push(`${k}：羊刃${v}、飞刃${f}`);
+    }
+    L.push('可带天干查询（例：羊刃 甲）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
