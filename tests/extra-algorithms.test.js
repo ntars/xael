@@ -16,7 +16,8 @@ import { cuiguanOf, SAN_JI, LIU_XIU } from '../src/core/cuiguan/index.js';
 import { WUGUAN, LIUFU, wuguanText } from '../src/core/renlun/index.js';
 import { SAN_GUA, tianyuOf } from '../src/core/tianyu/index.js';
 import { GUIBU, guibuOf } from '../src/core/guibu/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText } from '../src/core/features/render/extra.js';
+import { QINGNANG, qingnangOf } from '../src/core/qingnang/index.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -127,6 +128,12 @@ eq(Object.keys(GUIBU).length, 6, '六龟');
 eq(guibuOf('东').属, '果属', '东龟果属');
 eq(guibuOf('天').色, '玄', '天龟玄色');
 
+/* 青囊奥语 */
+eq(qingnangOf('坤').star, '巨门', '坤壬乙巨门');
+eq(qingnangOf('辰').star, '武曲', '巽辰亥武曲');
+eq(qingnangOf('申').star, '贪狼', '甲癸申贪狼');
+eq(Object.values(QINGNANG).flat().length, 12, '四组十二山');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -145,6 +152,7 @@ ok((await cuiguanText(ent, '催官篇 震龙')).text.includes('三吉'), '催官
 ok((await renlunText(ent, '五官')).text.includes('保寿官'), '人伦五官出料');
 ok((await tianyuText(ent, '天玉经 寅龙')).text.includes('江东'), '天玉三卦出料');
 ok((await guibuText(ent, '龟卜 东')).text.includes('东龟'), '龟卜出料');
+ok((await qingnangText(ent, '青囊奥语 坤山')).text.includes('巨门'), '青囊奥语出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 

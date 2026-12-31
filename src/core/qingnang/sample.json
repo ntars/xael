@@ -1,0 +1,8 @@
+{
+  "id": "21-qingnang-001",
+  "name": "青囊奥语玄空九星",
+  "input": { "calendar": "国历", "date": "2005-06-09", "hour": "子", "sex": "女", "shan": "坤" },
+  "expected": { "qingnang": { "shan": "坤", "star": "巨门" } },
+  "evidence": { "grade": "B", "quote": "坤壬乙，巨门从头出；艮丙心，位位是破星；巽辰亥，尽是武曲位；甲癸申，贪狼一路行", "source": "《青囊奥语》" },
+  "note": "shan 为山向参数；底本「心」字照录不改；基准日期仅作统一样例。"
+}

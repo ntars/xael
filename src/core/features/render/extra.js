@@ -22,6 +22,7 @@ import { cuiguanOf, SAN_JI, LIU_XIU } from '../../cuiguan/index.js';
 import { WUGUAN, LIUFU, wuguanText, liufuText } from '../../renlun/index.js';
 import { SAN_GUA, tianyuOf } from '../../tianyu/index.js';
 import { GUIBU, guibuOf } from '../../guibu/index.js';
+import { QINGNANG, qingnangOf } from '../../qingnang/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 const D = (ent) => (ent && ent.date && ent.date.year ? ent.date : null);
@@ -353,5 +354,22 @@ export function guibuText(ent, text) {
   }
   L.push('口径：六龟名物照录原文；只作名物索引，不编造卜兆与吉凶。');
   L.push('证据档：B（周礼与注文原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function qingnangText(ent, text) {
+  const t = String(text || '');
+  const shan = ['坤', '壬', '乙', '艮', '丙', '心', '巽', '辰', '亥', '甲', '癸', '申'].find((x) => t.includes(x + '山') || t.includes(x));
+  const r = shan ? qingnangOf(shan) : null;
+  const L = [];
+  L.push('【青囊奥语玄空九星】依《青囊奥语》四句，查山向所配九星。');
+  if (r) L.push(`山向：${r.shan}｜所配九星：${r.star}`);
+  else {
+    for (const [k, v] of Object.entries(QINGNANG)) L.push(`${k}：${v.join('、')}`);
+    L.push('可带山向查询（例：青囊奥语 坤山）。');
+  }
+  L.push('口径：底本「艮丙心」之「心」照录不改；只作山向归类，不作现实吉凶建议。');
+  L.push('证据档：B（原文四句直列）。');
   return { text: L.join('\n') };
 }
