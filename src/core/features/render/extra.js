@@ -55,6 +55,7 @@ import { SHENGQI, shengqiOf } from '../../shengqi/index.js';
 import { gouguOf, GOUGU_EXAMPLES } from '../../zhoubi/index.js';
 import { rigaoOf } from '../../rigao/index.js';
 import { WU_YAO as ZHAI_WU_YAO, wuyaoOf as zhaiWuyaoOf } from '../../zhaifa-wuyao/index.js';
+import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
 import { fourPillarsChart } from '../../four-pillars/chart.js';
@@ -998,5 +999,24 @@ export function zhaifaWuyaoText(ent, text) {
   }
   L.push('口径：只作条目索引，不作现实吉凶建议。');
   L.push('证据档：B（原文五要直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function cuiguanShenText(ent, text) {
+  const t = String(text || '');
+  const hit = [...SI_SHEN, ...BA_JIANG, ...Object.keys(SAN_HUO), ...SAN_YANG].find((x) => t.includes(x));
+  const r = hit ? cuiguanShenOf(hit) : null;
+  const L = [];
+  L.push('【催官四神八将】依《催官篇》四神、八将、三火三阳，逐项照录。');
+  if (r) L.push(`${r.类}：${r.字}${r.名 ? '（' + r.名 + '）' : ''}`);
+  else {
+    L.push('四神：' + SI_SHEN.join('、'));
+    L.push('八将：' + BA_JIANG.join('、'));
+    L.push('三火：' + Object.entries(SAN_HUO).map(([k, v]) => `${k}${v}`).join('、'));
+    L.push('三阳：' + SAN_YANG.join('、'));
+  }
+  L.push('口径：只作名物索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列四神八将三火三阳）。');
   return { text: L.join('\n') };
 }

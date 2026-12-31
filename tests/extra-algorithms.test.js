@@ -50,8 +50,9 @@ import { SHENGQI, shengqiOf } from '../src/core/shengqi/index.js';
 import { gouguOf, GOUGU_EXAMPLES } from '../src/core/zhoubi/index.js';
 import { rigaoOf } from '../src/core/rigao/index.js';
 import { WU_YAO as ZHAI_WU_YAO, wuyaoOf as zhaiWuyaoOf } from '../src/core/zhaifa-wuyao/index.js';
+import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../src/core/cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText } from '../src/core/features/render/extra.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -366,6 +367,12 @@ eq(ZHAI_WU_YAO.length, 5, '五要');
 eq(zhaiWuyaoOf('门').序, 2, '门为第二');
 eq(zhaiWuyaoOf('隅空').序, 5, '隅空第五');
 
+/* 催官四神八将 */
+eq(SI_SHEN.length, 4, '四神');
+eq(BA_JIANG.length, 8, '八将');
+eq(cuiguanShenOf('午').名, '天官火', '午天官火');
+eq(SAN_YANG.includes('巽'), true, '三阳含巽');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -419,6 +426,7 @@ ok((await yangzhaiText(ent, '阳宅指南 三')).text.includes('看生向'), '�
 ok((await zhoubiText(ent, '周髀算经 6 8')).text.includes('弦 10'), '周髀勾股出料');
 ok((await rigaoText(ent, '周髀日高')).text.includes('60000'), '周髀日高出料');
 ok((await zhaifaWuyaoText(ent, '宅法举隅五要 门')).text.includes('第2要：门'), '宅法五要出料');
+ok((await cuiguanShenText(ent, '催官四神 乾')).text.includes('四神'), '催官四神出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 
