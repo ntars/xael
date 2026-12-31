@@ -43,6 +43,7 @@ import { TIANDE_MONTH, tiandeOfMonth } from '../../tiande/index.js';
 import { DAOZHANG, daozhangOf } from '../../daozhang/index.js';
 import { SIJING, sijingOf } from '../../sijing/index.js';
 import { SHUI_XIANG, xiangOfShui } from '../../rudiyan/index.js';
+import { JI_GE, XIONG_GE, geOf } from '../../xingxin/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -739,5 +740,24 @@ export function rudiyanText(ent, text) {
   }
   L.push('口径：只作水向配属索引，不作现实吉凶建议。');
   L.push('证据档：B（原文八路水向直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function xingxinText(ent, text) {
+  const t = String(text || '');
+  const hit = [...JI_GE, ...XIONG_GE].find((x) => t.includes(x));
+  const r = hit ? geOf(hit) : null;
+  const L = [];
+  L.push('【地理醒心录龙虎十格】依《地理醒心录》龙虎十吉格、十凶格名目，逐项照录。');
+  if (r) L.push(`${r.类}：${r.格}`);
+  else if (t.includes('吉')) L.push('十吉格：' + JI_GE.join('、'));
+  else if (t.includes('凶')) L.push('十凶格：' + XIONG_GE.join('、'));
+  else {
+    L.push('十吉格：' + JI_GE.join('、'));
+    L.push('十凶格：' + XIONG_GE.join('、'));
+  }
+  L.push('口径：只作峦头格名索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文十格名目直列）。');
   return { text: L.join('\n') };
 }
