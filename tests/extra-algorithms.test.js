@@ -54,8 +54,9 @@ import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../src/core
 import { YING, yingOf } from '../src/core/moleying/index.js';
 import { SANQI, sanqiOf } from '../src/core/sanqi/index.js';
 import { YUEDE, yuedeOf } from '../src/core/yuede/index.js';
+import { yuejiOf, YUEJI, YANGGONG } from '../src/core/yueji/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText } from '../src/core/features/render/extra.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -393,6 +394,13 @@ eq(yuedeOf('子').月德, '壬', '申子辰月德壬');
 eq(yuedeOf('卯').月德, '甲', '亥卯未月德甲');
 eq(yuedeOf('酉').月德, '庚', '巳酉丑月德庚');
 
+/* 玉匣月忌 */
+eq(YUEJI.length, 3, '月忌三日');
+eq(yuejiOf(1, 13).杨公忌日, true, '正月十三杨公忌');
+eq(yuejiOf(1, 5).月忌日, true, '初五月忌');
+eq(yuejiOf(2, 11).杨公忌日, true, '二月十一杨公忌');
+eq(Object.keys(YANGGONG).length, 12, '杨公忌十二月');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -450,6 +458,7 @@ ok((await cuiguanShenText(ent, '催官四神 乾')).text.includes('四神'), '�
 ok((await moleyingText(ent, '公笃痣应 额')).text.includes('膝上'), '公笃痣应出料');
 ok((await sanqiText(ent, '三命三奇')).text.includes('三奇'), '三命三奇出料');
 ok((await yuedeText(ent, '三命月德 午')).text.includes('月德：丙'), '三命月德出料');
+ok((await yuejiText(ent, '玉匣月忌')).text.includes('杨公忌日'), '玉匣月忌出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 
