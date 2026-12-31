@@ -41,6 +41,7 @@ import { YI as ZHAI_YI, XIONG as ZHAI_XIONG, xingOf } from '../../zhaifa-xing/in
 import { yuxiajiRijiOf } from '../../yuxiaji-riji/index.js';
 import { TIANDE_MONTH, tiandeOfMonth } from '../../tiande/index.js';
 import { DAOZHANG, daozhangOf } from '../../daozhang/index.js';
+import { SIJING, sijingOf } from '../../sijing/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -703,5 +704,22 @@ export function daozhangText(ent, text) {
   }
   L.push('口径：底本节录存十一法，第十二法原缺不收；只作条文索引。');
   L.push('证据档：B（原文名目与要义直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function sijingText(ent, text) {
+  const t = String(text || '');
+  const shan = Object.values(SIJING).flat().find((x) => t.includes(x + '山') || t.includes(x));
+  const r = shan ? sijingOf(shan) : null;
+  const L = [];
+  L.push('【青囊序四经五行】依《青囊序》外篇四经五行：二十四山分金木水火。');
+  if (r) L.push(`山向：${r.山}｜四经五行：${r.五行}`);
+  else {
+    for (const [k, list] of Object.entries(SIJING)) L.push(`${k}：${list.join('、')}`);
+    L.push('可带山向查询（例：青囊序 子山）。');
+  }
+  L.push('口径：只作山向归类，不作现实吉凶建议。');
+  L.push('证据档：B（原文四经五行直列）。');
   return { text: L.join('\n') };
 }
