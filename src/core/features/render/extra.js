@@ -124,6 +124,7 @@ import { CANGKU, XIUCANG, cangkuOf } from '../../cangku/index.js';
 import { ANCHUANG, anchuangOf } from '../../anchuang/index.js';
 import { ZAOCHUANG_JISU, zaochuangOf } from '../../zaochuang/index.js';
 import { HEZHANG, hezhangOf } from '../../hezhang/index.js';
+import { ANJING, anjingOf } from '../../anjing/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2263,6 +2264,23 @@ export function hezhangText(ent, text) {
   else {
     L.push('合帐裁衣吉日：' + HEZHANG.join('、'));
     L.push('可带日柱查询（例：合帐裁衣 甲子）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function anjingText(ent, text) {
+  const t = String(text || '');
+  const gz = (t.match(/[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/) || [null])[0];
+  const r = gz ? anjingOf(gz) : null;
+  const L = [];
+  L.push('【玉匣安机经络吉日】依《玉匣記》安机经络吉日，逐项照录。');
+  if (r) L.push(`${r.日柱}：${r.吉日 ? '安机经络吉日' : '不在安机经络吉日表'}`);
+  else {
+    L.push('安机经络吉日：' + ANJING.join('、'));
+    L.push('可带日柱查询（例：安机经络 甲子）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
