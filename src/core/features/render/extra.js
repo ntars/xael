@@ -108,6 +108,7 @@ import { NVXIANG, nvxiangOf } from '../../nvxiang/index.js';
 import { NVGUIJIAN, nvguijianOf } from '../../nvguijian/index.js';
 import { NV_GUI, NV_YAO, NV_JIAN, nvshiOf } from '../../nvshi/index.js';
 import { PINJI, pinjiOf } from '../../pinji/index.js';
+import { HEZHI, hezhiOf } from '../../tieguandao-hezhi/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -1969,6 +1970,22 @@ export function pinjiText(ent, text) {
   else {
     L.push(PINJI.join('；'));
     L.push('可带品级片段查询（例：相法十品 仙佛）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function hezhiText(ent, text) {
+  const t = String(text || '');
+  const r = hezhiOf(t);
+  const L = [];
+  L.push('【铁关刀何知章】依《神相铁关刀》何知章条目，逐项照录。');
+  if (r) L.push(r);
+  else {
+    L.push(HEZHI.map((x, i) => `${i + 1}. ${x}`).join('\n'));
+    L.push('可带条目片段查询（例：何知章 水中丧）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
