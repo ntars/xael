@@ -133,6 +133,7 @@ import { KAIGOU, kaigouOf } from '../src/core/kaigou/index.js';
 import { XIETU, xietuOf } from '../src/core/xietu/index.js';
 import { ZUOCE, TIANLONG, DIYA, zuoceOf } from '../src/core/zuoce/index.js';
 import { FAMU, famuOf } from '../src/core/famu/index.js';
+import { JINGU, jinguOf } from '../src/core/jingu/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -888,6 +889,11 @@ eq(zuoceOf('乙丑').地哑, true, '乙丑地哑');
 eq(FAMU.length, 25, '入山伐木二十五日');
 eq(famuOf('己巳').吉日, true, '己巳伐木');
 eq(famuOf('甲子').吉日, false, '甲子非伐木');
+
+/* 浸谷吉日 */
+eq(JINGU.length, 6, '浸谷六日');
+eq(jinguOf('甲戌').吉日, true, '甲戌浸谷');
+eq(jinguOf('甲子').吉日, false, '甲子非浸谷');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
