@@ -53,6 +53,7 @@ import { SANCAI, QI_SE, sancaiOf } from '../../tieguandao/index.js';
 import { MOLES_GOOD, MOLES_BAD, MOLE_TYPES, gongduOf } from '../../gongdu/index.js';
 import { SHENGQI, shengqiOf } from '../../shengqi/index.js';
 import { gouguOf, GOUGU_EXAMPLES } from '../../zhoubi/index.js';
+import { rigaoOf } from '../../rigao/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
 import { fourPillarsChart } from '../../four-pillars/chart.js';
@@ -969,5 +970,16 @@ export function zhoubiText(ent, text) {
   }
   L.push('口径：句股各自乘，并而开方除之；只作算术演示。');
   L.push('证据档：B（原文直列勾三股四弦五与开方之术）。');
+  return { text: L.join('\n') };
+}
+
+
+export function rigaoText(ent, text) {
+  const r = rigaoOf();
+  const L = [];
+  L.push('【周髀日高术】依《周髀算经》日高术：表高八尺、表间二千里、影差二寸、前影六尺为率。');
+  L.push(`日下：${r.日下里} 里｜日高：${r.日高里} 里｜邪至日：${r.邪至日里} 里｜日径：${r.日径里} 里`);
+  L.push('口径：日下 = 前影寸 × 表间 ÷ 影差；日高 = 表高寸 × 表间 ÷ 影差；邪至日以勾股开方；日径 = 空径 × 邪至日 ÷ 竹长。');
+  L.push('证据档：B（原文算例与术文直列）。');
   return { text: L.join('\n') };
 }
