@@ -127,6 +127,7 @@ import { HEZHANG, hezhangOf } from '../../hezhang/index.js';
 import { ANJING, anjingOf } from '../../anjing/index.js';
 import { ZAOQU, ZAOJIU_DAY, zaojiuOf } from '../../zaojiu/index.js';
 import { HEJIANG, hejiangOf } from '../../hejiang/index.js';
+import { MAIZHU, maizhuOf } from '../../maizhu/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2320,6 +2321,24 @@ export function hejiangText(ent, text) {
     L.push('可带日柱查询（例：合酱吉日 丙寅）。');
   }
   L.push('口径：忌水痕日；只作条文索引。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function maizhuText(ent, text) {
+  const t = String(text || '');
+  const gz = (t.match(/[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/) || [null])[0];
+  const r = gz ? maizhuOf(gz) : null;
+  const L = [];
+  L.push('【玉匣买猪吉日】依《玉匣記》买猪吉日与出猪凶日，逐项照录。');
+  if (r) L.push(`${r.日柱}：买猪吉日 ${r.吉日 ? '是' : '否'}；出猪凶日 ${r.出猪凶 ? '是' : '否'}`);
+  else {
+    L.push('买猪吉日：' + MAIZHU.join('、'));
+    L.push('出猪凶日：亥日不出猪。');
+    L.push('可带日柱查询（例：买猪吉日 甲子）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }
