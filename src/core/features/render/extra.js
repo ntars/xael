@@ -72,6 +72,7 @@ import { MIEMO, miemoOf } from '../../miemo/index.js';
 import { SHUIHEN, shuihenOf } from '../../shuihen/index.js';
 import { SHEN_RULES, yuguanShenOf } from '../../yuguan-shen/index.js';
 import { JIANCHU, jianchuBaijiOf } from '../../jianchu-baiji/index.js';
+import { FU72, zhenfuOf } from '../../zhenfu/index.js';
 import { SANYUAN_SHUI, sanyuanShuiOf } from '../../yangzhai-sanyuan/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -1312,5 +1313,22 @@ export function yangzhaiSanyuanText(ent, text) {
   }
   L.push('口径：唯一处原文作「干异与中宫」，按乾巽中宫释；只作条文索引。');
   L.push('证据档：B（原文三元水方直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function zhenfuText(ent, text) {
+  const t = String(text || '');
+  const nums = (t.match(/\d+/g) || []).map(Number);
+  const r = nums.length ? zhenfuOf(nums[nums.length - 1]) : null;
+  const L = [];
+  L.push('【镇宅灵符七十二道】依《太上秘法镇宅灵符》七十二道符目，逐条照录。');
+  if (r) L.push(`第${r.序}道：${r.符目}`);
+  else {
+    L.push(FU72.map((x, i) => `${i + 1}. ${x}`).join('\n'));
+    L.push('可带序号查询（例：镇宅灵符 12）。');
+  }
+  L.push('口径：只作符目索引，不作现实用途；配套符式由 SVG 代码绘制。');
+  L.push('证据档：B（原文符目直列）。');
   return { text: L.join('\n') };
 }
