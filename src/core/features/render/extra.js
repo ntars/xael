@@ -29,6 +29,7 @@ import { TAIYI_PALACES, taiyiJinianOfYear, taiyiPalaceOfJinian, taiyiPalaceOfYea
 import { YUGUAN_WUXING, yuguanOf } from '../../yuguan/index.js';
 import { LIUFU as SHEN_LIUFU, liufuOf as shenLiufuOf } from '../../shenxiang/index.js';
 import { qimenYuanOf } from '../../qimen-yuan/index.js';
+import { YUEJIANG, yuejiangOf } from '../../liuren-yuejiang/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -483,5 +484,22 @@ export function qimenYuanText(ent, text) {
   L.push(`三元：${r.yuan}（十五日一块，每块前五上元、中五中元、后五下元；本块第 ${r.block + 1} 日）`);
   L.push('口径：六十甲子循环，五日一元、十五日一块；只作三元定位，不定局。');
   L.push('证据档：B（原文逐日列三元）。');
+  return { text: L.join('\n') };
+}
+
+
+export function liurenYuejiangText(ent, text) {
+  const t = String(text || '');
+  const hit = YUEJIANG.find((x) => t.includes(x.将));
+  const r = hit ? yuejiangOf(hit.将) : null;
+  const L = [];
+  L.push('【六壬十二月将】依《六壬心镜》十二月将名与所属支，逐项照录。');
+  if (r) L.push(`月将：${r.将}｜所属支：${r.支}`);
+  else {
+    L.push(YUEJIANG.map((x) => `${x.将}${x.支}`).join('、'));
+    L.push('可带月将查询（例：六壬十二月将 登明）。');
+  }
+  L.push('口径：只作月将名物索引，起课仍以六壬课式为准。');
+  L.push('证据档：B（原文直列十二月将）。');
   return { text: L.join('\n') };
 }

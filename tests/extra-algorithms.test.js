@@ -23,7 +23,8 @@ import { taiyiPalaceOfYear, taiyiPalaceOfJinian, taiyiJinianOfYear, TAIYI_PALACE
 import { YUGUAN_WUXING, yuguanOf } from '../src/core/yuguan/index.js';
 import { LIUFU as SHEN_LIUFU, liufuOf as shenLiufuOf } from '../src/core/shenxiang/index.js';
 import { qimenYuanOf } from '../src/core/qimen-yuan/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText } from '../src/core/features/render/extra.js';
+import { YUEJIANG, yuejiangOf } from '../src/core/liuren-yuejiang/index.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -174,6 +175,11 @@ eq(qimenYuanOf(5).yuan, '中元', '己巳中元');
 eq(qimenYuanOf(10).yuan, '下元', '甲戌下元');
 eq(qimenYuanOf(15).yuan, '上元', '己卯上元');
 
+/* 六壬十二月将 */
+eq(YUEJIANG.length, 12, '十二月将');
+eq(yuejiangOf('登明').支, '亥', '登明亥');
+eq(yuejiangOf('午').将, '胜光', '午为胜光');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -199,6 +205,7 @@ ok((await taiyiJingText(ent, '太乙九宫')).text.includes('第 4 宫'), '太�
 ok((await yuguanText(ent, '玉管照神 木')).text.includes('资财阜'), '玉管照神出料');
 ok((await shenxiangText(ent, '神相全编 天府')).text.includes('初年运'), '神相六府出料');
 ok((await qimenYuanText(ent, '奇门三元')).text.includes('上元'), '奇门三元出料');
+ok((await liurenYuejiangText(ent, '登明')).text.includes('登明'), '六壬月将出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 
