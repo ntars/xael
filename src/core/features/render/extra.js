@@ -112,6 +112,7 @@ import { HEZHI, hezhiOf } from '../../tieguandao-hezhi/index.js';
 import { NVXING, NVKU, nvxingkuOf } from '../../nvxingku/index.js';
 import { LIUZHUANG_WUXING, liuzhuangWuxingOf } from '../../liuzhuang-wuxing/index.js';
 import { WUGUAN_LZ, LIUFU_LZ, lzWuguanLiufuOf } from '../../liuzhuang-wuguanliufu/index.js';
+import { XIANGKE, xiangkeOf } from '../../liuzhuang-xiangke/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2039,6 +2040,22 @@ export function lzWuguanLiufuText(ent, text) {
     L.push('五官：' + Object.entries(WUGUAN_LZ).map(([k, v]) => `${k}${v}`).join('、'));
     L.push('六府：' + Object.entries(LIUFU_LZ).map(([k, v]) => `${k}${v}`).join('、'));
     L.push('可带部位查询（例：柳庄五官六府 眉）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function liuzhuangXiangkeText(ent, text) {
+  const t = String(text || '');
+  const r = xiangkeOf(t);
+  const L = [];
+  L.push('【柳庄五行相克】依《柳庄相法》五行相克，逐项照录。');
+  if (r) L.push(`${r.相}：${r.克}，${r.断}`);
+  else {
+    L.push(XIANGKE.map((x) => `${x.相}${x.克}，${x.断}`).join('；'));
+    L.push('可带形相或五行查询（例：柳庄相克 火克金）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
