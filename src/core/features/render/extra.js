@@ -122,6 +122,7 @@ import { QIGONG, qigongOf } from '../../qigong/index.js';
 import { CHUFANG, chufangOf } from '../../chufang/index.js';
 import { CANGKU, XIUCANG, cangkuOf } from '../../cangku/index.js';
 import { ANCHUANG, anchuangOf } from '../../anchuang/index.js';
+import { ZAOCHUANG_JISU, zaochuangOf } from '../../zaochuang/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2226,6 +2227,24 @@ export function anchuangText(ent, text) {
   else {
     L.push('安床吉日：' + ANCHUANG.join('、'));
     L.push('可带日柱查询（例：安床吉日 甲子）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function zaochuangText(ent, text) {
+  const t = String(text || '');
+  const xiu = ['心', '昂', '奎', '娄', '箕', '尾', '参', '危'].find((x) => t.includes(x)) || null;
+  const r = xiu ? zaochuangOf(xiu) : null;
+  const L = [];
+  L.push('【玉匣造床忌宿】依《玉匣記》造床忌宿歌，逐项照录。');
+  if (r) L.push(`${r.宿}宿：${r.忌 || r.宿 === '危' ? '忌' : '不在首列七宿'}`);
+  else {
+    L.push('忌宿：' + ZAOCHUANG_JISU.join('、'));
+    L.push('歌诀：心昂奎娄箕尾参，危宿逢之总不安；造床若犯此星宿，十个孩儿九个亡。');
+    L.push('可带星宿查询（例：造床忌宿 心）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
