@@ -85,6 +85,7 @@ import { HUANGWU, SI_FEI, huangwuOf } from '../../huangwu/index.js';
 import { ZHAI_FANG, zhaiFangOf } from '../../zhai-fangwei/index.js';
 import { LIUYI, SANQI_RI, liuyiOf } from '../../liuyi/index.js';
 import { SANDE, sandeOf } from '../../sande/index.js';
+import { LUOWANG, luowangOf } from '../../luowang/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1535,6 +1536,22 @@ export function sandeText(ent, text) {
   else {
     L.push(SANDE.map((p) => p.join('')).join('、'));
     L.push('可带天干查询（例：三德相合 甲）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function luowangText(ent, text) {
+  const t = String(text || '');
+  const r = t ? luowangOf(t) : null;
+  const L = [];
+  L.push('【三命天罗地网】依《三命通会》天罗地网说，逐项照录。');
+  if (r) L.push(`${r.命}：${r.罗网}`);
+  else {
+    L.push('火命：天罗（戌亥）；水土命：地网（辰巳）；金木命：无');
+    L.push('可带命五行查询（例：天罗地网 火命）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
