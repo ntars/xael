@@ -5,8 +5,10 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { STAR_FLY, GATE_FLY, mysticGatesFlyingChart } from '../src/core/mystic-gates/flying-chart.js';
-import { mysticGatesFlyingText } from '../src/core/features/render/mystic-gates.js';
+import { STAR_FLY, GATE_FLY, GATE_FLY_YIN, mysticGatesFlyingChart } from '../src/core/mystic-gates/flying-chart.js';
+import { GODS } from '../src/core/mystic-gates/hour-chart.js';
+import { mysticGatesPatternsOf } from '../src/core/mystic-gates/patterns.js';
+import { mysticGatesFlyingText, mysticGatesHourText, mysticGatesPatternsText } from '../src/core/features/render/mystic-gates.js';
 import { FEATURES } from '../src/core/features/registry.js';
 
 let pass = 0, fail = 0;
@@ -64,6 +66,63 @@ const qmHan = hanOf(qmBody);
   eq([STAR_FLY[4], c5.门, y1.地盘[5]], ['天禽', '中宫无门', '壬'], '排飞盘：中五保留不寄、天禽本位单列、中宫无门');
   ok(qmHan.includes('中寄于坤一宫而有二曜是背天之道'), '论飞宫：批评中寄坤原文在库');
   ok(qmHan.includes('其中五属土无卦气之所属寄居于坤'), '论中五：寄坤异说原文在库（并存不合并）');
+}
+
+/* ---------- 2b. 奇门法窍·论直使/起时奇法 逐例对拍（含阴遁九星/八门校正） ---------- */
+{
+  ok(GATE_FLY_YIN.map((s) => s.replace('门', '')).join('') === '景生惊开杜伤死休', '论直使：阴遁八门序「景生惊开杜伤死休」8/8 与 GATE_FLY_YIN 相符');
+  let date = null;
+  for (let m = 1; m <= 12 && !date; m += 1) for (let d = 1; d <= 28 && !date; d += 1) {
+    if (mysticGatesFlyingChart({ y: 2024, m, d, h: 0 }).干支.时 === '甲子') date = { m, d };
+  }
+  ok(!!date, '排飞盘：找到甲子时测试日');
+  const hs = {};
+  for (let h = 0; h < 24; h += 1) {
+    const gz = mysticGatesFlyingChart({ y: 2024, m: date.m, d: date.d, h, 阴阳遁: '阳遁', 局数: 1 }).干支.时;
+    if (['甲子', '乙丑', '丙寅'].includes(gz) && !(gz in hs)) hs[gz] = h;
+  }
+  eq(Object.keys(hs).sort().join(','), ['甲子', '乙丑', '丙寅'].sort().join(','), '排飞盘：甲子/乙丑/丙寅时齐备');
+  const state = (yang, ju, gz) => {
+    const r = mysticGatesFlyingChart({ y: 2024, m: date.m, d: date.d, h: hs[gz], 阴阳遁: yang ? '阳遁' : '阴遁', 局数: ju });
+    return {
+      doors: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((p) => (r.八门[p] ? r.八门[p].replace('门', '') : '中')).join(''),
+      stars: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((p) => (r.天盘[p] || '').replace('天', '')).join(''),
+    };
+  };
+  eq(state(true, 1, '甲子'), { doors: '休死伤杜中开惊生景', stars: '蓬芮冲辅禽心柱任英' }, '起时奇法：阳一局甲子时 八门/九星 全符');
+  eq(state(true, 1, '乙丑'), { doors: '景休死伤中杜开惊生', stars: '芮冲辅禽心柱任英蓬' }, '起时奇法：阳一局乙丑时 八门/九星 全符（休2…杜6）');
+  eq(state(true, 1, '丙寅'), { doors: '生景休死中伤杜开惊', stars: '冲辅禽心柱任英蓬芮' }, '起时奇法：阳一局丙寅时 八门/九星 全符（蓬8芮9）');
+  eq(state(false, 9, '甲子'), { doors: '休死伤杜中开惊生景', stars: '蓬芮冲辅禽心柱任英' }, '起时奇法：阴九局甲子时 八门/九星 全符（景9…休1）');
+  eq(state(false, 9, '乙丑'), { doors: '死伤杜开中惊生景休', stars: '英蓬芮冲辅禽心柱任' }, '起时奇法：阴九局乙丑时 八门/九星 全符（景8…开4）');
+  eq(state(false, 9, '丙寅'), { doors: '伤杜开惊中生景休死', stars: '任英蓬芮冲辅禽心柱' }, '起时奇法：阴九局丙寅时 八门/九星 全符（英2任1）');
+  ok(qmHan.includes('阳遁休死伤杜开惊生景顺飞八宫不入中五') && qmHan.includes('阴遁依景生惊开杜伤死休逆飞八宫不入中五'), '论直使：阳/阴八门飞宫序原文在库');
+  ok(qmHan.includes('阳遁冬至上元一局以蓬星为值符休门为值使') && qmHan.includes('阴遁夏至上元九局以英星为直符景门为直使'), '起时奇法：阳一局/阴九局算例原文在库');
+}
+
+/* ---------- 2c. 奇门法窍·论八神 → 排奇门；论五不遇时/玉女守门/六仪击刑/奇墓/三奇游六仪 → 解奇门格局 ---------- */
+{
+  ok(qmHan.includes('八神者直符螣蛇太阴六合朱雀元武九地九天也'), '论八神：八神序原文在库');
+  eq(GODS.join('、'), '值符、螣蛇、太阴、六合、朱雀、白虎、九地、九天', '排奇门：GODS 八神序（通行白虎本）');
+  eq([GODS[1], GODS[2], GODS[3], GODS[4], GODS[6], GODS[7]].join(''), '螣蛇太阴六合朱雀九地九天', '论八神：排奇门 GODS 第 2/3/4/5/7/8 位 6/6 同文');
+  ok(GODS[0] === '值符' && qmHan.includes('直符') && GODS[5] === '白虎' && qmHan.includes('元武'), '论八神：值符/直符异体、第五位白虎 vs 元武异说并存');
+  ok(qmHan.includes('时干克日干如甲日庚午时'), '论五不遇时：时干克日干原文在库');
+  ok(qmHan.includes('六丁守直使之门'), '论玉女守门：六丁守直使之门原文在库');
+  ok(['甲子直符临三宫', '甲戌直符临二宫', '甲申直符临八宫', '甲午直符临九宫', '甲辰直符临四宫'].every((x) => qmHan.includes(x)), '论六仪击刑：五条原文在库');
+  ok(qmHan.includes('乙奇入墓于坤未丙奇入墓于乾戌丁奇入墓于丑艮'), '论奇墓：乙坤未/丙乾戌/丁丑艮原文在库（丁奇艮八与本法丁六两说并存）');
+  ok(qmHan.includes('六仪间于奇之中'), '论三奇游六仪：六仪间于奇之中原文在库');
+  const p = mysticGatesPatternsOf({ y: 2024, m: 1, d: 1, h: 11 });
+  ok((p.凶格 || []).some((x) => x.name === '五不遇时' && String(x.义).includes('时干庚克日干甲')), '解奇门格局：2024-01-01 午时 五不遇时 甲日庚午时 与原文相符');
+  ok((p.吉格 || []).some((x) => x.name === '玉女守门' && String(x.义).includes('值使休门落7宫遇地盘丁奇')), '解奇门格局：2024-01-01 午时 玉女守门 值使落丁奇宫 与原文相符');
+  const fH = FEATURES.find((x) => x.key === 'mystic-gates-hour');
+  const fP = FEATURES.find((x) => x.key === 'mystic-gates-patterns');
+  const fF = FEATURES.find((x) => x.key === 'mystic-gates-flying');
+  ok(fH && fH.source.includes('《奇门法窍·论八神》'), '排奇门注册表出处含《奇门法窍·论八神》');
+  ok(fP && ['论五不遇时', '论玉女守门', '论六仪击刑', '论奇墓', '论三奇游六仪'].every((c) => fP.source.includes(`《奇门法窍·${c}》`)), '解奇门格局注册表出处含奇门法窍论五不遇时/玉女/击刑/奇墓/三奇游六仪');
+  ok(fF && ['论直使', '论八神', '论寄宫', '论中五', '起时奇法'].every((c) => fF.source.includes(`《奇门法窍·${c}》`)), '排飞盘注册表出处含奇门法窍论直使/八神/寄宫/中五/起时奇法');
+  ok(mysticGatesHourText(ent).text.includes('奇门法窍·论八神') && mysticGatesHourText(ent).text.includes('元武'), '排奇门出料带《奇门法窍·论八神》参证与异说');
+  ok(mysticGatesPatternsText(ent).text.includes('论五不遇时') && mysticGatesPatternsText(ent).text.includes('论奇墓'), '解奇门格局出料带奇门法窍论五不遇时/奇墓参证');
+  const out = mysticGatesFlyingText(ent).text;
+  ok(out.includes('论直使') && out.includes('起时奇法') && out.includes('阴遁九星/八门旧误已校正'), '排飞盘出料带论直使/起时奇法逐例对拍与校正声明');
 }
 
 /* ---------- 3. 3 部作者回填（六壬寻源/奇门法窍/吕祖年谱海山奇遇） ---------- */

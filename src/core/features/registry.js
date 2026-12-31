@@ -40,7 +40,7 @@ export const FEATURES = [
     key: 'mystic-gates-hour', name: '时家转盘拆补', shortName: '排奇门', handler: 'mystic-gates-hour', needsBirth: true,
     triggers: ['排奇门遁甲', '时家奇门', '排奇门', '奇门遁甲', '奇门'],
     note: '按节气与符头定阴阳遁与局数，地盘布六仪三奇、值符随时干落宫、值使按时支转宫，九星八门八神三层并行',
-    source: '《奇门遁甲统宗·定三元法》《奇门宝鉴·释符头/释直符直使》；《奇门法窍·烟波钓叟赋注释》《遁甲符应经·九星所值宫第三》',
+    source: '《奇门遁甲统宗·定三元法》《奇门宝鉴·释符头/释直符直使》；《奇门法窍·烟波钓叟赋注释》《遁甲符应经·九星所值宫第三》；《奇门法窍·论八神》',
   },
   {
     key: 'six-lines', name: '六爻纳甲', shortName: '排六爻', handler: 'six-lines', needsBirth: true,
@@ -118,13 +118,13 @@ export const FEATURES = [
     key: 'mystic-gates-flying', name: '飞盘奇门', shortName: '排飞盘', handler: 'mystic-gates-flying', needsBirth: true,
     triggers: ['排飞盘奇门', '飞盘奇门', '排飞盘', '飞盘'],
     note: '九宫飞泊、中宫不寄宫、天禽单列，与转盘派并列对照',
-    source: '《奇门宝鉴》（飞盘原书无专篇，取近世整理；四柱定局部分依《统宗·定三元法》）；《奇门法窍·论飞宫》《奇门法窍·论阴阳局法》',
+    source: '《奇门宝鉴》（四柱定局部分依《统宗·定三元法》）；《奇门法窍·论飞宫》《奇门法窍·论阴阳局法》《奇门法窍·论直使》《奇门法窍·论八神》《奇门法窍·论寄宫》《奇门法窍·论中五》《奇门法窍·起时奇法》',
   },
   {
     key: 'mystic-gates-patterns', name: '奇门格局库', shortName: '解奇门格局', handler: 'mystic-gates-patterns', needsBirth: true,
     triggers: ['解奇门格局', '奇门格局', '十干克应'],
     note: '以十干克应与经典口诀检出盘中实际出现的格局，逐项给宫位、门星与口诀释义',
-    source: '《奇门宝鉴·释奇墓奇制与日时干墓同凶/释迫/释三奇得使/释三奇游六仪/释天辅时与五合时同吉异理/释玉女守门》《遁甲演义·三诈五假》（三诈五假原文直证）；《奇门法窍·烟波钓叟赋注释》',
+    source: '《奇门宝鉴·释奇墓奇制与日时干墓同凶/释迫/释三奇得使/释三奇游六仪/释天辅时与五合时同吉异理/释玉女守门》《遁甲演义·三诈五假》（三诈五假原文直证）；《奇门法窍·烟波钓叟赋注释》《奇门法窍·论五不遇时》《奇门法窍·论玉女守门》《奇门法窍·论六仪击刑》《奇门法窍·论奇墓》《奇门法窍·论三奇游六仪》',
   },
   {
     key: 'six-ren', name: '大六壬', shortName: '排六壬', handler: 'six-ren', needsBirth: true,
