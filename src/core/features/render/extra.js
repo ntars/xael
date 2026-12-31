@@ -95,6 +95,7 @@ import { GUCHEN, guchenOf } from '../../guchen/index.js';
 import { JIESHA, jieshaOf } from '../../jiesha/index.js';
 import { XIANG_CI, xiangciOf } from '../../xiangci/index.js';
 import { WUYUE, SIDU, wuyueOf } from '../../wuyue/index.js';
+import { SHANGWU, YANG_STEM, YIN_STEM, shangwuOf } from '../../shangwu/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1720,6 +1721,24 @@ export function wuyueText(ent, text) {
     L.push('可带部位查询（例：五岳四渎 左颧）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function shangwuText(ent, text) {
+  const t = String(text || '');
+  const gan = '甲乙丙丁戊己庚辛壬癸'.split('').find((x) => t.includes(x)) || null;
+  const r = gan ? shangwuOf(gan) : null;
+  const L = [];
+  L.push('【玉匣上兀下兀】依《玉匣記》上兀、下兀法诀，逐项照录。');
+  if (r) L.push(`${r.干}（${r.类}）：正月起 ${r.正月起}｜上兀 ${SHANGWU.上兀}｜下兀 ${SHANGWU.下兀}`);
+  else {
+    L.push('阳干甲丙戊庚壬：正月起乾；阴干乙丁己辛癸：正月起巽');
+    L.push('巽为上兀日，坤为下兀日。');
+    L.push('可带年干查询（例：上兀下兀 甲）。');
+  }
+  L.push('口径：原书图表残缺，不强推日序；只作条文索引。');
   L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }

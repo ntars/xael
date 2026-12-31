@@ -91,8 +91,9 @@ import { GUCHEN, guchenOf } from '../src/core/guchen/index.js';
 import { JIESHA, jieshaOf } from '../src/core/jiesha/index.js';
 import { XIANG_CI, xiangciOf } from '../src/core/xiangci/index.js';
 import { WUYUE, SIDU, wuyueOf } from '../src/core/wuyue/index.js';
+import { SHANGWU, YANG_STEM, YIN_STEM, shangwuOf } from '../src/core/shangwu/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText } from '../src/core/features/render/extra.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -628,6 +629,12 @@ eq(WUYUE.左颧, '泰岳', '左颧泰岳');
 eq(SIDU.鼻, '汉', '鼻为汉');
 eq(wuyueOf('左颧').名, '泰岳', '五岳查找');
 
+/* 上兀下兀 */
+eq(SHANGWU.上兀, '巽', '上兀巽');
+eq(SHANGWU.下兀, '坤', '下兀坤');
+eq(shangwuOf('甲').正月起, '乾', '甲阳正月起乾');
+eq(shangwuOf('乙').正月起, '巽', '乙阴正月起巽');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -722,6 +729,7 @@ ok((await guchenText(ent, '孤辰寡宿 子')).text.includes('孤辰 寅'), '孤
 ok((await jieshaText(ent, '劫煞亡神 申')).text.includes('劫煞 巳'), '劫煞亡神出料');
 ok((await xiangciText(ent, '相法次序 先观骨格')).text.includes('先观骨格'), '相法次序出料');
 ok((await wuyueText(ent, '五岳四渎 左颧')).text.includes('泰岳'), '五岳四渎出料');
+ok((await shangwuText(ent, '上兀下兀 甲')).text.includes('正月起 乾'), '上兀下兀出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 
