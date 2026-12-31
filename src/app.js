@@ -30,7 +30,7 @@ const SYS = [
   ['5 命书相书', ['xiangs', 'naming', 'kangxi', 'wuge', 'four-pillars', 'luck-cycles', 'chart-patterns', 'symbolic-stars', 'purple-star', 'transformations', 'bingjian', 'renlun', 'xufu', 'yuguan', 'shenxiang']],
   ['6 阴阳五行', ['misc', 'wuxing-dayi']],
   ['7 杂技术之属', ['dreams']],
-  ['8 三式独立', ['jinkoujue', 'mystic-gates-hour', 'mystic-gates-day', 'mystic-gates-quarter', 'mystic-gates-mirror', 'mystic-gates-year-month', 'mystic-gates-flying', 'mystic-gates-patterns', 'six-ren', 'six-ren-bifa', 'taiyi-bamen', 'taiyi-jing', 'liuren-jiang', 'liuren-yuejiang', 'qimen-yuan']],
+  ['8 三式独立', ['jinkoujue', 'mystic-gates-hour', 'mystic-gates-day', 'mystic-gates-quarter', 'mystic-gates-mirror', 'mystic-gates-year-month', 'mystic-gates-flying', 'mystic-gates-patterns', 'six-ren', 'six-ren-bifa', 'taiyi-bamen', 'taiyi-jing', 'liuren-jiang', 'liuren-yuejiang', 'liuren-changsheng', 'qimen-yuan']],
   ['9 民间术数', ['jianchu']],
   ['10 道教术数', []],
   ['11 少数民族术数', ['meizhong']],
@@ -54,7 +54,7 @@ const NEUTRAL = {
   'divination-slips': '签占诸葛神数', 'misc': '五运六气', 'fengshui': '八宅命卦游年',
   'kangxi': '康熙字典检字', 'wuge': '五格数理剖象', 'guanyin': '观音灵签索引',
   'taiyi-bamen': '太乙八门入式', 'kanyu': '撼龙九星峦头', 'qizheng': '七政四余立命',
-  'wuxing-dayi': '五行生成数', 'jingfang-bagong': '京房八宫卦序', 'huozhulin': '火珠林卦身', 'bingjian': '冰鉴五行形相', 'yanqin': '演禽二十八宿', 'ershisishan': '二十四山兼向', 'suixing': '岁星纪年', 'yuxiaji': '玉匣记日辰', 'jinfujing': '金符经九星', 'cuiguan': '催官篇三吉六秀', 'renlun': '人伦大统赋五官六府', 'tianyu': '天玉经三卦', 'guibu': '龟卜六属', 'qingnang': '青囊奥语玄空九星', 'xufu': '许负相法十六篇', 'liuren-jiang': '六壬十二天将', 'taiyi-jing': '太乙九宫行宫', 'yuguan': '玉管照神五行形', 'shenxiang': '神相全编六府', 'qimen-yuan': '奇门三元定例', 'liuren-yuejiang': '六壬十二月将',
+  'wuxing-dayi': '五行生成数', 'jingfang-bagong': '京房八宫卦序', 'huozhulin': '火珠林卦身', 'bingjian': '冰鉴五行形相', 'yanqin': '演禽二十八宿', 'ershisishan': '二十四山兼向', 'suixing': '岁星纪年', 'yuxiaji': '玉匣记日辰', 'jinfujing': '金符经九星', 'cuiguan': '催官篇三吉六秀', 'renlun': '人伦大统赋五官六府', 'tianyu': '天玉经三卦', 'guibu': '龟卜六属', 'qingnang': '青囊奥语玄空九星', 'xufu': '许负相法十六篇', 'liuren-jiang': '六壬十二天将', 'taiyi-jing': '太乙九宫行宫', 'yuguan': '玉管照神五行形', 'shenxiang': '神相全编六府', 'qimen-yuan': '奇门三元定例', 'liuren-yuejiang': '六壬十二月将', 'liuren-changsheng': '六壬长生起例',
 };
 /* 问句参数只给内核真会读的规则：六爻两家按事类取用神，六壬只从问句认「本命某支／虚岁N」以推行年。
  * 毕法赋、梅花、奇门时家的出料不读事类（奇门时家只认年家月家等家别字样），给框子等于收一个不用的参数。 */
@@ -147,6 +147,7 @@ const PLAIN = {
   'shenxiang': '查六府三府',
   'qimen-yuan': '查日干支三元',
   'liuren-yuejiang': '查十二月将',
+  'liuren-changsheng': '查十干长生',
 };
 const baseLabelOf = (f) => NEUTRAL[f.key] || neutralize(f.shortName);
 const labelOf = (f) => {

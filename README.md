@@ -6,7 +6,7 @@
 
 **Xael**（玄玖灵犀）是本地离线的中华文化术数**文献库**，兼作文献整理、校勘与数字化演算工具。它在你的设备上把历法换算、四柱八字、紫微斗数、奇门遁甲、大六壬、六爻、梅花易数、玄空飞星与黄历择吉**从零算一遍**——不查表、不联网、不调用任何第三方术数接口。
 
-**仓库描述 / Repository Description**: 玄玖灵犀 Xael：中国传统历法与术数文献库——60 项可运行算法、511 部底本著录，本机从零推算、不查表、不联网、零运行时依赖。 | Xael: Chinese calendrics and mantic literature as visual library — 60 runnable algorithms, 511 sources, local-first.
+**仓库描述 / Repository Description**: 玄玖灵犀 Xael：中国传统历法与术数文献库——61 项可运行算法、511 部底本著录，本机从零推算、不查表、不联网、零运行时依赖。 | Xael: Chinese calendrics and mantic literature as visual library — 61 runnable algorithms, 511 sources, local-first.
 
 **话题标签 / Topics**（20 个，仅英文）：`almanac`、`bazi`、`calendar`、`chinese-classics`、`chinese-culture`、`da-liuren`、`digital-humanities`、`ephemeris`、`javascript`、`liuyao`、`local-first`、`lunar-calendar`、`meihua-yishu`、`offline-first`、`pwa`、`qimen-dunjia`、`sexagenary-cycle`、`solar-terms`、`textual-research`、`ziwei-doushu`
 
@@ -14,7 +14,7 @@
 [![GitHub license](https://img.shields.io/github/license/ntars/xael?style=flat-square)](./LICENSE)
 [![JavaScript](https://img.shields.io/badge/javascript-ES2020%2B-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg?style=flat-square&color=6da86a)](#)
-[![Tests](https://img.shields.io/badge/tests-1767%20assertions-blue.svg?style=flat-square)](#)
+[![Tests](https://img.shields.io/badge/tests-1774%20assertions-blue.svg?style=flat-square)](#)
 [![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8.svg?style=flat-square)](#)
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF.svg?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
 
@@ -22,13 +22,13 @@
 |---|---|
 | 产品 | 玄玖灵犀 Xael |
 | 版本 | 1.1.0（夜刻·黑白，PWA 单壳） |
-| 状态 | 1.1.0：`1.0.0` 的形态与技术不动，`1.1.0` 的出处可查之上再补——十二支门类全部落地 60 项可运行算法（含太玄/七政/八宅/建除/金口/梦/灵棋/相法/命名/五运六气/签占十一独立模块网页接线、康熙字典查字/五格剖象/观音灵签百签/周公解梦 4686 条词库，及太乙八门/撼龙九星/七政四余/五行生成数/京房八宫/火珠林卦身/冰鉴五行形相/演禽二十八宿、二十四山兼向、岁星纪年、玉匣记日辰、金符经九星、催官篇三吉六秀、人伦大统赋五官六府、天玉经三卦、龟卜六属、青囊奥语玄空九星、许负相法十六篇、六壬十二天将、太乙九宫行宫、玉管照神五行形、神相全编六府、奇门三元定例、六壬十二月将二十四项）、41 条实质算法，并纠正 2 处 `-core` 错表（紫微主星间隔布、六壬十干寄宫）、归一 12 部底本 front-matter 标点；511 部著录，零运行时依赖 |
+| 状态 | 1.1.0：`1.0.0` 的形态与技术不动，`1.1.0` 的出处可查之上再补——十二支门类全部落地 61 项可运行算法（含太玄/七政/八宅/建除/金口/梦/灵棋/相法/命名/五运六气/签占十一独立模块网页接线、康熙字典查字/五格剖象/观音灵签百签/周公解梦 4686 条词库，及太乙八门/撼龙九星/七政四余/五行生成数/京房八宫/火珠林卦身/冰鉴五行形相/演禽二十八宿、二十四山兼向、岁星纪年、玉匣记日辰、金符经九星、催官篇三吉六秀、人伦大统赋五官六府、天玉经三卦、龟卜六属、青囊奥语玄空九星、许负相法十六篇、六壬十二天将、太乙九宫行宫、玉管照神五行形、神相全编六府、奇门三元定例、六壬十二月将、六壬长生起例二十五项）、42 条实质算法，并纠正 2 处 `-core` 错表（紫微主星间隔布、六壬十干寄宫）、归一 12 部底本 front-matter 标点；511 部著录，零运行时依赖 |
 | 仓库 | <https://github.com/ntars/xael> |
 | 官网 | <https://x.ntars.cn/> |
 | 形态 | 浏览器 PWA（可安装、离线可用），单壳；不含小程序 / uni-app |
 | 许可 | MIT（全仓库单一许可，不按目录区分；品牌与界面归星玖工作室 Ntarstudio） |
 | 运行时依赖 | 零（`package.json` 的 `dependencies` 为空对象，运行时不加载任何 npm 包） |
-| 规模 | 内核 151 个模块约 26,973 行（含自研天文数据表）；共享层 1 个模块约 55 行；界面层 14 个模块约 5,761 行；外壳 `app.js` 1,361 行、`app.css` 1,104 行 |
+| 规模 | 内核 152 个模块约 27,034 行（含自研天文数据表）；共享层 1 个模块约 55 行；界面层 14 个模块约 5,761 行；外壳 `app.js` 1,362 行、`app.css` 1,104 行 |
 
 ---
 
@@ -49,7 +49,7 @@
 
 ## 3. 核心功能
 
-- **41 条实质算法 / 60 项功能**：历法换算、四柱干支、十神、大运、子平格局、神煞、紫微安星 / 四化、奇门时家 / 日家 / 刻家 / 年月 / 飞盘 / 宝鉴、六壬、六爻、梅花、玄空飞星、黄历择吉、太玄、七政、八宅、建除、金口诀、灵棋、相法、命名、五运六气、签占、康熙字典查字、五格剖象、观音灵签、周公解梦词库、太乙八门、撼龙九星、七政四余、五行生成数、京房八宫、火珠林卦身、冰鉴五行形相、演禽二十八宿、二十四山兼向、岁星纪年、玉匣记日辰、金符经九星、催官篇三吉六秀、人伦大统赋五官六府、天玉经三卦、龟卜六属、青囊奥语玄空九星、许负相法十六篇、六壬十二天将、太乙九宫行宫、玉管照神五行形、神相全编六府、奇门三元定例、六壬十二月将等，总览页按十二支分组呈现、算法台侧栏可按常用性或 A–Z 排序，每条名称附白话括号注解；每条挂证据档（A/B/C/D），`node tools/check-algo.mjs --all` 输出「实质算法 41 条，待反推空壳 0 条」。
+- **42 条实质算法 / 61 项功能**：历法换算、四柱干支、十神、大运、子平格局、神煞、紫微安星 / 四化、奇门时家 / 日家 / 刻家 / 年月 / 飞盘 / 宝鉴、六壬、六爻、梅花、玄空飞星、黄历择吉、太玄、七政、八宅、建除、金口诀、灵棋、相法、命名、五运六气、签占、康熙字典查字、五格剖象、观音灵签、周公解梦词库、太乙八门、撼龙九星、七政四余、五行生成数、京房八宫、火珠林卦身、冰鉴五行形相、演禽二十八宿、二十四山兼向、岁星纪年、玉匣记日辰、金符经九星、催官篇三吉六秀、人伦大统赋五官六府、天玉经三卦、龟卜六属、青囊奥语玄空九星、许负相法十六篇、六壬十二天将、太乙九宫行宫、玉管照神五行形、神相全编六府、奇门三元定例、六壬十二月将、六壬长生起例等，总览页按十二支分组呈现、算法台侧栏可按常用性或 A–Z 排序，每条名称附白话括号注解；每条挂证据档（A/B/C/D），`node tools/check-algo.mjs --all` 输出「实质算法 42 条，待反推空壳 0 条」。
 - **康熙字典与姓名学（库外数据，C 档）**：214 部首查字（康熙笔画 / 部外 / 繁体 / 拼音）与五格剖象（天/人/地/外/总、三才生克、81 数理）；词库 102999 字按需加载，不随首屏打包。
 - **511 部底本著录，正文不随包**：每部书著录年代作者、公版依据、篇幅、句读处理；正文留在仓库 `refs-texts/`，阅读器点「查看全书」时按需取回（可中止、不落盘）。首屏 JS 因此在懒载后降至约 46 KB（gzip）。
 - **511 部底本各有配套图示**：每部底本阅读页按分类以纯 SVG 代码绘制符箓、灯仪坛图、卦象、星盘、罗盘、面相、掌纹、四柱、九宫、历法、丹炉或书影（13 类，不加载图片）。
@@ -61,7 +61,7 @@
 | --- | --- |
 | 零运行时依赖 | `package.json` 的 `dependencies` 为空对象；运行时不加载任何 npm 包 |
 | 不查表、不联网 | 源码与文档中的天文/历算规则复现；`npm run accept` 含首屏 0 次 GitHub 请求检查 |
-| 每项功能可溯源 | 60 项功能均挂证据档，见 [docs/EVIDENCE-MAP.md](./docs/EVIDENCE-MAP.md) |
+| 每项功能可溯源 | 61 项功能均挂证据档，见 [docs/EVIDENCE-MAP.md](./docs/EVIDENCE-MAP.md) |
 | 首屏 JS 约 46 KB（gzip） | 内核与盘面懒载、底本正文不随包；见 [docs/PERF.md](./docs/PERF.md) |
 | 可安装离线 PWA | 构建期按内容哈希生成 `sw.js`；文档站四页随 SW 预缓存 |
 
@@ -80,7 +80,7 @@
 | 运行时 | 原生 JavaScript（ES2020+），浏览器 | 零运行时 npm 依赖 |
 | 构建 | Vite 5（仅构建期） | `package.json` 的 `devDependencies` 声明 |
 | 开发环境 | Node.js ≥ 18、npm | 见「快速开始」 |
-| 测试 | Node 直跑（`tests/`，无测试框架） | `npm test` 1767 项断言 |
+| 测试 | Node 直跑（`tests/`，无测试框架） | `npm test` 1774 项断言 |
 | 自检与验收 | `tools/preflight.js`、`tools/accept.mjs`、`tools/check-algo.mjs` | `npm run check` 14 项、`npm run accept` 23 项 |
 | PWA | 构建期生成 `sw.js` | `scripts/gen-sw.mjs` |
 
@@ -98,7 +98,7 @@ npm run data      # 生成 public/data、public/docs、public/sources.html
 npm run build     # 产出静态 dist/ 并生成离线 sw.js
 ```
 
-验证：`npm test`（1767 项断言，0 失败）。升级：`git pull && npm install && npm run build`；卸载：删除克隆目录即可，本产品不写系统级文件。
+验证：`npm test`（1774 项断言，0 失败）。升级：`git pull && npm install && npm run build`；卸载：删除克隆目录即可，本产品不写系统级文件。
 
 部署：将 `dist/` 作为静态站点托管（GitHub Pages 或任意静态托管），保留 Service Worker 与 `manifest` 路由；详细步骤与缓存升级注意事项见 [docs/DEPLOY.md](./docs/DEPLOY.md)。
 
@@ -109,12 +109,12 @@ node -v            # 需 ≥ 18
 npm install        # 仅装开发依赖（Vite 等），运行时零依赖
 npm run data       # 生成 public/data、public/docs、public/sources.html
 npm run dev        # 本地开发预览
-npm test           # 单测 1767 项断言，0 失败
+npm test           # 单测 1774 项断言，0 失败
 npm run check      # 发布前自检 14 项（版本真源 / 断言数 / 引用 / 读法 / 不变量 / 产物 / 瘦包）
 npm run accept     # 端到端验收 23 项（与单测断言数是两套口径，不可互相替代）
 ```
 
-预期结果：`npm test` 报告 1767 项断言通过；`npm run check` 14 项全部通过；`npm run accept` 23 项全部通过；`node tools/check-algo.mjs --all` 输出「实质算法 41 条，待反推空壳 0 条」。
+预期结果：`npm test` 报告 1774 项断言通过；`npm run check` 14 项全部通过；`npm run accept` 23 项全部通过；`node tools/check-algo.mjs --all` 输出「实质算法 42 条，待反推空壳 0 条」。
 
 ## 9. 配置说明
 
@@ -186,7 +186,7 @@ docs/                   设计 / 校勘 / 证据等文档
 | --- | --- | --- |
 | 首屏 JS gzip | 约 46 KB | 懒载拆分后，`npm run accept` 在 260 KB 预算内 |
 | 首屏 GitHub 请求 | 0 次 | `npm run accept` 检查 |
-| 单测断言 | 1767 项 | `npm test` |
+| 单测断言 | 1774 项 | `npm test` |
 
 更细的分场景数据与瓶颈分析见 [docs/PERF.md](./docs/PERF.md)。
 

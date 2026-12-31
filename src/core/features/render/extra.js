@@ -30,6 +30,7 @@ import { YUGUAN_WUXING, yuguanOf } from '../../yuguan/index.js';
 import { LIUFU as SHEN_LIUFU, liufuOf as shenLiufuOf } from '../../shenxiang/index.js';
 import { qimenYuanOf } from '../../qimen-yuan/index.js';
 import { YUEJIANG, yuejiangOf } from '../../liuren-yuejiang/index.js';
+import { GAN_CHANGSHENG, WUXING_CHANGSHENG, changshengOf } from '../../liuren-changsheng/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -501,5 +502,25 @@ export function liurenYuejiangText(ent, text) {
   }
   L.push('口径：只作月将名物索引，起课仍以六壬课式为准。');
   L.push('证据档：B（原文直列十二月将）。');
+  return { text: L.join('\n') };
+}
+
+
+export function liurenChangshengText(ent, text) {
+  const t = String(text || '');
+  const gan = Object.keys(GAN_CHANGSHENG).find((g) => t.includes(g));
+  const wx = ['木', '火', '金', '水', '土'].find((w) => t.includes(w));
+  const r = gan ? changshengOf(gan) : wx ? changshengOf(wx) : null;
+  const L = [];
+  L.push('【六壬长生起例】依《六壬寻源》长生起例与五生四长生，分阴阳顺逆。');
+  if (r && r.干) L.push(`天干：${r.干}（${r.阴阳}干，${r.行}行）｜长生：${r.长生}｜临官：${r.临官}`);
+  else if (r && r.五行) L.push(`五行：${r.五行}｜四长生：${r.长生}`);
+  else {
+    L.push('十干长生：' + Object.entries(GAN_CHANGSHENG).map(([g, v]) => `${g}${v.长生}（${v.行}）`).join('、'));
+    L.push('五行四长生：' + Object.entries(WUXING_CHANGSHENG).map(([w, z]) => `${w}${z}`).join('、'));
+    L.push('可带天干或五行查询（例：六壬长生 甲）。');
+  }
+  L.push('口径：甲丙戊庚壬阳干顺行，乙丁己辛癸阴干逆行；临官取十干禄位；只作长生定位。');
+  L.push('证据档：B（原文长生起例与五生四长生直列；十干表以原书阴阳顺逆推齐）。');
   return { text: L.join('\n') };
 }
