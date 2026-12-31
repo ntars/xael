@@ -1,0 +1,8 @@
+{
+  "id": "38-tiande-001",
+  "name": "玉照天德（十二月天德与天德合）",
+  "input": { "calendar": "国历", "date": "2005-06-09", "hour": "子", "sex": "女", "month": 5 },
+  "expected": { "tiande": { "month": 5, "de": "乾", "he": null } },
+  "evidence": { "grade": "B", "quote": "天德者正丁二坤三壬四辛五乾六甲七癸八艮九丙十乙十一巽十二庚", "source": "《玉照定真经》" },
+  "note": "month 为农历月参数；基准日期仅作统一样例。"
+}

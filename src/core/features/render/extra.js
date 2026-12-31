@@ -39,6 +39,7 @@ import { SHAN_GUA, GUA_STAR, fangweiOf } from '../../zhaifa-fangwei/index.js';
 import { SANYUAN_LONG, sanyuanLongOf } from '../../sanyuanlong/index.js';
 import { YI as ZHAI_YI, XIONG as ZHAI_XIONG, xingOf } from '../../zhaifa-xing/index.js';
 import { yuxiajiRijiOf } from '../../yuxiaji-riji/index.js';
+import { TIANDE_MONTH, tiandeOfMonth } from '../../tiande/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -666,5 +667,24 @@ export function yuxiajiRijiText(ent, text) {
   L.push(`火星日：${r.火星日 ? '是' : '否'}｜长短星日：${r.长短星日 ? '是' : '否'}｜九土鬼日：${r.九土鬼日 ? '是' : '否'}｜上朔日：${r.上朔日 ? '是' : '否'}`);
   L.push('口径：四表按农历月/日、日干支、年干核对；只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文四表直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function tiandeText(ent, text) {
+  const d = D(ent);
+  const t = String(text || '');
+  const lu = d ? solarToLunisolar(d.year, d.month, d.day) : null;
+  const m = lu ? lu.m : null;
+  const r = m ? tiandeOfMonth(m) : null;
+  const L = [];
+  L.push('【玉照天德】依《玉照定真经》注十二月天德与天德合取法。');
+  if (r) {
+    L.push(`月份：农历 ${m} 月｜天德：${r.de}｜天德合：${r.he || '—'}（${r.heNote}）`);
+  } else {
+    L.push('十二月天德：' + Object.entries(TIANDE_MONTH).map(([k, v]) => `${k}月${v}`).join('、'));
+  }
+  L.push('口径：天德为干取五合干，为支取六合支；四维之合原注未逐月明列，不强补。');
+  L.push('证据档：B（原文十二月天德直列）。');
   return { text: L.join('\n') };
 }
