@@ -175,7 +175,7 @@ const hl = almanacDaily(2024, 2, 10, 12);
 eq(hl['值星']['name'], '满', '2024-02-10 值星满');
 eq(hl['冲煞']['冲生肖'], '狗', '2024-02-10 甲辰日冲庚戌（辰戌冲，戌为狗）');
 
-// ---- 77 项功能全链路（每条至少产出 1 块结果） ----
+// ---- 78 项功能全链路（每条至少产出 1 块结果） ----
 import { analyze } from '../src/core/features/analyzer.js';
 import { FAIL_NOTE, FEATURES, catalog } from '../src/core/features/registry.js';
 import { STAR_ELEMENT, STAR_BASE, starSeasonOf, starVerdictOf, starStatesOf } from '../src/core/mystic-gates/star-states.js';
@@ -201,7 +201,7 @@ const QUERIES = [
   '起名 2024年2月10日', '五运 2024年2月10日', '抽签 2024年2月10日',
   '康熙字典 明', '五格 王明', '观音灵签 第1签', '解梦 蛇',
   '太乙八门 2005年6月9日', '撼龙九星峦头 贪狼 廉贞', '七政四余 张', '五行生成数 水',
-  '京房八宫 姤', '火珠林卦身 姤', '冰鉴五行形相 金 火', '演禽 角', '二十四山 壬山兼子', '岁星纪年 2005年6月9日', '玉匣记 2005年6月9日', '金符经 2005年6月9日', '催官篇 震龙', '人伦大统赋 五官', '天玉经 寅龙', '龟卜 东', '青囊奥语 坤山', '许负相法 目', '六壬十二天将 螣蛇', '太乙九宫 2005年6月9日', '玉管照神 木', '神相全编 天府', '奇门三元 2005年6月9日', '六壬十二月将 登明', '六壬长生 甲', '宅经 虚', '人神所在 2005年6月9日', '纳音 甲子', '宅法举隅 南', '宅法举隅方位 壬', '地理古镜歌 子', '宅法举隅相形 推车', '玉匣日忌 2005年6月9日', '玉照天德 2005年6月9日', '倒杖十二法 顺杖', '青囊序 子山', '入地眼 坤水', '地理醒心录 十吉格', '入地眼五龙 亥', '玉照四阳 2005年6月9日', '葬书 四势五害',
+  '京房八宫 姤', '火珠林卦身 姤', '冰鉴五行形相 金 火', '演禽 角', '二十四山 壬山兼子', '岁星纪年 2005年6月9日', '玉匣记 2005年6月9日', '金符经 2005年6月9日', '催官篇 震龙', '人伦大统赋 五官', '天玉经 寅龙', '龟卜 东', '青囊奥语 坤山', '许负相法 目', '六壬十二天将 螣蛇', '太乙九宫 2005年6月9日', '玉管照神 木', '神相全编 天府', '奇门三元 2005年6月9日', '六壬十二月将 登明', '六壬长生 甲', '宅经 虚', '人神所在 2005年6月9日', '纳音 甲子', '宅法举隅 南', '宅法举隅方位 壬', '地理古镜歌 子', '宅法举隅相形 推车', '玉匣日忌 2005年6月9日', '玉照天德 2005年6月9日', '倒杖十二法 顺杖', '青囊序 子山', '入地眼 坤水', '地理醒心录 十吉格', '入地眼五龙 亥', '玉照四阳 2005年6月9日', '葬书 四势五害', '神相十观 6',
 ];
 let fnOk = 0;
 const fnBad = [];
@@ -219,8 +219,8 @@ for (const q of QUERIES) {
   }
 }
 fnBad.forEach((x) => console.error('  ✗ ' + x));
-eq(fnOk, QUERIES.length, `77 项功能全链路真出结果（${fnOk}/${QUERIES.length}）`);
-eq(fnBad.length, 0, '77 项功能无兜底失败 / 无「请补充」降级');
+eq(fnOk, QUERIES.length, `78 项功能全链路真出结果（${fnOk}/${QUERIES.length}）`);
+eq(fnBad.length, 0, '78 项功能无兜底失败 / 无「请补充」降级');
 // 每一项首行必须是「【功能名】」标题（出料层统一格式，防某家返回裸对象）
 const titleOk = [];
 for (const q of QUERIES) {
@@ -228,7 +228,7 @@ for (const q of QUERIES) {
   const first = r.type === 'results' ? String(r.results[0].text || '').split('\n')[0] : '';
   if (!/^【[^】]{2,12}】/.test(first)) titleOk.push(`${q} → ${first.slice(0, 30)}`);
 }
-eq(titleOk.length, 0, '77 项结果首行均为【功能名】标题');
+eq(titleOk.length, 0, '78 项结果首行均为【功能名】标题');
 
 // 四拒绝码
 const noBirth = await analyze('排八字');
@@ -1764,7 +1764,7 @@ eq(multi.type === 'results' ? multi.results.length : 0, 2, '多命中并列（�
   // 22 项功能：输出必须带文献依据（《书名·篇名》），且 registry 每条都有 source
   {
     const feats = FEATURES || [];
-    eq(feats.length, 77, '功能表·共 77 项');
+    eq(feats.length, 78, '功能表·共 78 项');
     eq(feats.every((f) => typeof f.source === 'string' && f.source.length > 0), true, '功能表·每项都有文献依据字段');
     eq(feats.every((f) => /《[^》]+》/.test(f.source)), true, '功能表·依据字段带书名');
   }
