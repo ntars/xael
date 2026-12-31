@@ -72,6 +72,7 @@ import { MIEMO, miemoOf } from '../../miemo/index.js';
 import { SHUIHEN, shuihenOf } from '../../shuihen/index.js';
 import { SHEN_RULES, yuguanShenOf } from '../../yuguan-shen/index.js';
 import { JIANCHU, jianchuBaijiOf } from '../../jianchu-baiji/index.js';
+import { SANYUAN_SHUI, sanyuanShuiOf } from '../../yangzhai-sanyuan/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1295,5 +1296,21 @@ export function jianchuBaijiText(ent, text) {
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文十二建除直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function yangzhaiSanyuanText(ent, text) {
+  const t = String(text || '');
+  const r = sanyuanShuiOf(t);
+  const L = [];
+  L.push('【阳宅指南三元水方】依《阳宅指南》上元、中元、下元水方，逐项照录。');
+  if (r) L.push(`${r.元}：${r.方}（${r.卦}）`);
+  else {
+    for (const [k, v] of Object.entries(SANYUAN_SHUI)) L.push(`${k}：${v.方}（${v.卦}）`);
+    L.push('可带元名查询（例：阳宅三元 上元）。');
+  }
+  L.push('口径：唯一处原文作「干异与中宫」，按乾巽中宫释；只作条文索引。');
+  L.push('证据档：B（原文三元水方直列）。');
   return { text: L.join('\n') };
 }
