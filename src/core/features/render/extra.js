@@ -120,6 +120,7 @@ import { PINGJI, pingjiOf } from '../../pingji/index.js';
 import { SHANGLIANG, shangliangOf } from '../../shangliang/index.js';
 import { QIGONG, qigongOf } from '../../qigong/index.js';
 import { CHUFANG, chufangOf } from '../../chufang/index.js';
+import { CANGKU, XIUCANG, cangkuOf } from '../../cangku/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2189,6 +2190,24 @@ export function chufangText(ent, text) {
   else {
     L.push('修作厨房吉日：' + CHUFANG.join('、'));
     L.push('可带日柱查询（例：修作厨房 丙寅）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function cangkuText(ent, text) {
+  const t = String(text || '');
+  const season = ['春', '夏', '秋', '冬'].find((x) => t.includes(x)) || null;
+  const r = season ? cangkuOf(season) : null;
+  const L = [];
+  L.push('【玉匣造仓库吉日】依《玉匣記》四季造仓库吉日与修仓库吉日，逐项照录。');
+  if (r) L.push(`${r.季}：造仓 ${r.造仓.join('、')}`);
+  else {
+    for (const k of ['春', '夏', '秋', '冬']) L.push(`${k}：${CANGKU[k].join('、')}`);
+    L.push('修仓库：' + XIUCANG.join('、'));
+    L.push('可带季节查询（例：造仓库 春）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');

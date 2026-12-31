@@ -117,6 +117,7 @@ import { PINGJI, pingjiOf } from '../src/core/pingji/index.js';
 import { SHANGLIANG, shangliangOf } from '../src/core/shangliang/index.js';
 import { QIGONG, qigongOf } from '../src/core/qigong/index.js';
 import { CHUFANG, chufangOf } from '../src/core/chufang/index.js';
+import { CANGKU, XIUCANG, cangkuOf } from '../src/core/cangku/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -785,6 +786,11 @@ eq(qigongOf('甲子').吉日, false, '甲子非起工');
 eq(CHUFANG.length, 12, '修作厨房十二日');
 eq(chufangOf('丙寅').吉日, true, '丙寅修作厨房');
 eq(chufangOf('甲子').吉日, false, '甲子非修作厨房');
+
+/* 造仓库 */
+eq(CANGKU.春.length, 3, '春造仓三');
+eq(cangkuOf('冬').造仓.length, 6, '冬造仓六');
+eq(XIUCANG.length, 7, '修仓七日');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
