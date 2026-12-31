@@ -99,6 +99,7 @@ import { DAY8, DAY6, datouxiuOf } from '../src/core/datouxiu/index.js';
 import { YUEKONG, yuekongOf } from '../src/core/yuekong/index.js';
 import { YANG_GAN as GJ_YANG_GAN, BRANCHES as GJ_BRANCHES, goujiaoOf } from '../src/core/goujiao/index.js';
 import { YIMA, yimaOf } from '../src/core/yima/index.js';
+import { LUSHEN, lushenOf } from '../src/core/lushen/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -678,6 +679,11 @@ eq(goujiaoOf('乙', '丑', '男').勾, '戌', '阴男乙丑勾戌');
 eq(YIMA.申子辰, '寅', '申子辰驿马寅');
 eq(yimaOf('寅').驿马, '申', '寅午戌驿马申');
 eq(yimaOf('亥').驿马, '巳', '亥卯未驿马巳');
+
+/* 禄神 */
+eq(LUSHEN.甲, '寅', '甲禄寅');
+eq(lushenOf('癸').禄, '子', '癸禄子');
+eq(lushenOf('丙').禄, '巳', '丙禄巳');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };

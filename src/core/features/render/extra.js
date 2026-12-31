@@ -102,6 +102,7 @@ import { DAY8, DAY6, datouxiuOf } from '../../datouxiu/index.js';
 import { YUEKONG, yuekongOf } from '../../yuekong/index.js';
 import { YANG_GAN as GJ_YANG_GAN, BRANCHES as GJ_BRANCHES, goujiaoOf } from '../../goujiao/index.js';
 import { YIMA, yimaOf } from '../../yima/index.js';
+import { LUSHEN, lushenOf } from '../../lushen/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -1863,6 +1864,23 @@ export function yimaText(ent, text) {
   else {
     for (const [k, v] of Object.entries(YIMA)) L.push(`${k}：驿马 ${v}`);
     L.push('可带三合支查询（例：驿马 申）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function lushenText(ent, text) {
+  const t = String(text || '');
+  const gan = '甲乙丙丁戊己庚辛壬癸'.split('').find((x) => t.includes(x)) || null;
+  const r = gan ? lushenOf(gan) : null;
+  const L = [];
+  L.push('【三命禄神】依《三命通会》禄神，十干查禄支。');
+  if (r) L.push(`${r.干}：禄在 ${r.禄}`);
+  else {
+    for (const [k, v] of Object.entries(LUSHEN)) L.push(`${k}：${v}`);
+    L.push('可带天干查询（例：禄神 甲）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
