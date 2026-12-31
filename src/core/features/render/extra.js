@@ -31,6 +31,7 @@ import { LIUFU as SHEN_LIUFU, liufuOf as shenLiufuOf } from '../../shenxiang/ind
 import { qimenYuanOf } from '../../qimen-yuan/index.js';
 import { YUEJIANG, yuejiangOf } from '../../liuren-yuejiang/index.js';
 import { GAN_CHANGSHENG, WUXING_CHANGSHENG, changshengOf } from '../../liuren-changsheng/index.js';
+import { WUXU, WUSHI, zhaijingOf } from '../../zhaijing/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -522,5 +523,23 @@ export function liurenChangshengText(ent, text) {
   }
   L.push('口径：甲丙戊庚壬阳干顺行，乙丁己辛癸阴干逆行；临官取十干禄位；只作长生定位。');
   L.push('证据档：B（原文长生起例与五生四长生直列；十干表以原书阴阳顺逆推齐）。');
+  return { text: L.join('\n') };
+}
+
+
+export function zhaijingText(ent, text) {
+  const t = String(text || '');
+  const q = t.includes('虚') && !t.includes('实') ? '虚' : t.includes('实') && !t.includes('虚') ? '实' : '';
+  const r = zhaijingOf(q);
+  const L = [];
+  L.push('【宅经五虚五实】依《黄帝宅经》五虚五实，逐条照录。');
+  if (q === '虚') L.push('五虚：' + WUXU.map((x) => `${x.序}.${x.条}`).join('；'));
+  else if (q === '实') L.push('五实：' + WUSHI.map((x) => `${x.序}.${x.条}`).join('；'));
+  else {
+    L.push('五虚：' + WUXU.map((x) => `${x.序}.${x.条}`).join('；'));
+    L.push('五实：' + WUSHI.map((x) => `${x.序}.${x.条}`).join('；'));
+  }
+  L.push('口径：只作宅法条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文五虚五实直列）。');
   return { text: L.join('\n') };
 }

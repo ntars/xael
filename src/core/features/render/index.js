@@ -1,5 +1,5 @@
 /**
- * src/core/features/render/index.js —— 61 项功能的文本出料注册表
+ * src/core/features/render/index.js —— 62 项功能的文本出料注册表
  * 本文件只做文本装配，不含算法规则表（规则的文献出处见对应内核模块文件头）。
  *
  * 大白话：内核只负责「算出结构化的盘」，这一层负责把盘写成中文多行文本，
@@ -19,7 +19,7 @@ import { flyingStarsText, eightMansionsText, almanacText, lunisolarConvertText }
 import { taixuanText, astrologyCnText, fengshuiText, jianchuText, jinkoujueText, dreamsText, lingqiText, xiangsText, namingText, miscText, divinationSlipsText } from './independent.js';
 import { kangxiText, wugeText } from './kangxi.js';
 import { guanyinText } from './guanyin.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText } from './extra.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText } from './extra.js';
 
 /** 处理器名 → 出料函数 */
 export const TEXT_OF = {
@@ -84,6 +84,7 @@ export const TEXT_OF = {
   'qimen-yuan': qimenYuanText,
   'liuren-yuejiang': liurenYuejiangText,
   'liuren-changsheng': liurenChangshengText,
+  zhaijing: zhaijingText,
 };
 
 /**
