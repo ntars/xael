@@ -80,7 +80,20 @@ eq(gradePh, 0, '校勘等级零占位');
 eq(urlBad, 0, '来源 URL 全部为链接或如实待核实');
 eq(metaPh, 0, '获取日期 / 公版依据 / 查证状态零占位');
 eq(authorPlaceholder, 12, '朝代作者仍待著录 12 部（只许降不许升）');
-eq(filenamePlaceholder, 465, '文件名带「待著录」仍 465 部（阅读器按文件名向 GitHub 取件，改名须与远端同步）');
+eq(filenamePlaceholder, 0, '文件名不再带「待著录」占位后缀（465 部已改名）');
+ok(ready.every(([k]) => /^《[^》]+》-.+$/.test(k)), '511 部文件名均为《书名》-作者 规范');
+ok(ready.every(([k]) => !/待著录|待核实|待定/.test(k)), '511 部文件名无占位后缀');
+const phAuthor = ready.filter(([, v]) => PLACEHOLDER.test(String(v['朝代作者'] || '')));
+eq(phAuthor.length, 12, '朝代作者待定 12 部');
+ok(phAuthor.every(([k]) => k.endsWith('-佚名')), '作者待定 12 部文件名统一收作 -佚名');
+eq(ready.filter(([k, v]) => !PLACEHOLDER.test(String(v['朝代作者'] || '')) && k.slice(k.lastIndexOf('》-') + 2) === v['朝代作者']).length, 474, '文件名后缀与朝代作者一致 474 部（含新改名 453 部）');
+let allRefs = 0, allRefsBad = 0;
+for (const [, v] of Object.entries(sources)) {
+  if (!Array.isArray(v['对应底本'])) continue;
+  for (const r of v['对应底本']) { allRefs++; if (!sources[r] || sources[r].状态 !== 'ready') allRefsBad++; }
+}
+eq(allRefs, 48, '对应底本引用 48 条');
+eq(allRefsBad, 0, '对应底本引用无悬空（每条都指向 ready 底本）');
 eq(quoteChecked, 447, '底本内证著录依据 447 条');
 eq(quoteBad, 0, '著录依据逐字回查 0 条不符');
 eq(oldCatalog, 6, '旧目沿用 6 条（如实标注待核）');

@@ -50,6 +50,7 @@ const st = {
   newSchema: 0, oldSchema: 0,
   versionPlaceholder: 0, gradePlaceholder: 0, urlBad: 0, metaPlaceholder: 0,
   classAssigned: 0, classPending: 0, classBasis: 0, classBasisBad: 0, purposePending: 0,
+  filenamePlaceholder: 0, filenameBad: 0, refsTotal: 0, refsBad: 0,
   resolved: 0, resolvedPartial: 0, outsideC: 0, pendingLeft: 0,
   pendingEvidence: 0, pendingEvidenceBad: 0,
 };
@@ -57,6 +58,14 @@ const st = {
 if (ready.length !== files.length) fail(`SOURCES.json ready=${ready.length} ≠ refs-texts=${files.length}`);
 for (const [k] of ready) if (!fileSet.has(k)) fail(`ready 条目无对应底本文件：${k}`);
 for (const f of fileSet) if (!sources[f] || sources[f].状态 !== 'ready') fail(`底本文件未登记为 ready：${f}`);
+for (const [k] of ready) {
+  if (!/^《[^》]+》-.+$/.test(k)) { st.filenameBad++; fail(`文件名不合《书名》-作者 规范：${k}`); }
+  if (/待著录|待核实|待定/.test(k)) { st.filenamePlaceholder++; fail(`文件名仍带占位后缀：${k}`); }
+}
+for (const v of Object.values(sources)) {
+  if (!Array.isArray(v['对应底本'])) continue;
+  for (const r of v['对应底本']) { st.refsTotal++; if (!sources[r] || sources[r].状态 !== 'ready') { st.refsBad++; fail(`对应底本引用悬空：${r}`); } }
+}
 
 for (const [key, v] of ready) {
   const path = join(SRC, key + '.md');
@@ -75,6 +84,8 @@ for (const [key, v] of ready) {
   else if (meta['朝代作者'] !== v['朝代作者']) fail(`朝代作者不一致：${key}｜SOURCES=${v['朝代作者']}｜头部=${meta['朝代作者']}`);
   if (meta['朝代作者'] && PLACEHOLDER.test(meta['朝代作者'])) st.authorPlaceholder++;
   if (/^(不著撰人|不著编者)/.test(String(meta['朝代作者'] || ''))) st.authorAnonymous++;
+  if (PLACEHOLDER.test(String(meta['朝代作者'] || '')) && !key.endsWith('-佚名')) fail(`朝代作者待定的文件名应为 -佚名：${key}`);
+  else if (PLACEHOLDER.test(String(meta['朝代作者'] || ''))) { /* ok */ }
 
   // ③ 著录依据逐字回查
   const ev = v['著录依据'] || meta['著录依据'];
@@ -165,6 +176,7 @@ console.log(`底本著录对账 —— ready ${st.ready} 部 / refs-texts ${st.f
   + `｜新式著录 ${st.newSchema} 部：版本占位 ${st.versionPlaceholder}、校勘占位 ${st.gradePlaceholder}、URL 异常 ${st.urlBad}、日期/公版/查证占位 ${st.metaPlaceholder}`
   + `｜旧式著录 ${st.oldSchema} 部`
   + `｜归属：已定 ${st.classAssigned}、待定 ${st.classPending}（均写依据/说明，依据回查 ${st.classBasis} 条不符 ${st.classBasisBad}）、用途待归支 ${st.purposePending}`
+  + `｜文件名：占位后缀 ${st.filenamePlaceholder}、不合规范 ${st.filenameBad}；对应底本引用 ${st.refsTotal} 条悬空 ${st.refsBad}`
   + `｜待核实池：已入藏 ${st.resolved}、部分入藏 ${st.resolvedPartial}、库外 C 档 ${st.outsideC}、仍待核实 ${st.pendingLeft}`
   + `（已入藏著录依据回查 ${st.pendingEvidence} 条，不符 ${st.pendingEvidenceBad}）`);
 if (bad.length) {

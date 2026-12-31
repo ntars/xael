@@ -14,7 +14,7 @@
 [![GitHub license](https://img.shields.io/github/license/ntars/xael?style=flat-square)](./LICENSE)
 [![JavaScript](https://img.shields.io/badge/javascript-ES2020%2B-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg?style=flat-square&color=6da86a)](#)
-[![Tests](https://img.shields.io/badge/tests-2744%20assertions-blue.svg?style=flat-square)](#)
+[![Tests](https://img.shields.io/badge/tests-2751%20assertions-blue.svg?style=flat-square)](#)
 [![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8.svg?style=flat-square)](#)
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF.svg?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
 
@@ -80,7 +80,7 @@
 | 运行时 | 原生 JavaScript（ES2020+），浏览器 | 零运行时 npm 依赖 |
 | 构建 | Vite 5（仅构建期） | `package.json` 的 `devDependencies` 声明 |
 | 开发环境 | Node.js ≥ 18、npm | 见「快速开始」 |
-| 测试 | Node 直跑（`tests/`，无测试框架） | `npm test` 2744 项断言 |
+| 测试 | Node 直跑（`tests/`，无测试框架） | `npm test` 2751 项断言 |
 | 自检与验收 | `tools/preflight.js`、`tools/accept.mjs`、`tools/check-algo.mjs` | `npm run check` 15 项、`npm run accept` 23 项 |
 | PWA | 构建期生成 `sw.js` | `scripts/gen-sw.mjs` |
 
@@ -98,7 +98,7 @@ npm run data      # 生成 public/data、public/docs、public/sources.html
 npm run build     # 产出静态 dist/ 并生成离线 sw.js
 ```
 
-验证：`npm test`（2744 项断言，0 失败）。升级：`git pull && npm install && npm run build`；卸载：删除克隆目录即可，本产品不写系统级文件。
+验证：`npm test`（2751 项断言，0 失败）。升级：`git pull && npm install && npm run build`；卸载：删除克隆目录即可，本产品不写系统级文件。
 
 部署：将 `dist/` 作为静态站点托管（GitHub Pages 或任意静态托管），保留 Service Worker 与 `manifest` 路由；详细步骤与缓存升级注意事项见 [docs/DEPLOY.md](./docs/DEPLOY.md)。
 
@@ -109,12 +109,12 @@ node -v            # 需 ≥ 18
 npm install        # 仅装开发依赖（Vite 等），运行时零依赖
 npm run data       # 生成 public/data、public/docs、public/sources.html
 npm run dev        # 本地开发预览
-npm test           # 单测 2744 项断言，0 失败
+npm test           # 单测 2751 项断言，0 失败
 npm run check      # 发布前自检 15 项（版本真源 / 断言数 / 引用 / 读法 / 不变量 / 产物 / 瘦包 / 底本著录对账）
 npm run accept     # 端到端验收 23 项（与单测断言数是两套口径，不可互相替代）
 ```
 
-预期结果：`npm test` 报告 2744 项断言通过；`npm run check` 15 项全部通过；`npm run accept` 23 项全部通过；`node tools/check-algo.mjs --all` 输出「实质算法 155 条，待反推空壳 0 条」。
+预期结果：`npm test` 报告 2751 项断言通过；`npm run check` 15 项全部通过；`npm run accept` 23 项全部通过；`node tools/check-algo.mjs --all` 输出「实质算法 155 条，待反推空壳 0 条」。
 
 ## 9. 配置说明
 
@@ -186,7 +186,7 @@ docs/                   设计 / 校勘 / 证据等文档
 | --- | --- | --- |
 | 首屏 JS gzip | 约 46 KB | 懒载拆分后，`npm run accept` 在 260 KB 预算内 |
 | 首屏 GitHub 请求 | 0 次 | `npm run accept` 检查 |
-| 单测断言 | 2744 项 | `npm test` |
+| 单测断言 | 2751 项 | `npm test` |
 
 更细的分场景数据与瓶颈分析见 [docs/PERF.md](./docs/PERF.md)。
 
@@ -211,7 +211,7 @@ docs/                   设计 / 校勘 / 证据等文档
 ## 15. 已知问题与限制
 
 - 三个大体积按需数据集（康熙字典 2.6 MB、观音灵签 149 KB、解梦词库 1.5 MB）不随包，首次用到时需要联网取回；数据未就绪时对应功能给出提示而不报错。
-- 部分门类底本无明文规则，以文献占位或证据档 C/D 标明，不读作确定结论；另有 12 部底本节录无署名且旧目无作者（葬书、东坡易传、事林广记三集、六壬存验、六壬寻源、壬占汇选、奇门法窍、吕祖年谱海山奇遇、铜符铁卷、周易集解），朝代作者如实保留「待著录」；465 部底本文件名仍带「佚名（待著录）」后缀，因阅读器按文件名向 GitHub 取正文，改名须与远端推送同步，本次不动文件名（界面按头部「朝代作者」显示，已不受文件名影响）。
+- 部分门类底本无明文规则，以文献占位或证据档 C/D 标明，不读作确定结论；另有 12 部底本节录无署名且旧目无作者（葬书、东坡易传、事林广记三集、六壬存验、六壬寻源、壬占汇选、奇门法窍、吕祖年谱海山奇遇、铜符铁卷、周易集解），朝代作者如实保留「待著录」，其文件名统一作《书名》-佚名；其余 453 部底本文件名已按已确定朝代作者规范为《书名》-朝代作者，全库 511 部文件名不再带占位后缀。
 - 阅读器按需从 GitHub 取底本正文；网络不可达时，已取回内容仍在内存与本机运行时缓存中，否则显示离线提示。
 - 更完整的差异与已知问题清单见 [docs/COMPARISON-REPORT.md](./docs/COMPARISON-REPORT.md)。
 
@@ -226,6 +226,8 @@ docs/                   设计 / 校勘 / 证据等文档
 - 继续补齐十二支门类的底本明文与证据档，减少文献占位。
 - 以 `SOURCES.json` 的待核实条目为池，逐条核实并补入算法。
 - 维护回归集与 `accept` 检查项，保持首屏预算。
+
+**已完成（2026-12-31，第四辑）**：refs-texts 占位文件名规范化——465 部仍带「-佚名（待著录）」后缀的底本按已确定朝代作者改名（453 部→《书名》-朝代作者，12 部作者仍待定→《书名》-佚名），正文一字未动、文件名不改标题；同一 commit 同步 SOURCES.json 键序与 48 条「对应底本」引用（含 18 条指向改名键）、books.json 生成路径、阅读器按文件名取件路径、工具/门禁/tests/docs；audit-catalog 增文件名规范与引用悬空校验（占位后缀 0、不合规范 0、悬空 0）。
 
 **已完成（2026-12-31，第三辑）**：173 部「朝代作者待著录」收敛至 12 部——161 部补出（111 部确认无署名：道藏本无署名 102 部统一标「不著撰人（道藏本无署名）」，全篇/底本无署名 9 部；50 部由卷端/序跋/四库提要逐字摘出署名），每条附「著录依据」逐字回查；余 12 部底本节录无署名且旧目无作者，如实保留待定。归属待定 67 → 22（45 部由四库类目/道藏经名/卷端题名定支，22 部十二支外文献写「归属说明」），用途待归支 43 → 0；新增 `tools/finalize-authors.mjs`、`tools/classify-sources.mjs`，`tools/audit-catalog.mjs` 与 `tests/catalog.test.js` 同步扩查。
 
