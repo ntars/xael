@@ -51,6 +51,7 @@ import { SHIGUAN, shiguanOf } from '../../shiguan/index.js';
 import { SANYUAN_FANG, tianyuanOf } from '../../tianyuan/index.js';
 import { SANCAI, QI_SE, sancaiOf } from '../../tieguandao/index.js';
 import { MOLES_GOOD, MOLES_BAD, MOLE_TYPES, gongduOf } from '../../gongdu/index.js';
+import { SHENGQI, shengqiOf } from '../../shengqi/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
 import { fourPillarsChart } from '../../four-pillars/chart.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
@@ -916,5 +917,22 @@ export function gongduText(ent, text) {
   }
   L.push('口径：只作文本索引，不作医疗或现实吉凶建议。');
   L.push('证据档：B（原文痣相宜忌直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function shengqiText(ent, text) {
+  const t = String(text || '');
+  const zhi = Object.keys(SHENGQI).find((x) => t.includes(x + '日') || t.includes(x + '支') || t.includes(x)) || null;
+  const r = zhi ? shengqiOf(zhi) : null;
+  const L = [];
+  L.push('【玉照生气】依《玉照定真经》注三合生气方。');
+  if (r) L.push(`三合支：${r.支}｜生气方：${r.生气}`);
+  else {
+    L.push('亥卯未→亥；申子辰→申；巳酉丑→巳；寅午戌→寅');
+    L.push('可带地支查询（例：玉照生气 亥）。');
+  }
+  L.push('口径：只作归类索引，不作现实吉凶建议。');
+  L.push('证据档：B（原注直列四组三合生气）。');
   return { text: L.join('\n') };
 }
