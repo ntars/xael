@@ -40,6 +40,7 @@ import { SANYUAN_LONG, sanyuanLongOf } from '../../sanyuanlong/index.js';
 import { YI as ZHAI_YI, XIONG as ZHAI_XIONG, xingOf } from '../../zhaifa-xing/index.js';
 import { yuxiajiRijiOf } from '../../yuxiaji-riji/index.js';
 import { TIANDE_MONTH, tiandeOfMonth } from '../../tiande/index.js';
+import { DAOZHANG, daozhangOf } from '../../daozhang/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -686,5 +687,21 @@ export function tiandeText(ent, text) {
   }
   L.push('口径：天德为干取五合干，为支取六合支；四维之合原注未逐月明列，不强补。');
   L.push('证据档：B（原文十二月天德直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function daozhangText(ent, text) {
+  const t = String(text || '');
+  const r = daozhangOf(t);
+  const L = [];
+  L.push('【葬法倒杖十二法】依《葬法倒杖》倒杖名目与要义，逐项照录。');
+  if (r) L.push(`${r.名}：${r.要}`);
+  else {
+    for (const x of DAOZHANG) L.push(`${x.名}：${x.要}`);
+    L.push('可带法名查询（例：倒杖十二法 顺杖）。');
+  }
+  L.push('口径：底本节录存十一法，第十二法原缺不收；只作条文索引。');
+  L.push('证据档：B（原文名目与要义直列）。');
   return { text: L.join('\n') };
 }
