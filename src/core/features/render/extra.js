@@ -115,6 +115,7 @@ import { WUGUAN_LZ, LIUFU_LZ, lzWuguanLiufuOf } from '../../liuzhuang-wuguanliuf
 import { XIANGKE, xiangkeOf } from '../../liuzhuang-xiangke/index.js';
 import { YANGREN, yangrenOf } from '../../yangren/index.js';
 import { SHUZHU, SIZHU, shuzhuOf } from '../../shuzhu/index.js';
+import { ZAOZAO, MONTH_ZHI, zaozaoOf } from '../../zaozao/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2098,6 +2099,26 @@ export function shuzhuText(ent, text) {
     L.push('可带日柱查询（例：竖柱吉日 丙寅）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function zaozaoText(ent, text) {
+  const t = String(text || '');
+  const nums = (t.match(/\d+/g) || []).map(Number);
+  const m = nums.find((n) => n >= 1 && n <= 12) || null;
+  const zhi = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'].find((x) => t.includes(x)) || null;
+  const r = m && zhi ? zaozaoOf(m, zhi) : null;
+  const L = [];
+  L.push('【玉匣作灶吉日】依《玉匣記》作灶吉日与逐月日支，逐项照录。');
+  if (r) L.push(`${r.月}月：宜 ${r.宜支.join('、')}；日支 ${r.日支} → ${r.合 ? '合' : '不合'}`);
+  else {
+    L.push('作灶日柱：' + ZAOZAO.join('、'));
+    for (const [k, v] of Object.entries(MONTH_ZHI)) L.push(`${k}月：${v.join('、')}日`);
+    L.push('可带月份与日支查询（例：作灶吉日 1 戌）。');
+  }
+  L.push('口径：原文另言宜向西南吉、东北凶；只作条文索引。');
   L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }
