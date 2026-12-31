@@ -1,0 +1,8 @@
+{
+  "id": "70-miemo-001",
+  "name": "玉匣灭没日（四季灭没宿）",
+  "input": { "calendar": "国历", "date": "2005-06-09", "hour": "子", "sex": "女", "season": "夏" },
+  "expected": { "miemo": { "季": "夏", "宿": "亢" } },
+  "evidence": { "grade": "B", "quote": "灭没日：春，氐；夏，亢；秋，奎；冬，危", "source": "《玉匣記》" },
+  "note": "season 为四季参数；基准日期仅作统一样例。"
+}

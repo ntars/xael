@@ -68,6 +68,7 @@ import { BUSIANG, TANBING, tanbingOf } from '../../tanbing/index.js';
 import { SHI_WEN, yilongOf } from '../../yilong/index.js';
 import { ERSHISISHA, ershisishaOf } from '../../ershisisha/index.js';
 import { SHUN, NI } from '../../shunni/index.js';
+import { MIEMO, miemoOf } from '../../miemo/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1230,5 +1231,22 @@ export function shunniText(ent, text) {
   L.push('四逆：' + Object.entries(NI).map(([k, v]) => `${k}${v}`).join('、'));
   L.push('口径：只作条文索引，不作现实出行建议。');
   L.push('证据档：B（原文四顺四逆直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function miemoText(ent, text) {
+  const t = String(text || '');
+  const season = ['春', '夏', '秋', '冬'].find((x) => t.includes(x)) || null;
+  const r = season ? miemoOf(season) : null;
+  const L = [];
+  L.push('【玉匣灭没日】依《玉匣記》四季灭没宿，逐季照录。');
+  if (r) L.push(`${r.季}：灭没宿 ${r.宿}`);
+  else {
+    L.push(Object.entries(MIEMO).map(([k, v]) => `${k}${v}`).join('、'));
+    L.push('可带季节查询（例：灭没日 夏）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文四季灭没直列）。');
   return { text: L.join('\n') };
 }
