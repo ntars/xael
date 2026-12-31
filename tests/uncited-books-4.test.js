@@ -39,17 +39,23 @@ const readBook = (title) => {
 };
 const ent = { date: { year: 2024, month: 2, day: 10 }, time: { hour: 12 }, gender: 'male' };
 
-/* ---------- 1. 《易林补遗》节录本缺章核对（不臆补） ---------- */
+/* ---------- 1. 《易林补遗》全本补入核对（145 章，无点本） ---------- */
 {
   const { raw, body } = readBook('易林补遗');
-  const chaps = [...body.matchAll(/^(.{2,14}章第[一二三四五六七八九十百]+)$/gm)].map((m) => m[1]);
-  eq(new Set(chaps).size, 145, '易林补遗：目录列 145 章（总断章第一至归宗还俗章第一百四十五）');
-  const first = body.indexOf('易林总断章第一');
-  const actual = body.indexOf('易林总断章第一', first + 1);
-  ok(actual > 0, '易林补遗：正文实际起于 易林总断章第一');
-  ok(body.indexOf('天时晴雨章第二') >= 0 && body.indexOf('天时晴雨章第二', actual) === -1, '易林补遗：天时晴雨章第二仅见目录，正文缺章（不臆补）');
-  ok(body.slice(actual).trimEnd().endsWith('（完）'), '易林补遗：节录本正文至总断章第一末（完）');
-  ok(raw.slice(0, 1200).includes('节录本'), '易林补遗：底本头部明示节录本');
+  ok(raw.slice(0, 1800).includes('全本 145 章') && raw.includes('来源URL：https://raw.githubusercontent.com/garychowcmu/daizhigev20/'), '易林补遗：全本 145 章与来源URL已著录');
+  ok(raw.includes('获取日期：2026-12-31') && raw.includes('现代标点不取'), '易林补遗：获取日期与不取现代标点已著录');
+  ok(!raw.includes('节录本'), '易林补遗：已由节录本替换为全本');
+  const toc = [...body.matchAll(/^- (.+章第[一二三四五六七八九十百牛]+)$/gm)].map((m) => m[1]);
+  const heads = [...body.matchAll(/^## (.+章第[一二三四五六七八九十百牛]+)$/gm)].map((m) => m[1]);
+  eq(toc.length, 145, '易林补遗：全本目录 145 章');
+  eq(heads.length, 145, '易林补遗：全本正文 145 章');
+  ok(body.includes('## 天时晴雨章第二') && body.includes('## 归宗还俗章第一百四十五'), '易林补遗：第二至第一百四十五章正文均在库');
+  ok(body.includes('## 审役轻重章第四牛一'), '易林补遗：底本讹字「第四牛一」照录不改');
+  ok(body.includes('游魂化入归魂返舍回来大吉'), '易林补遗：末章正文在库');
+  const content = body.replace(/^易林补遗（明朝）.*著$/m, '').replace(/（完）\s*$/, '');
+  ok(!/[，。；：？！、“”‘’《》〈〉（）()?!]/.test(content), '易林补遗：全本正文无现代标点（仅题名行与（完）标记除外）');
+  const han = content.replace(/[^\u3400-\u4dbf\u4e00-\u9fff]/g, '').length;
+  ok(han > 90000, '易林补遗：全本正文汉字数 > 90000（实 ' + han + '）');
 }
 
 /* ---------- 2. 《六壬兵占》十干寄宫歌 10/10（OCR 己→巳） ---------- */
