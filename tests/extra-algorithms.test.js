@@ -15,7 +15,8 @@ import { shiEDaBaiOf, shiERiOf, fuduanOf, jinFuJingOf } from '../src/core/yuxiaj
 import { cuiguanOf, SAN_JI, LIU_XIU } from '../src/core/cuiguan/index.js';
 import { WUGUAN, LIUFU, wuguanText } from '../src/core/renlun/index.js';
 import { SAN_GUA, tianyuOf } from '../src/core/tianyu/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText } from '../src/core/features/render/extra.js';
+import { GUIBU, guibuOf } from '../src/core/guibu/index.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -121,6 +122,11 @@ eq(tianyuOf('申').gua, '江西', '申属江西卦');
 eq(tianyuOf('午').gua, '南北', '午属南北卦');
 eq(Object.values(SAN_GUA).flat().length, 24, '三卦二十四龙');
 
+/* 龟卜六属 */
+eq(Object.keys(GUIBU).length, 6, '六龟');
+eq(guibuOf('东').属, '果属', '东龟果属');
+eq(guibuOf('天').色, '玄', '天龟玄色');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -138,6 +144,7 @@ ok((await jinFuJingText(ent, '金符经')).text.includes('值日星'), '金符�
 ok((await cuiguanText(ent, '催官篇 震龙')).text.includes('三吉'), '催官出料');
 ok((await renlunText(ent, '五官')).text.includes('保寿官'), '人伦五官出料');
 ok((await tianyuText(ent, '天玉经 寅龙')).text.includes('江东'), '天玉三卦出料');
+ok((await guibuText(ent, '龟卜 东')).text.includes('东龟'), '龟卜出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 

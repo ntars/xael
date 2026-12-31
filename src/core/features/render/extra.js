@@ -21,6 +21,7 @@ import { shiEDaBaiOf, shiERiOf, fuduanOf, jinFuJingOf } from '../../yuxiaji/inde
 import { cuiguanOf, SAN_JI, LIU_XIU } from '../../cuiguan/index.js';
 import { WUGUAN, LIUFU, wuguanText, liufuText } from '../../renlun/index.js';
 import { SAN_GUA, tianyuOf } from '../../tianyu/index.js';
+import { GUIBU, guibuOf } from '../../guibu/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 const D = (ent) => (ent && ent.date && ent.date.year ? ent.date : null);
@@ -336,5 +337,21 @@ export function tianyuText(ent, text) {
   }
   L.push('口径：三卦各收贪、巨、武三吉砂水；只作龙位归类，不作现实吉凶建议。');
   L.push('证据档：B（原文直列三卦二十四龙）。');
+  return { text: L.join('\n') };
+}
+
+
+export function guibuText(ent, text) {
+  const t = String(text || '');
+  const part = ['天', '地', '东', '西', '南', '北'].find((x) => t.includes(x));
+  const r = part ? guibuOf(part) : null;
+  const L = [];
+  L.push('【龟卜六属】依《卜法详考》所引周礼六龟名物，按方位辨色与体。');
+  if (r) L.push(`方位：${r.方}｜龟名：${r.龟}｜属：${r.属}｜色：${r.色}｜体：${r.体}`);
+  else {
+    for (const [k, v] of Object.entries(GUIBU)) L.push(`${k}：${v.龟}（${v.属}），色${v.色}，${v.体}`);
+  }
+  L.push('口径：六龟名物照录原文；只作名物索引，不编造卜兆与吉凶。');
+  L.push('证据档：B（周礼与注文原文直列）。');
   return { text: L.join('\n') };
 }

@@ -11,5 +11,5 @@ export const COMMON_ORDER = [
   'almanac', 'lunisolar-convert',
   'dreams', 'divination-slips', 'kangxi', 'wuge', 'guanyin',
   'astrology-cn', 'fengshui', 'jianchu', 'jinkoujue', 'lingqi', 'xiangs', 'naming', 'misc', 'taixuan',
-  'taiyi-bamen', 'kanyu', 'qizheng', 'wuxing-dayi', 'jingfang-bagong', 'huozhulin', 'bingjian', 'yanqin', 'ershisishan', 'suixing', 'yuxiaji', 'jinfujing', 'cuiguan', 'renlun', 'tianyu',
+  'taiyi-bamen', 'kanyu', 'qizheng', 'wuxing-dayi', 'jingfang-bagong', 'huozhulin', 'bingjian', 'yanqin', 'ershisishan', 'suixing', 'yuxiaji', 'jinfujing', 'cuiguan', 'renlun', 'tianyu', 'guibu',
 ];
