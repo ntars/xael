@@ -1,0 +1,24 @@
+{
+  "id": "17-cuiguan-001",
+  "name": "催官篇三吉六秀",
+  "input": {
+    "calendar": "国历",
+    "date": "2005-06-09",
+    "hour": "子",
+    "sex": "女",
+    "shan": "震"
+  },
+  "expected": {
+    "cuiguan": {
+      "shan": "震",
+      "kind": "三吉",
+      "ji": true
+    }
+  },
+  "evidence": {
+    "grade": "B",
+    "quote": "龙以二十四山分阴阳，以震庚亥为三吉，巽辛艮丙兑丁为六秀",
+    "source": "《催官篇》"
+  },
+  "note": "shan 为二十四山龙位参数；基准日期仅作统一样例。"
+}

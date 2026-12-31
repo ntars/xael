@@ -45,4 +45,17 @@ export function fuduanOf(dayZhi) {
   return FU_DUAN[String(dayZhi || '').trim()] || null;
 }
 
-export const yuxiaji = { SHI_E_DA_BAI, SHI_E_RI, FU_DUAN, shiEDaBaiOf, shiERiOf, fuduanOf };
+/** 金符经九星：四孟起妖星、四仲起惑星、四季起禾刀，逐日顺行 */
+export const JINFU_STARS = ['妖星', '惑星', '禾刀', '煞贡', '直星', '蔔木', '角己', '人专', '立早'];
+export const JINFU_JI = ['煞贡', '直星', '人专'];
+
+/** 农历月与日序（0=甲子）→ 金符经九星 */
+export function jinFuJingOf(lunarMonth, dayIndex) {
+  const m = Number(lunarMonth), d = Number(dayIndex);
+  if (!Number.isInteger(m) || m < 1 || m > 12 || !Number.isInteger(d)) return null;
+  const cat = m % 3 === 1 ? 0 : m % 3 === 2 ? 1 : 2;
+  const star = JINFU_STARS[(cat + d) % 9];
+  return { monthCat: ['四孟', '四仲', '四季'][cat], star, ji: JINFU_JI.includes(star) };
+}
+
+export const yuxiaji = { SHI_E_DA_BAI, SHI_E_RI, FU_DUAN, JINFU_STARS, JINFU_JI, shiEDaBaiOf, shiERiOf, fuduanOf, jinFuJingOf };

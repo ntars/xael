@@ -11,8 +11,9 @@ import { bingjianHe } from '../src/core/bingjian/index.js';
 import { YANQIN_28, YANQIN_36, yanqinOfXiu } from '../src/core/yanqin/index.js';
 import { SHAN_XIANG, shanxiangOf } from '../src/core/ershisishan/index.js';
 import { suixingOfBranch } from '../src/core/suixing/index.js';
-import { shiEDaBaiOf, shiERiOf, fuduanOf } from '../src/core/yuxiaji/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText } from '../src/core/features/render/extra.js';
+import { shiEDaBaiOf, shiERiOf, fuduanOf, jinFuJingOf } from '../src/core/yuxiaji/index.js';
+import { cuiguanOf, SAN_JI, LIU_XIU } from '../src/core/cuiguan/index.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -97,6 +98,16 @@ eq(shiERiOf('甲子'), false, '甲子非十恶日');
 eq(shiEDaBaiOf('甲', 3, '戊戌').hit, true, '甲年三月戊戌为十恶大败');
 eq(shiEDaBaiOf('甲', 4, '戊戌').hit, false, '甲年四月戊戌非十恶大败');
 
+/* 金符经九星与催官 */
+eq(jinFuJingOf(1, 0).star, '妖星', '四孟甲子起妖星');
+eq(jinFuJingOf(2, 0).star, '惑星', '四仲甲子起惑星');
+eq(jinFuJingOf(3, 0).star, '禾刀', '四季甲子起禾刀');
+eq(jinFuJingOf(1, 3).star, '煞贡', '四孟丁卯煞贡');
+eq(cuiguanOf('震').kind, '三吉', '震为三吉');
+eq(cuiguanOf('巽').kind, '六秀', '巽为六秀');
+eq(cuiguanOf('子').kind, '常山', '子为常山');
+eq(SAN_JI.length + LIU_XIU.length, 9, '三吉六秀共九山');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -110,6 +121,8 @@ ok((await yanqinText(ent, '角')).text.includes('角木蛟'), '演禽出料');
 ok((await shanxiangText(ent, '壬山兼子')).text.includes('主子孙富贵'), '二十四山出料');
 ok((await suixingText(ent, '岁星纪年')).text.includes('作噩'), '岁星纪年出料（2005 乙酉）');
 ok((await yuxiajiText(ent, '玉匣记')).text.includes('伏断日：虚星'), '玉匣日辰出料');
+ok((await jinFuJingText(ent, '金符经')).text.includes('值日星'), '金符经出料');
+ok((await cuiguanText(ent, '催官篇 震龙')).text.includes('三吉'), '催官出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 

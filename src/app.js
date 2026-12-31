@@ -24,8 +24,8 @@ const mast = document.querySelector('.mast');
 /* 十二支门类（§24.3 四库七属主干 + 五层补充）—— 侧栏按支分组折叠 */
 const SYS = [
   ['1 数学之属', ['taixuan']],
-  ['2 占候之属', ['astrology-cn', 'almanac', 'lunisolar-convert', 'yanqin', 'suixing', 'yuxiaji']],
-  ['3 相宅相墓', ['fengshui', 'flying-stars', 'eight-mansions', 'kanyu', 'ershisishan']],
+  ['2 占候之属', ['astrology-cn', 'almanac', 'lunisolar-convert', 'yanqin', 'suixing', 'yuxiaji', 'jinfujing']],
+  ['3 相宅相墓', ['fengshui', 'flying-stars', 'eight-mansions', 'kanyu', 'ershisishan', 'cuiguan']],
   ['4 占卜之属', ['lingqi', 'divination-slips', 'guanyin', 'jingfang-bagong', 'huozhulin']],
   ['5 命书相书', ['xiangs', 'naming', 'kangxi', 'wuge', 'four-pillars', 'luck-cycles', 'chart-patterns', 'symbolic-stars', 'purple-star', 'transformations', 'bingjian']],
   ['6 阴阳五行', ['misc', 'wuxing-dayi']],
@@ -54,7 +54,7 @@ const NEUTRAL = {
   'divination-slips': '签占诸葛神数', 'misc': '五运六气', 'fengshui': '八宅命卦游年',
   'kangxi': '康熙字典检字', 'wuge': '五格数理剖象', 'guanyin': '观音灵签索引',
   'taiyi-bamen': '太乙八门入式', 'kanyu': '撼龙九星峦头', 'qizheng': '七政四余立命',
-  'wuxing-dayi': '五行生成数', 'jingfang-bagong': '京房八宫卦序', 'huozhulin': '火珠林卦身', 'bingjian': '冰鉴五行形相', 'yanqin': '演禽二十八宿', 'ershisishan': '二十四山兼向', 'suixing': '岁星纪年', 'yuxiaji': '玉匣记日辰',
+  'wuxing-dayi': '五行生成数', 'jingfang-bagong': '京房八宫卦序', 'huozhulin': '火珠林卦身', 'bingjian': '冰鉴五行形相', 'yanqin': '演禽二十八宿', 'ershisishan': '二十四山兼向', 'suixing': '岁星纪年', 'yuxiaji': '玉匣记日辰', 'jinfujing': '金符经九星', 'cuiguan': '催官篇三吉六秀',
 };
 /* 问句参数只给内核真会读的规则：六爻两家按事类取用神，六壬只从问句认「本命某支／虚岁N」以推行年。
  * 毕法赋、梅花、奇门时家的出料不读事类（奇门时家只认年家月家等家别字样），给框子等于收一个不用的参数。 */
@@ -74,6 +74,7 @@ const QUERY_FIELDS = {
   'bingjian': { label: '两个五行（例：金 火；看形相合）', chip: '五行组合' },
   'yanqin': { label: '宿名（可选，例：角、房、张；留空按当日值宿）', chip: '宿名' },
   'ershisishan': { label: '山向（例：壬山兼子 / 子山兼癸）', chip: '山向' },
+  'cuiguan': { label: '龙位（可选，例：震龙 / 巽山）', chip: '龙位' },
 };
 /* 括号里的白话注解：只解释「这条规则能算什么」，不改学术名称 */
 const PLAIN = {
@@ -125,6 +126,8 @@ const PLAIN = {
   'ershisishan': '查山向断语',
   'suixing': '按年支查岁名',
   'yuxiaji': '查十恶大败伏断日',
+  'jinfujing': '查当日值日九星',
+  'cuiguan': '查龙位三吉六秀',
 };
 const baseLabelOf = (f) => NEUTRAL[f.key] || neutralize(f.shortName);
 const labelOf = (f) => {

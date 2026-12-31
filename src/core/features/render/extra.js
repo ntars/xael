@@ -17,7 +17,9 @@ import { SHAN_ORDER, shanxiangOf } from '../../ershisishan/index.js';
 import { SUI_ORDER, suixingOfBranch } from '../../suixing/index.js';
 import { yearSexagenary } from '../../calendar/sexagenary.js';
 import { solarToLunisolar } from '../../calendar/lunisolar.js';
-import { shiEDaBaiOf, shiERiOf, fuduanOf } from '../../yuxiaji/index.js';
+import { shiEDaBaiOf, shiERiOf, fuduanOf, jinFuJingOf } from '../../yuxiaji/index.js';
+import { cuiguanOf, SAN_JI, LIU_XIU } from '../../cuiguan/index.js';
+import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 const D = (ent) => (ent && ent.date && ent.date.year ? ent.date : null);
 const dayGzOf = (d) => daySexagenary(d.year, d.month, d.day);
@@ -262,5 +264,42 @@ export function yuxiajiText(ent, text) {
   L.push(`伏断日：${fd || '—'}（日支 ${dgz[1]}）`);
   L.push('口径：十恶大败按年干分组与农历月、日干支核对；十恶日取歌诀十日；伏断星按日支查表。');
   L.push('证据档：B（原书逐条列年干/月/日与日支星，照录不改）。');
+  return { text: L.join('\n') };
+}
+
+
+export function jinFuJingText(ent, text) {
+  const d = D(ent);
+  if (!d) return { prompt: '请先填历元（公历日期），按农历月与日序查金符经九星。' };
+  const dgz = dayGzOf(d);
+  const lu = solarToLunisolar(d.year, d.month, d.day);
+  const idx = daySexagenaryIndex(d.year, d.month, d.day);
+  const r = jinFuJingOf(lu ? lu.m : null, idx);
+  if (!r) return { prompt: '农历月或日序不在可查范围，请调整历元。' };
+  const L = [];
+  L.push('【金符经九星】依《玉匣記》金符經九星表：四孟起妖星、四仲起惑星、四季起禾刀，逐日顺行九星。');
+  L.push(`历元：${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}，农历 ${lu.y} 年 ${lu.text}，日柱 ${dgz}（第 ${idx + 1} 位）`);
+  L.push(`月令：${r.monthCat}；值日星：${r.star}（${r.ji ? '吉星，能解诸凶' : '凶星'}）`);
+  L.push('九星顺序：' + '妖星、惑星、禾刀、煞贡、直星、蔔木、角己、人专、立早。');
+  L.push('口径：四孟（正四七十）、四仲（二五八十一）、四季（三六九十二）分别以甲子起妖、惑、禾，顺数至当日。');
+  L.push('证据档：B（原表逐月列星，照录不改）。');
+  return { text: L.join('\n') };
+}
+
+export function cuiguanText(ent, text) {
+  const t = String(text || '');
+  const shan = ['震', '庚', '亥', '巽', '辛', '艮', '丙', '兑', '丁', '乾', '坤', '坎', '离', '壬', '子', '癸', '丑', '寅', '甲', '卯', '乙', '辰', '巳', '午', '未', '申', '酉', '戌'].find((x) => t.includes(x + '龙') || t.includes(x + '山')) || null;
+  const L = [];
+  L.push('【催官篇三吉六秀】依《催官篇》二十四山龙位分三吉、六秀与常山。');
+  if (shan && cuiguanOf(shan)) {
+    const r = cuiguanOf(shan);
+    L.push(`龙位：${r.shan}｜归类：${r.kind}`);
+  } else {
+    L.push(`三吉：${SAN_JI.join('、')}`);
+    L.push(`六秀：${LIU_XIU.join('、')}`);
+    L.push('可带龙位查询（例：催官篇 震龙 / 巽山）。');
+  }
+  L.push('口径：原文只列三吉六秀，未列者归常山；只作龙位归类，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列三吉六秀）。');
   return { text: L.join('\n') };
 }
