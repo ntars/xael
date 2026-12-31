@@ -3,7 +3,7 @@
  * tools/triage-sources.mjs —— SOURCES.json 待核实池逐条核实（第二辑）
  *
  * 干什么：
- *   ① 对 164 条「待核实」逐条给结论，只依据库内材料（refs-texts/ 511 部底本与 SOURCES ready 著录）：
+ *   ① 对 164 条「待核实」逐条给结论，只依据库内材料（refs-texts/ 512 部底本与 SOURCES ready 著录）：
  *      - 能与库内底本正文对上的 → 「已入藏」/「已入藏（部分）」，写 对应底本 与 著录依据（逐字可回查）；
  *      - 库内确无底本的 → 「库外（C 档）」，写 分级 C 与 核实依据，不引原文、不编造；
  *      - 疑与库内某书同书而尚未证实的 → 保留「待核实」，写 核实依据 说明原因。
@@ -121,11 +121,11 @@ const CONTEMPORARY = {
 };
 
 function defaultReason(key, title) {
-  if (key.startsWith('11.')) return '少数民族术数文献，库内 511 部底本未收；相关规则按 D 档占位（见 docs/site/faq.md），本条只记书目；标库外 C 档，不引原文';
-  if (key.startsWith('9.')) return '民间术数文献，库内 511 部底本未收；标库外 C 档，不引原文';
-  if (key.startsWith('10.')) return '道教术数/科仪专目，库内 511 部底本未收（库内道藏底本 260 部未含此专目）；标库外 C 档，不引原文';
-  if (/各本|各旧本|各刻本|各卷|各篇|各书|类旧籍|歌诀类|专篇|目录|类$/.test(title)) return '类别/汇总条目（非单一底本）：库内 511 部底本未收该类专书；标库外 C 档，不引原文';
-  return '逐部比对库内 511 部底本（refs-texts/ 与 SOURCES.json ready），无此书；不引原文，按库外 C 档记目待补';
+  if (key.startsWith('11.')) return '少数民族术数文献，库内 512 部底本未收；相关规则按 D 档占位（见 docs/site/faq.md），本条只记书目；标库外 C 档，不引原文';
+  if (key.startsWith('9.')) return '民间术数文献，库内 512 部底本未收；标库外 C 档，不引原文';
+  if (key.startsWith('10.')) return '道教术数/科仪专目，库内 512 部底本未收（库内道藏底本 260 部未含此专目）；标库外 C 档，不引原文';
+  if (/各本|各旧本|各刻本|各卷|各篇|各书|类旧籍|歌诀类|专篇|目录|类$/.test(title)) return '类别/汇总条目（非单一底本）：库内 512 部底本未收该类专书；标库外 C 档，不引原文';
+  return '逐部比对库内 512 部底本（refs-texts/ 与 SOURCES.json ready），无此书；不引原文，按库外 C 档记目待补';
 }
 
 const NEW_CORE = [

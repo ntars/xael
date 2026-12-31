@@ -142,6 +142,7 @@ for (const [key, v] of pending) {
       st.resolvedPartial++;
       if (!v['备注']) fail(`部分入藏缺备注：${key}`);
     } else st.resolved++;
+    if ('分级' in v && !/^[AB]$/.test(String(v['分级']))) fail(`已入藏条目分级非 A/B：${key}｜${v['分级']}`);
     const ev = v['著录依据'];
     if (ev && !String(ev).startsWith('旧目') && refsOk) {
       st.pendingEvidence++;

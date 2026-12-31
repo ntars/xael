@@ -28,7 +28,7 @@
 ## 3. 仓库元数据规则
 
 - **仓库描述（双语合并格式）**：主语言（简体中文）在前，英文在后，用 ` | ` 分隔。
-  `玄玖灵犀 Xael：中国传统历法与术数文献库——36 项可运行算法、511 部底本著录，本机从零推算、不查表、不联网、零运行时依赖。 | Xael: Chinese calendrics and mantic literature as visual library — 36 runnable algorithms, 511 sources, local-first.`
+  `玄玖灵犀 Xael：中国传统历法与术数文献库——36 项可运行算法、512 部底本著录，本机从零推算、不查表、不联网、零运行时依赖。 | Xael: Chinese calendrics and mantic literature as visual library — 36 runnable algorithms, 512 sources, local-first.`
 - **话题标签**（英文小写、连字符分词，上限 20 个）：`almanac`, `bazi`, `calendar`, `chinese-classics`, `chinese-culture`, `da-liuren`, `digital-humanities`, `ephemeris`, `javascript`, `liuyao`, `local-first`, `lunar-calendar`, `meihua-yishu`, `offline-first`, `pwa`, `qimen-dunjia`, `sexagenary-cycle`, `solar-terms`, `textual-research`, `ziwei-doushu`。
 - README 首屏「仓库描述 / Repository Description」、GitHub About、本文件三处必须一致。
 

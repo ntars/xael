@@ -61,7 +61,7 @@ export async function kangxiText(ent, text) {
   for (const ch of chars) L.push(charLine(strokeOf(ch, ds)));
   L.push('口径：康熙笔画 = 部首的康熙笔画 + 部外笔画（库外 康熙字典 部首检字体例）；'
     + '数据按 Unicode Unihan kRSUnicode 复原并与 MIT 源表交叉复核，19 / 19 站点样本命中。');
-  L.push('证据档：C（库内 511 部底本未收 康熙字典 全文，笔画数据属库外公开数据集）。');
+  L.push('证据档：C（库内 512 部底本未收 康熙字典 全文，笔画数据属库外公开数据集）。');
   return { text: L.join('\n') };
 }
 
