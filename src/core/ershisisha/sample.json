@@ -1,0 +1,22 @@
+{
+  "id": "68-ershisisha-001",
+  "name": "葬法倒杖二十四砂",
+  "input": {
+    "calendar": "国历",
+    "date": "2005-06-09",
+    "hour": "子",
+    "sex": "女",
+    "name": "担伞"
+  },
+  "expected": {
+    "ershisisha": {
+      "名": "担伞"
+    }
+  },
+  "evidence": {
+    "grade": "B",
+    "quote": "附二十四砂葬法：担伞、正葬、打开、悬棺、垒坟、大小剜蓝……",
+    "source": "《葬法倒杖》"
+  },
+  "note": "name 为砂法名参数。"
+}

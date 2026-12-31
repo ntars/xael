@@ -66,6 +66,7 @@ import { TIANFAN, tianfanOf } from '../../tianfan/index.js';
 import { SI_LI, SI_JUE, siliOf } from '../../sili/index.js';
 import { BUSIANG, TANBING, tanbingOf } from '../../tanbing/index.js';
 import { SHI_WEN, yilongOf } from '../../yilong/index.js';
+import { ERSHISISHA, ershisishaOf } from '../../ershisisha/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1201,5 +1202,21 @@ export function yilongText(ent, text) {
   }
   L.push('口径：只作条目索引，不作现实吉凶建议。');
   L.push('证据档：B（原文十问标题直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function ershisishaText(ent, text) {
+  const t = String(text || '');
+  const r = ershisishaOf(t);
+  const L = [];
+  L.push('【葬法倒杖二十四砂】依《葬法倒杖》附二十四砂葬法名目与首句要义，逐项照录。');
+  if (r) L.push(`${r.名}：${r.要}`);
+  else {
+    for (const x of ERSHISISHA) L.push(`${x.名}：${x.要}`);
+    L.push('可带砂法名查询（例：二十四砂 担伞）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文名目与要义直列）。');
   return { text: L.join('\n') };
 }
