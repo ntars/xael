@@ -64,7 +64,7 @@ export const FEATURES = [
     key: 'eight-mansions', name: '八宅命卦', shortName: '查命卦', handler: 'eight-mansions',
     triggers: ['查八宅命卦', '八宅明镜', '查命卦', '八宅'],
     note: '按出生年与性别推命卦，定东西四命，大游年自伏位排生气、天医、延年、伏位四吉与四凶方',
-    source: '《钦定协纪辨方书·卷二·大游年变卦》《钦定协纪辨方书·卷三十四·男女九宫》引库外《三元经》',
+    source: '《钦定协纪辨方书·卷二·大游年变卦》《钦定协纪辨方书·卷三十四·男女九宫》引库外《三元经》；《阳宅十书·論福元第二》（三元甲子福德宮定局、东西四命、中五寄宫）《阳宅十书·論大遊年第三》《阳宅十书·吉星三》《阳宅十书·凶星五》《阳宅十书·九星禍福訣》',
   },
   {
     key: 'luck-cycles', name: '八字运程', shortName: '排运程', handler: 'luck-cycles', needsBirth: true,
@@ -178,7 +178,7 @@ export const FEATURES = [
     key: 'fengshui', name: '八宅命卦游年', shortName: '查八宅', handler: 'fengshui', needsBirth: true,
     triggers: ['八宅', '命卦', '东西四宅', '游年'],
     note: '命卦纳甲归东西四、坐卦游年八星（生克比和判）、命宅相配、后天九宫布八方',
-    source: '《钦定协纪辨方书》「二老相配为西四宅、二少相配为东四宅，东西各自相配为吉、交错相配为凶」',
+    source: '《钦定协纪辨方书》「二老相配为西四宅、二少相配为东四宅，东西各自相配为吉、交错相配为凶」；《阳宅十书·論福元第二》《阳宅十书·論大遊年第三》《阳宅十书·吉星三》《阳宅十书·凶星五》《阳宅十书·九星禍福訣》',
   },
   {
     key: 'jianchu', name: '建除十二值日神', shortName: '查建除', handler: 'jianchu',
@@ -418,7 +418,7 @@ export const FEATURES = [
     key: 'zhaifa', name: '宅法举隅相局', shortName: '查水局', handler: 'zhaifa',
     triggers: ['宅法举隅', '相局', '水局', '凭水立局'],
     note: '《宅法举隅》凭水立局：南坎、北离、东兑、西震、东南乾、西南艮、西北巽、东北坤、四面中宫',
-    source: '《宅法举隅》「阳宅凭水立局，水在南为坎局，水在北为离局，水在东为兑局，水在西为震局……」',
+    source: '《宅法举隅》「阳宅凭水立局，水在南为坎局，水在北为离局，水在东为兑局，水在西为震局……」；并参《阳宅十书·論放水第七》',
   },
   {
     key: 'zhaifa-fangwei', name: '宅法举隅方位', shortName: '查宅方位', handler: 'zhaifa-fangwei',
@@ -436,7 +436,7 @@ export const FEATURES = [
     key: 'zhaifa-xing', name: '宅法举隅相形', shortName: '查宅形', handler: 'zhaifa-xing',
     triggers: ['宅法举隅相形', '相形宜忌', '推车', '扛轿', '火星拖尾'],
     note: '《宅法举隅》相形宜忌（高厚、方正、前低后高）与五凶式（推车、扛轿、火星拖尾、木星垂、金星卷翅）',
-    source: '《宅法举隅》「宅址宜取高厚，最忌低湿……名曰推车……名曰扛轿……名曰火星拖尾……名曰木星垂……名曰金星卷翅」',
+    source: '《宅法举隅》「宅址宜取高厚，最忌低湿……名曰推车……名曰扛轿……名曰火星拖尾……名曰木星垂……名曰金星卷翅」；并参《阳宅十书·論宅外形第一》',
   },
   {
     key: 'yuxiaji-riji', name: '玉匣日忌', shortName: '查玉匣日忌', handler: 'yuxiaji-riji',
@@ -670,7 +670,7 @@ export const FEATURES = [
     key: 'zhenfu', name: '镇宅灵符七十二道', shortName: '查镇宅符', handler: 'zhenfu',
     triggers: ['镇宅灵符', '七十二道镇宅符', '镇宅符', '太上秘法镇宅灵符'],
     note: '《太上秘法镇宅灵符》七十二道符目，逐条照录；配套符式由 SVG 代码绘制',
-    source: '《太上秘法镇宅灵符》「七十二道镇宅灵符……璇玑八卦之图」下列符目七十二道',
+    source: '《太上秘法镇宅灵符》「七十二道镇宅灵符……璇玑八卦之图」下列符目七十二道；并参《阳宅十书·論符鎮第十》',
   },
   {
     key: 'zhenfu-gong', name: '镇宅符供养日', shortName: '查镇宅供养', handler: 'zhenfu-gong',

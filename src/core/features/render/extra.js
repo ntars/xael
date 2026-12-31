@@ -699,6 +699,7 @@ export function zhaifaText(ent, text) {
     for (const [k, v] of Object.entries(JU_BY_WATER)) L.push(`水在${k} → ${v}`);
     L.push('可带水之方位查询（例：宅法举隅 南）。');
   }
+  L.push('参校：《阳宅十书·論放水第七》「陽宅陰宅俱以水法取效……只凶方地支放水一差則以前諸法俱壞」（并参，主条仍依《宅法举隅》，未逐条对拍，证据档保持 B）。');
   L.push('口径：只作宅法条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文逐方列局直证）。');
   return { text: L.join('\n') };
@@ -752,6 +753,7 @@ export function zhaifaXingText(ent, text) {
     L.push('相形宜：' + ZHAI_YI.join('；'));
     L.push('五凶式：' + ZHAI_XIONG.map((x) => `${x.名}（${x.形}）`).join('；'));
   }
+  L.push('参校：《阳宅十书·論宅外形第一》「人之居處宜以大地山河為主，其來脈氣勢最大，關係人禍福，最為切要」（并参，主条仍依《宅法举隅》，未逐条对拍，证据档保持 B）。');
   L.push('口径：只作宅法条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文相形条文与凶式名目直列）。');
   return { text: L.join('\n') };
@@ -1395,6 +1397,7 @@ export function zhenfuText(ent, text) {
     L.push(FU72.map((x, i) => `${i + 1}. ${x}`).join('\n'));
     L.push('可带序号查询（例：镇宅灵符 12）。');
   }
+  L.push('参校：《阳宅十书·論符鎮第十》「若宅兆既凶，又歲月難待，惟符鎮一法可保平安」（并参，主条仍依《太上秘法镇宅灵符》，未逐条对拍，证据档保持 B）。');
   L.push('口径：只作符目索引，不作现实用途；配套符式由 SVG 代码绘制。');
   L.push('证据档：B（原文符目直列）。');
   return { text: L.join('\n') };

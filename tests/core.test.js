@@ -2626,6 +2626,37 @@ eq(!!(zz(1, '鬼假') || {}).依据 || /《遁甲演义·三诈五假》/.test((
   eq(st.宜项 > 300 && st.忌项 > 700, true, '黄历按神推：全表宜忌项规模（宜 ' + st.宜项 + ' / 忌 ' + st.忌项 + '）');
 }
 
+// ---- 《阳宅十书》接入算法出处与原文引用（第六辑，2026-12-31）----
+{
+  const { eightMansionsText } = await import('../src/core/features/render/geomancy.js');
+  const { fengshuiText } = await import('../src/core/features/render/independent.js');
+  const { zhaifaText, zhaifaXingText, zhenfuText } = await import('../src/core/features/render/extra.js');
+  const { FEATURES } = await import('../src/core/features/registry.js');
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const dir = new URL('../refs-texts/', import.meta.url);
+  const file = readdirSync(dir).find((f) => f.startsWith('《阳宅十书》-'));
+  const raw = file ? readFileSync(new URL(file, dir), 'utf8') : '';
+  const flat = raw.replace(/\s+/g, '');
+  const ent = { date: { year: 1985, month: 6, day: 15 }, gender: 'male' };
+  const m = eightMansionsText(ent).text;
+  eq(/阳宅十书参证/.test(m) && /論大遊年第三/.test(m) && /吉星三/.test(m) && /凶星五/.test(m) && /九星禍福訣/.test(m), true, '查命卦输出带《阳宅十书》大游年歌/九星参证');
+  eq(/三元甲子福德宮定局/.test(m) && /180 年逐条对拍全符/.test(m), true, '查命卦三元九宫法标《阳宅十书·論福元第二》180 年对拍');
+  eq(/震巽坎離福德為東四位生人/.test(m) && /乾坤艮兌福德為西四位生人/.test(m), true, '查命卦输出引《阳宅十书》东西四命原文');
+  const b = fengshuiText({ date: { year: 1990, month: 6, day: 15 }, gender: 'female' }).text;
+  eq(/阳宅十书·論福元第二/.test(b) && /阳宅十书·論大遊年第三/.test(b) && /56 格全符/.test(b), true, '查八宅输出带《阳宅十书》出处与 56 格对拍');
+  eq(/阳宅十书·論宅外形第一/.test(zhaifaXingText(ent, '推车').text), true, '查宅形参校《阳宅十书·論宅外形第一》');
+  eq(/阳宅十书·論放水第七/.test(zhaifaText(ent, '宅法举隅 南').text), true, '查水局参校《阳宅十书·論放水第七》');
+  eq(/阳宅十书·論符鎮第十/.test(zhenfuText(ent, '镇宅灵符 12').text), true, '查镇宅符参校《阳宅十书·論符鎮第十》');
+  const cites = [];
+  for (const f of FEATURES) {
+    for (const mm of String(f.source || '').matchAll(/《阳宅十书·([^》]+)》/g)) cites.push({ key: f.key, chap: mm[1] });
+  }
+  eq(cites.length, 13, '注册表《阳宅十书·篇名》引用 13 条（5 功能）');
+  const chapters = [...new Set(cites.map((x) => x.chap))];
+  eq(chapters.length, 8, '引用覆盖《阳宅十书》8 个篇名');
+  eq(chapters.every((c) => flat.includes(c)), true, '13 条引用的篇名全部能在《阳宅十书》底本正文逐字查到');
+}
+
 export { passed, failed };
 if (process.argv[1] && process.argv[1].endsWith('core.test.js')) {
   console.log(`通过 ${passed} 项断言，失败 ${failed} 项`);

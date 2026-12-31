@@ -77,6 +77,7 @@ export function fengshuiText(ent) {
   L.push('东四：坎离震巽；西四：乾坤艮兑。命卦配本命宅 → ' + fengshui.lifeHouseMatch(lg.mingGua, lg.mingGua).verdict + '。');
   L.push('坐' + lg.mingGua + '布八方：' + Object.entries(chart).map(([gong, s]) => fengshui.GONG_NAME[gong] + s).join('，') + '。');
   L.push('口径：《钦定协纪辨方书》「二老相配为西四宅、二少相配为东四宅，东西各自相配为吉、交错相配为凶」；游年按同书卷二大游年变卦翻卦法。');
+  L.push('参证：《阳宅十书·論福元第二》「震巽坎離福德為東四位生人，乾坤艮兌福德為西四位生人」；《阳宅十书·論大遊年第三》大游年歌、《阳宅十书·吉星三》《阳宅十书·凶星五》《阳宅十书·九星禍福訣》与《玉匣記》大游年歌/九星所属阴阳凶吉并参（大游年歌 56 格全符）。');
   return { text: L.join('\n') };
 }
 
