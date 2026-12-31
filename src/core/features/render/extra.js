@@ -139,6 +139,7 @@ import { FAMU, famuOf } from '../../famu/index.js';
 import { JINGU, jinguOf } from '../../jingu/index.js';
 import { XIAYANG, xiayangOf } from '../../xiayang/index.js';
 import { ZAIHE, zaiheOf } from '../../zaihe/index.js';
+import { GEHE, geheOf } from '../../gehe/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2542,6 +2543,23 @@ export function zaiheText(ent, text) {
     L.push('可带日柱查询（例：栽禾吉日 庚午）。');
   }
   L.push('口径：宜开、收日；只作条文索引。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function geheText(ent, text) {
+  const t = String(text || '');
+  const gz = (t.match(/[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/) || [null])[0];
+  const r = gz ? geheOf(gz) : null;
+  const L = [];
+  L.push('【玉匣割禾吉日】依《玉匣記》割禾吉日，逐项照录。');
+  if (r) L.push(`${r.日柱}：${r.吉日 ? '割禾吉日' : '不在割禾吉日表'}`);
+  else {
+    L.push('割禾吉日：' + GEHE.join('、'));
+    L.push('可带日柱查询（例：割禾吉日 庚午）。');
+  }
+  L.push('口径：宜收、成、开日；只作条文索引。');
   L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }

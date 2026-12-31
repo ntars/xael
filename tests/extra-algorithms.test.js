@@ -136,6 +136,7 @@ import { FAMU, famuOf } from '../src/core/famu/index.js';
 import { JINGU, jinguOf } from '../src/core/jingu/index.js';
 import { XIAYANG, xiayangOf } from '../src/core/xiayang/index.js';
 import { ZAIHE, zaiheOf } from '../src/core/zaihe/index.js';
+import { GEHE, geheOf } from '../src/core/gehe/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -906,6 +907,11 @@ eq(xiayangOf('甲子').吉日, false, '甲子非下秧');
 eq(ZAIHE.length, 11, '栽禾十一日');
 eq(zaiheOf('庚午').吉日, true, '庚午栽禾');
 eq(zaiheOf('甲子').吉日, false, '甲子非栽禾');
+
+/* 割禾吉日 */
+eq(GEHE.length, 11, '割禾十一日');
+eq(geheOf('庚午').吉日, true, '庚午割禾');
+eq(geheOf('甲子').吉日, false, '甲子非割禾');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
