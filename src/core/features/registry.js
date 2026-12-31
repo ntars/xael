@@ -40,7 +40,7 @@ export const FEATURES = [
     key: 'mystic-gates-hour', name: '时家转盘拆补', shortName: '排奇门', handler: 'mystic-gates-hour', needsBirth: true,
     triggers: ['排奇门遁甲', '时家奇门', '排奇门', '奇门遁甲', '奇门'],
     note: '按节气与符头定阴阳遁与局数，地盘布六仪三奇、值符随时干落宫、值使按时支转宫，九星八门八神三层并行',
-    source: '《奇门遁甲统宗·定三元法》《奇门宝鉴·释符头/释直符直使》；《奇门法窍·烟波钓叟赋注释》《遁甲符应经·九星所值宫第三》；《奇门法窍·论八神》',
+    source: '《奇门遁甲统宗·定三元法》《奇门宝鉴·释符头/释直符直使》；《奇门法窍·烟波钓叟赋注释》《遁甲符应经·九星所值宫第三》；《奇门法窍·论八神》《奇门法窍·论时奇法》',
   },
   {
     key: 'six-lines', name: '六爻纳甲', shortName: '排六爻', handler: 'six-lines', needsBirth: true,
@@ -94,7 +94,7 @@ export const FEATURES = [
     key: 'mystic-gates-day', name: '日家奇门', shortName: '排日家', handler: 'mystic-gates-day', needsBirth: true,
     triggers: ['排日家奇门', '日家奇门', '排日家', '日家'],
     note: '以日为单元，二至前最近的甲子日起算，六十日进一元、一百八十日走完三元，阳遁 1/7/4 局、阴遁 9/3/6 局，值符随日干落宫、值使按日干旬内位次数九宫',
-    source: '《奇门遁甲统宗·定三元法》《奇门宝鉴·释直符直使》',
+    source: '《奇门遁甲统宗·定三元法》《奇门宝鉴·释直符直使》；《奇门法窍·论日奇法》（值符/值使例同；八门/定元异说并存）',
   },
   {
     key: 'mystic-gates-quarter', name: '刻家奇门', shortName: '排刻家', handler: 'mystic-gates-quarter', needsBirth: true,
@@ -112,7 +112,7 @@ export const FEATURES = [
     key: 'mystic-gates-year-month', name: '年家月家', shortName: '排年家月家', handler: 'mystic-gates-year-month', needsBirth: true,
     triggers: ['排年家月家', '年家月家', '年家奇门', '月家奇门', '排年家', '排月家'],
     note: '年家三元一百八十年一周（上元甲子 1864、中元 1924、下元 1984），月家按月柱六十甲子序分三元；两家的三元局数一律取 1/4/7 且一律阴遁，值符随干、值使随支、八神逆排',
-    source: '《奇门遁甲统宗·附年奇门起例/附月奇门起例》',
+    source: '《奇门遁甲统宗·附年奇门起例/附月奇门起例》；《奇门法窍·论年奇法》《奇门法窍·论月奇法》（三元 1/4/7 阴遁同；值符值使加行年/月家定元异说并存）',
   },
   {
     key: 'mystic-gates-flying', name: '飞盘奇门', shortName: '排飞盘', handler: 'mystic-gates-flying', needsBirth: true,
