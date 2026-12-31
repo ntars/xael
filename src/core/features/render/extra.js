@@ -101,6 +101,7 @@ import { SANTING, santingOf } from '../../santing/index.js';
 import { DAY8, DAY6, datouxiuOf } from '../../datouxiu/index.js';
 import { YUEKONG, yuekongOf } from '../../yuekong/index.js';
 import { YANG_GAN as GJ_YANG_GAN, BRANCHES as GJ_BRANCHES, goujiaoOf } from '../../goujiao/index.js';
+import { YIMA, yimaOf } from '../../yima/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -1845,6 +1846,23 @@ export function goujiaoText(ent, text) {
   else {
     L.push('阳男阴女：命前三辰为勾、命后三辰为绞；阴男阳女：命前三辰为绞、命后三辰为勾。');
     L.push('可带年柱与性别查询（例：勾绞 甲子 男）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function yimaText(ent, text) {
+  const t = String(text || '');
+  const zhi = ['申', '子', '辰', '寅', '午', '戌', '巳', '酉', '丑', '亥', '卯', '未'].find((x) => t.includes(x)) || null;
+  const r = zhi ? yimaOf(zhi) : null;
+  const L = [];
+  L.push('【三命驿马】依《三命通会》驿马，三合组查驿马支。');
+  if (r) L.push(`${r.支}（${r.组}）：驿马 ${r.驿马}`);
+  else {
+    for (const [k, v] of Object.entries(YIMA)) L.push(`${k}：驿马 ${v}`);
+    L.push('可带三合支查询（例：驿马 申）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
