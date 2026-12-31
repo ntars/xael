@@ -110,6 +110,7 @@ import { NV_GUI, NV_YAO, NV_JIAN, nvshiOf } from '../../nvshi/index.js';
 import { PINJI, pinjiOf } from '../../pinji/index.js';
 import { HEZHI, hezhiOf } from '../../tieguandao-hezhi/index.js';
 import { NVXING, NVKU, nvxingkuOf } from '../../nvxingku/index.js';
+import { LIUZHUANG_WUXING, liuzhuangWuxingOf } from '../../liuzhuang-wuxing/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2004,6 +2005,22 @@ export function nvxingkuText(ent, text) {
     L.push('三十六刑：' + NVXING.join('、'));
     L.push('二十四苦：' + NVKU.join('、'));
     L.push('可带组别查询（例：女相刑苦 三十六刑）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function liuzhuangWuxingText(ent, text) {
+  const t = String(text || '');
+  const r = liuzhuangWuxingOf(t);
+  const L = [];
+  L.push('【柳庄五行所属】依《柳庄相法》面部五行所属，逐项照录。');
+  if (r) L.push(`${r.部}属${r.行}`);
+  else {
+    L.push(Object.entries(LIUZHUANG_WUXING).map(([k, v]) => `${k}${v}星`).join('、'));
+    L.push('可带部位查询（例：柳庄五行 左耳）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');

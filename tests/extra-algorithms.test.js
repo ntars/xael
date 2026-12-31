@@ -107,6 +107,7 @@ import { NV_GUI, NV_YAO, NV_JIAN, nvshiOf } from '../src/core/nvshi/index.js';
 import { PINJI, pinjiOf } from '../src/core/pinji/index.js';
 import { HEZHI, hezhiOf } from '../src/core/tieguandao-hezhi/index.js';
 import { NVXING, NVKU, nvxingkuOf } from '../src/core/nvxingku/index.js';
+import { LIUZHUANG_WUXING, liuzhuangWuxingOf } from '../src/core/liuzhuang-wuxing/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -725,6 +726,11 @@ eq(NVXING.length, 36, '三十六刑');
 eq(NVKU.length, 24, '二十四苦');
 eq(nvxingkuOf('三十六刑').类, '三十六刑', '三十六刑组');
 eq(nvxingkuOf('二十四苦').条[0], '眉淡如无', '二十四苦首条');
+
+/* 柳庄五行 */
+eq(LIUZHUANG_WUXING.左耳, '金', '左耳金');
+eq(liuzhuangWuxingOf('鼻').行, '土', '鼻土');
+eq(liuzhuangWuxingOf('口').行, '水', '口水');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
