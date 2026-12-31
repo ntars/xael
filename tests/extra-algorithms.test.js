@@ -32,7 +32,8 @@ import { JU_BY_WATER, juOf } from '../src/core/zhaifa/index.js';
 import { SHAN_GUA, GUA_STAR, fangweiOf } from '../src/core/zhaifa-fangwei/index.js';
 import { SANYUAN_LONG, sanyuanLongOf } from '../src/core/sanyuanlong/index.js';
 import { YI as ZHAI_YI, XIONG as ZHAI_XIONG, xingOf } from '../src/core/zhaifa-xing/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText } from '../src/core/features/render/extra.js';
+import { HUOXING, CHANGDUAN, JIUTUGUI, SHANGSHUO, yuxiajiRijiOf } from '../src/core/yuxiaji-riji/index.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -238,6 +239,14 @@ eq(ZHAI_XIONG.length, 5, '五凶式');
 eq(xingOf('推车').形.includes('厢房'), true, '推车形');
 eq(xingOf('金星卷翅').名, '金星卷翅', '金星卷翅');
 
+/* 玉匣日忌 */
+eq(HUOXING.孟.length, 7, '火星日孟月七条');
+eq(CHANGDUAN[8].length, 4, '八月长短星四条');
+eq(JIUTUGUI.length, 9, '九土鬼九日');
+eq(SHANGSHUO.甲, '癸亥', '甲年上朔癸亥');
+eq(yuxiajiRijiOf(1, 7, '乙丑', '甲').火星日, true, '正月乙丑火星日');
+eq(yuxiajiRijiOf(1, 7, '乙丑', '甲').长短星日, true, '正月七长短星');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -272,6 +281,7 @@ ok((await zhaifaText(ent, '宅法举隅 南')).text.includes('坎局'), '宅法�
 ok((await zhaifaFangweiText(ent, '宅法举隅方位 壬')).text.includes('一白'), '宅法方位出料');
 ok((await sanyuanLongText(ent, '地理古镜歌 子')).text.includes('天元'), '三元龙出料');
 ok((await zhaifaXingText(ent, '推车')).text.includes('推车'), '宅法相形出料');
+ok((await yuxiajiRijiText(ent, '玉匣日忌')).text.includes('火星日'), '玉匣日忌出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 

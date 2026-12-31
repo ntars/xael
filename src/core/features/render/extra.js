@@ -38,6 +38,7 @@ import { JU_BY_WATER, juOf } from '../../zhaifa/index.js';
 import { SHAN_GUA, GUA_STAR, fangweiOf } from '../../zhaifa-fangwei/index.js';
 import { SANYUAN_LONG, sanyuanLongOf } from '../../sanyuanlong/index.js';
 import { YI as ZHAI_YI, XIONG as ZHAI_XIONG, xingOf } from '../../zhaifa-xing/index.js';
+import { yuxiajiRijiOf } from '../../yuxiaji-riji/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -647,5 +648,23 @@ export function zhaifaXingText(ent, text) {
   }
   L.push('口径：只作宅法条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文相形条文与凶式名目直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function yuxiajiRijiText(ent, text) {
+  const d = D(ent);
+  if (!d) return { prompt: '请先填历元（公历日期），以农历月日、日柱与年干查玉匣日忌。' };
+  const h = ent && ent.time ? ent.time.hour : null;
+  const ygz = yearSexagenary(d.year, d.month, d.day, h);
+  const dgz = dayGzOf(d);
+  const lu = solarToLunisolar(d.year, d.month, d.day);
+  const r = yuxiajiRijiOf(lu ? lu.m : 0, lu ? lu.d : 0, dgz, ygz[0]);
+  const L = [];
+  L.push('【玉匣日忌】依《玉匣記》火星日、长短星日、九土鬼日、上朔日四表，逐项核对。');
+  L.push(`历元：${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}，农历 ${lu.y} 年 ${lu.text}，日柱 ${dgz}，年干 ${ygz[0]}`);
+  L.push(`火星日：${r.火星日 ? '是' : '否'}｜长短星日：${r.长短星日 ? '是' : '否'}｜九土鬼日：${r.九土鬼日 ? '是' : '否'}｜上朔日：${r.上朔日 ? '是' : '否'}`);
+  L.push('口径：四表按农历月/日、日干支、年干核对；只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文四表直列）。');
   return { text: L.join('\n') };
 }
