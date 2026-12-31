@@ -57,6 +57,7 @@ import { rigaoOf } from '../../rigao/index.js';
 import { WU_YAO as ZHAI_WU_YAO, wuyaoOf as zhaiWuyaoOf } from '../../zhaifa-wuyao/index.js';
 import { YING, yingOf } from '../../moleying/index.js';
 import { SANQI, sanqiOf } from '../../sanqi/index.js';
+import { YUEDE, yuedeOf } from '../../yuede/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1054,5 +1055,22 @@ export function sanqiText(ent, text) {
   else L.push('请输入有效历元。');
   L.push('口径：原文重顺布，按四柱天干顺排检；逆序不计。只作条文索引。');
   L.push('证据档：B（原文三奇诗句直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function yuedeText(ent, text) {
+  const t = String(text || '');
+  const zhi = Object.keys(YUEDE).find((x) => t.includes(x + '月') || t.includes(x)) || null;
+  const r = zhi ? yuedeOf(zhi) : null;
+  const L = [];
+  L.push('【三命通会月德】依《三命通会》论天月德，三合月配月德与月德合。');
+  if (r) L.push(`月支：${r.支}｜月德：${r.月德}｜月德合：${r.月德合}`);
+  else {
+    L.push('申子辰→壬（合丁）；亥卯未→甲（合己）；寅午戌→丙（合辛）；巳酉丑→庚（合乙）');
+    L.push('可带月支查询（例：三命月德 午）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文月德与月德合直列）。');
   return { text: L.join('\n') };
 }
