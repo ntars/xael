@@ -178,6 +178,17 @@ const j = async (p) => {
     throw new Error('data/' + p + ' 不是 JSON（HTTP ' + r.status + '，' + (r.headers.get('content-type') || '无内容类型') + '，开头：' + t.slice(0, 40).replace(/\s+/g, ' ') + '）');
   }
 };
+
+/* 底本配套图示：companions.json + 代码绘图器按需加载（不进首屏包） */
+let _compPromise = null;
+function ensureCompanions() {
+  if (!_compPromise) {
+    _compPromise = Promise.all([j('companions.json'), import('./ui/companions.js')])
+      .then(([data, mod]) => ({ data, mod }))
+      .catch(() => { _compPromise = null; return null; });
+  }
+  return _compPromise;
+}
 const RNG = { y: [1901, 2100], m: [1, 12], d: [1, 31], h: [0, 23], mi: [0, 59] };
 const RNG_TEXT = `${RNG.y[0]} 至 ${RNG.y[1]} 年`;
 const FIELD = { y: '年', m: '月', d: '日', h: '时', mi: '分' };
@@ -1177,6 +1188,7 @@ async function renderRead(p, s) {
       <div class="pane" id="pane">${b._body == null ? '<p class="loading">正在从本机读取本书底本</p>' : ''}</div>
       <aside class="rd-side"><p class="sh">此书</p>${sideBody}</aside>
     </div>
+    <div id="book-comp-host"></div>
   </div>`;
   document.getElementById('back').onclick = () => { if (history.length > 1) history.back(); else nav('books'); };
   const qi = document.getElementById('q');
@@ -1195,6 +1207,11 @@ async function renderRead(p, s) {
 
   const pane = document.getElementById('pane'), bar = view.querySelector('.rd-bar-in');
   if (s !== seq) return;
+  ensureCompanions().then((pack) => {
+    if (!pack || s !== seq) return;
+    const host = document.getElementById('book-comp-host');
+    if (host) host.innerHTML = pack.mod.companionHtml(b, pack.data[b.id]);
+  });
   if (!pane) return;
   /* §28.3 阅读器独立触发：默认不取正文，点了「查看全书」才向 GitHub 发请求。 */
   if (b._body == null) { renderGate(pane, b); return; }

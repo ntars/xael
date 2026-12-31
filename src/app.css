@@ -967,6 +967,11 @@ mark{background:var(--yang-wash);color:var(--yang-ink);padding:0 2px;border-radi
 .idx-chap{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:right;color:var(--fg-3)}
 .rd-side summary{cursor:pointer;color:var(--fg-2);font-size:var(--fs-sub);padding-block:var(--s2)}
 
+/* 底本配套图示（SVG 代码绘制） */
+.book-comp{max-width:var(--wrap);margin:var(--s8) auto 0;padding:0 var(--pad)}
+.comp-wrap{display:flex;justify-content:center;margin-top:var(--s5);padding:var(--s5);border:1px solid var(--hair);background:var(--bg-2)}
+.comp-svg{width:min(100%,520px);height:auto;color:var(--fg-2)}
+
 /* ============ 溯源之路 ============ */
 .x-thread{position:fixed;inset:0;z-index:45;width:100%;height:100%;pointer-events:none;overflow:visible}
 .x-thread path{fill:none;stroke:var(--yang);stroke-width:1.5;stroke-linecap:round}

@@ -21,7 +21,7 @@ npm run build     # = prebuild: build-data → build-docs → gen-sources → vi
 ```text
 dist/index.html              站点入口（SPA 壳，hash 路由）
 dist/assets/                 入口脚本、样式与按需分片（render / boards / pan 等）
-dist/data/                   books.json、graph.json、reverse.json、evidence.json
+dist/data/                   books.json、graph.json、reverse.json、evidence.json、companions.json
                              + kangxi.json / guanyin100.json / dreams.json（按需 fetch）
 dist/docs/*.html             四篇用户文档（独立静态页）
 dist/sources.html            来源与版权页（构建生成）

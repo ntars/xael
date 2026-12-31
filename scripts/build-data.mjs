@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { companionOf } from '../src/core/common/companions.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'refs-texts');
@@ -212,6 +213,9 @@ writeFileSync(join(OUT, 'books.json'), JSON.stringify(booksOut, null, 2));
 writeFileSync(join(OUT, 'graph.json'), JSON.stringify({ generated: new Date().toISOString().slice(0, 10), features: graph }, null, 2));
 writeFileSync(join(OUT, 'reverse.json'), JSON.stringify(reverse, null, 2));
 writeFileSync(join(OUT, 'evidence.json'), JSON.stringify(evRows, null, 2));
+/* 每部底本的配套图示描述（UI 读取后以代码绘制，不存图片） */
+const companionsOut = Object.fromEntries(books.map((b) => [b.id, companionOf(b)]));
+writeFileSync(join(OUT, 'companions.json'), JSON.stringify(companionsOut, null, 2));
 for (const [src, name] of LAZY_DATA) {
   const from = join(ROOT, 'src', src);
   if (!existsSync(from)) throw new Error('缺少算法数据集：' + from);
@@ -222,4 +226,4 @@ console.log('[build-data] 底本', books.length, '部｜功能', graph.length, '
 /* 命中率按库内引用计：库外四类是有意标出的他书引文，不参与底本命中。 */
 console.log('[build-data] 引用 总', stat.total, '｜原文命中', stat.ok, '｜整书', stat.whole, '｜库外', stat.kuWai, '｜未命中', stat.miss,
   `(${(100 * (stat.ok + stat.whole) / (stat.total - stat.kuWai)).toFixed(0)}%)`);
-console.log('[build-data] 输出 →', OUT.replace(ROOT + '/', ''), '(books.json / graph.json / reverse.json / evidence.json；正文不进包)');
+console.log('[build-data] 输出 →', OUT.replace(ROOT + '/', ''), '(books.json / graph.json / reverse.json / evidence.json / companions.json；正文不进包)');

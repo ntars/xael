@@ -14,7 +14,7 @@
 [![GitHub license](https://img.shields.io/github/license/ntars/xael?style=flat-square)](./LICENSE)
 [![JavaScript](https://img.shields.io/badge/javascript-ES2020%2B-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg?style=flat-square&color=6da86a)](#)
-[![Tests](https://img.shields.io/badge/tests-1685%20assertions-blue.svg?style=flat-square)](#)
+[![Tests](https://img.shields.io/badge/tests-1692%20assertions-blue.svg?style=flat-square)](#)
 [![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8.svg?style=flat-square)](#)
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF.svg?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
 
@@ -28,7 +28,7 @@
 | 形态 | 浏览器 PWA（可安装、离线可用），单壳；不含小程序 / uni-app |
 | 许可 | MIT（全仓库单一许可，不按目录区分；品牌与界面归星玖工作室 Ntarstudio） |
 | 运行时依赖 | 零（`package.json` 的 `dependencies` 为空对象，运行时不加载任何 npm 包） |
-| 规模 | 内核 135 个模块约 25,713 行（含自研天文数据表）；共享层 1 个模块约 55 行；界面层 13 个模块约 5,534 行；外壳 `app.js` 1,318 行、`app.css` 1,099 行 |
+| 规模 | 内核 136 个模块约 25,788 行（含自研天文数据表）；共享层 1 个模块约 55 行；界面层 14 个模块约 5,760 行；外壳 `app.js` 1,335 行、`app.css` 1,104 行 |
 
 ---
 
@@ -52,6 +52,7 @@
 - **26 条实质算法 / 44 项功能**：历法换算、四柱干支、十神、大运、子平格局、神煞、紫微安星 / 四化、奇门时家 / 日家 / 刻家 / 年月 / 飞盘 / 宝鉴、六壬、六爻、梅花、玄空飞星、黄历择吉、太玄、七政、八宅、建除、金口诀、灵棋、相法、命名、五运六气、签占、康熙字典查字、五格剖象、观音灵签、周公解梦词库、太乙八门、撼龙九星、七政四余、五行生成数、京房八宫、火珠林卦身、冰鉴五行形相、演禽二十八宿等，总览页按十二支分组呈现、算法台侧栏可按常用性或 A–Z 排序，每条名称附白话括号注解；每条挂证据档（A/B/C/D），`node tools/check-algo.mjs --all` 输出「实质算法 26 条，待反推空壳 0 条」。
 - **康熙字典与姓名学（库外数据，C 档）**：214 部首查字（康熙笔画 / 部外 / 繁体 / 拼音）与五格剖象（天/人/地/外/总、三才生克、81 数理）；词库 102999 字按需加载，不随首屏打包。
 - **511 部底本著录，正文不随包**：每部书著录年代作者、公版依据、篇幅、句读处理；正文留在仓库 `refs-texts/`，阅读器点「查看全书」时按需取回（可中止、不落盘）。首屏 JS 因此在懒载后降至约 46 KB（gzip）。
+- **511 部底本各有配套图示**：每部底本阅读页按分类以纯 SVG 代码绘制符箓、灯仪坛图、卦象、星盘、罗盘、面相、掌纹、四柱、九宫、历法、丹炉或书影（13 类，不加载图片）。
 - **三类查核当场做**：校勘、换算、复原都在浏览器里本地完成，输入不上传、不记录。
 
 ## 4. 核心特性
@@ -79,7 +80,7 @@
 | 运行时 | 原生 JavaScript（ES2020+），浏览器 | 零运行时 npm 依赖 |
 | 构建 | Vite 5（仅构建期） | `package.json` 的 `devDependencies` 声明 |
 | 开发环境 | Node.js ≥ 18、npm | 见「快速开始」 |
-| 测试 | Node 直跑（`tests/`，无测试框架） | `npm test` 1685 项断言 |
+| 测试 | Node 直跑（`tests/`，无测试框架） | `npm test` 1692 项断言 |
 | 自检与验收 | `tools/preflight.js`、`tools/accept.mjs`、`tools/check-algo.mjs` | `npm run check` 14 项、`npm run accept` 23 项 |
 | PWA | 构建期生成 `sw.js` | `scripts/gen-sw.mjs` |
 
@@ -97,7 +98,7 @@ npm run data      # 生成 public/data、public/docs、public/sources.html
 npm run build     # 产出静态 dist/ 并生成离线 sw.js
 ```
 
-验证：`npm test`（1685 项断言，0 失败）。升级：`git pull && npm install && npm run build`；卸载：删除克隆目录即可，本产品不写系统级文件。
+验证：`npm test`（1692 项断言，0 失败）。升级：`git pull && npm install && npm run build`；卸载：删除克隆目录即可，本产品不写系统级文件。
 
 部署：将 `dist/` 作为静态站点托管（GitHub Pages 或任意静态托管），保留 Service Worker 与 `manifest` 路由；详细步骤与缓存升级注意事项见 [docs/DEPLOY.md](./docs/DEPLOY.md)。
 
@@ -108,12 +109,12 @@ node -v            # 需 ≥ 18
 npm install        # 仅装开发依赖（Vite 等），运行时零依赖
 npm run data       # 生成 public/data、public/docs、public/sources.html
 npm run dev        # 本地开发预览
-npm test           # 单测 1685 项断言，0 失败
+npm test           # 单测 1692 项断言，0 失败
 npm run check      # 发布前自检 14 项（版本真源 / 断言数 / 引用 / 读法 / 不变量 / 产物 / 瘦包）
 npm run accept     # 端到端验收 23 项（与单测断言数是两套口径，不可互相替代）
 ```
 
-预期结果：`npm test` 报告 1685 项断言通过；`npm run check` 14 项全部通过；`npm run accept` 23 项全部通过；`node tools/check-algo.mjs --all` 输出「实质算法 26 条，待反推空壳 0 条」。
+预期结果：`npm test` 报告 1692 项断言通过；`npm run check` 14 项全部通过；`npm run accept` 23 项全部通过；`node tools/check-algo.mjs --all` 输出「实质算法 26 条，待反推空壳 0 条」。
 
 ## 9. 配置说明
 
@@ -132,6 +133,7 @@ refs-texts/*.md  ──(scripts/build-data.mjs)──▶  public/data/books.json
                                               public/data/graph.json     （功能⇄底本引用图谱）
                                               public/data/reverse.json   （底本⇄功能反查）
                                               public/data/evidence.json  （出处证据表）
+                                              public/data/companions.json（511 部底本配套图示描述）
                                               public/data/{kangxi,guanyin100,dreams}.json（按需数据集）
 docs/site/*.md   ──(scripts/build-docs.mjs)──▶  public/docs/{manual,faq,troubleshoot,perf}.html
 SOURCES.json     ──(scripts/gen-sources.mjs)─▶  public/sources.html
@@ -184,7 +186,7 @@ docs/                   设计 / 校勘 / 证据等文档
 | --- | --- | --- |
 | 首屏 JS gzip | 约 46 KB | 懒载拆分后，`npm run accept` 在 260 KB 预算内 |
 | 首屏 GitHub 请求 | 0 次 | `npm run accept` 检查 |
-| 单测断言 | 1685 项 | `npm test` |
+| 单测断言 | 1692 项 | `npm test` |
 
 更细的分场景数据与瓶颈分析见 [docs/PERF.md](./docs/PERF.md)。
 
