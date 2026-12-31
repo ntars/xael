@@ -97,6 +97,7 @@ import { LIUE, liueOf } from '../src/core/liue/index.js';
 import { SANTING, santingOf } from '../src/core/santing/index.js';
 import { DAY8, DAY6, datouxiuOf } from '../src/core/datouxiu/index.js';
 import { YUEKONG, yuekongOf } from '../src/core/yuekong/index.js';
+import { YANG_GAN as GJ_YANG_GAN, BRANCHES as GJ_BRANCHES, goujiaoOf } from '../src/core/goujiao/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -665,6 +666,12 @@ eq(datouxiuOf('丙辰').六日, true, '丙辰六日');
 eq(YUEKONG.寅午戌, '壬', '寅午戌月空壬');
 eq(yuekongOf('卯').月空, '庚', '亥卯未月空庚');
 eq(yuekongOf('酉').月空, '甲', '巳酉丑月空甲');
+
+/* 勾绞 */
+eq(goujiaoOf('甲', '子', '男').勾, '卯', '阳男甲子勾卯');
+eq(goujiaoOf('甲', '子', '男').绞, '酉', '阳男甲子绞酉');
+eq(goujiaoOf('甲', '子', '女').勾, '酉', '阳女甲子勾酉');
+eq(goujiaoOf('乙', '丑', '男').勾, '戌', '阴男乙丑勾戌');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };

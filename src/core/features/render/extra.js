@@ -100,6 +100,7 @@ import { WUGUAN as SG_WUGUAN, wuguanOf as sgWuguanOf } from '../../wuguan/index.
 import { SANTING, santingOf } from '../../santing/index.js';
 import { DAY8, DAY6, datouxiuOf } from '../../datouxiu/index.js';
 import { YUEKONG, yuekongOf } from '../../yuekong/index.js';
+import { YANG_GAN as GJ_YANG_GAN, BRANCHES as GJ_BRANCHES, goujiaoOf } from '../../goujiao/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -1826,6 +1827,24 @@ export function yuekongText(ent, text) {
   else {
     for (const [k, v] of Object.entries(YUEKONG)) L.push(`${k}：月空 ${v}`);
     L.push('可带月支查询（例：月空 寅）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function goujiaoText(ent, text) {
+  const t = String(text || '');
+  const m = t.match(/([甲乙丙丁戊己庚辛壬癸])([子丑寅卯辰巳午未申酉戌亥])/);
+  const sex = /男/.test(t) ? '男' : /女/.test(t) ? '女' : null;
+  const r = m && sex ? goujiaoOf(m[1], m[2], sex) : null;
+  const L = [];
+  L.push('【三命勾绞】依《三命通会》勾绞，年柱阴阳与性别定勾、绞支。');
+  if (r) L.push(`${r.年柱}（${r.年阴阳}／${r.性别}）：勾 ${r.勾}；绞 ${r.绞}`);
+  else {
+    L.push('阳男阴女：命前三辰为勾、命后三辰为绞；阴男阳女：命前三辰为绞、命后三辰为勾。');
+    L.push('可带年柱与性别查询（例：勾绞 甲子 男）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
