@@ -13,7 +13,8 @@ import { SHAN_XIANG, shanxiangOf } from '../src/core/ershisishan/index.js';
 import { suixingOfBranch } from '../src/core/suixing/index.js';
 import { shiEDaBaiOf, shiERiOf, fuduanOf, jinFuJingOf } from '../src/core/yuxiaji/index.js';
 import { cuiguanOf, SAN_JI, LIU_XIU } from '../src/core/cuiguan/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText } from '../src/core/features/render/extra.js';
+import { WUGUAN, LIUFU, wuguanText } from '../src/core/renlun/index.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -108,6 +109,11 @@ eq(cuiguanOf('巽').kind, '六秀', '巽为六秀');
 eq(cuiguanOf('子').kind, '常山', '子为常山');
 eq(SAN_JI.length + LIU_XIU.length, 9, '三吉六秀共九山');
 
+/* 人伦大统赋五官六府 */
+eq(WUGUAN.length, 5, '五官五项');
+eq(LIUFU.length, 3, '六府三对');
+ok(wuguanText().includes('监察官'), '五官分司含监察官');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -123,6 +129,7 @@ ok((await suixingText(ent, '岁星纪年')).text.includes('作噩'), '岁星纪�
 ok((await yuxiajiText(ent, '玉匣记')).text.includes('伏断日：虚星'), '玉匣日辰出料');
 ok((await jinFuJingText(ent, '金符经')).text.includes('值日星'), '金符经出料');
 ok((await cuiguanText(ent, '催官篇 震龙')).text.includes('三吉'), '催官出料');
+ok((await renlunText(ent, '五官')).text.includes('保寿官'), '人伦五官出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 

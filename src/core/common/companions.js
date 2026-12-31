@@ -46,13 +46,27 @@ const TERM_LISTS = {
   scroll: ['卷', '篇', '目录', '序', '论', '说', '记', '传', '集', '注', '疏', '解', '录', '书目'],
 };
 
+const TERM_NOISE = new Set(['右符', '此符', '书符', '画符', '灵符', '其符', '之符', '符', '箓', '籙', '神咒', '真言', '法印']);
 function pickTerms(kind, body, title) {
   const s = String(body || '');
-  const list = TERM_LISTS[kind] || [];
-  const hits = list.filter((t) => s.includes(t));
-  // 优先正文中确实出现的词；不足时用标题补齐（最多 8 个）
   const out = [];
-  for (const t of hits) { if (!out.includes(t)) out.push(t); if (out.length >= 8) break; }
+  // 符箓/科仪先抽正文里带具体名称的词（如「镇诸怪符」「度厄保命长存符」「元始天尊」）
+  const phraseRe = kind === 'talisman'
+    ? /([\u4e00-\u9fa5]{2,10}[符箓])/g
+    : kind === 'ritual' ? /([\u4e00-\u9fa5]{2,8}(?:天尊|帝君|星君|真君|元君|菩萨|真人))/g : null;
+  if (phraseRe) {
+    const count = new Map();
+    for (const m of s.matchAll(phraseRe)) {
+      const t = m[1];
+      if (!TERM_NOISE.has(t)) count.set(t, (count.get(t) || 0) + 1);
+    }
+    for (const [t] of [...count.entries()].sort((a, b) => b[1] - a[1] || b[0].length - a[0].length).slice(0, 6)) out.push(t);
+  }
+  const list = TERM_LISTS[kind] || [];
+  for (const t of list) {
+    if (out.length >= 8) break;
+    if (s.includes(t) && !out.includes(t)) out.push(t);
+  }
   if (!out.length) for (const ch of Array.from(String(title || '').replace(/[《》]/g, ''))) { if (!out.includes(ch)) out.push(ch); if (out.length >= 8) break; }
   return out;
 }

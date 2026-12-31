@@ -19,6 +19,7 @@ import { yearSexagenary } from '../../calendar/sexagenary.js';
 import { solarToLunisolar } from '../../calendar/lunisolar.js';
 import { shiEDaBaiOf, shiERiOf, fuduanOf, jinFuJingOf } from '../../yuxiaji/index.js';
 import { cuiguanOf, SAN_JI, LIU_XIU } from '../../cuiguan/index.js';
+import { WUGUAN, LIUFU, wuguanText, liufuText } from '../../renlun/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 const D = (ent) => (ent && ent.date && ent.date.year ? ent.date : null);
@@ -301,5 +302,21 @@ export function cuiguanText(ent, text) {
   }
   L.push('口径：原文只列三吉六秀，未列者归常山；只作龙位归类，不作现实吉凶建议。');
   L.push('证据档：B（原文直列三吉六秀）。');
+  return { text: L.join('\n') };
+}
+
+
+export function renlunText(ent, text) {
+  const t = String(text || '');
+  const L = [];
+  L.push('【人伦大统赋五官六府】依《人伦大统赋》五官分司与六府骨位，逐项照录。');
+  if (t.includes('六府')) L.push(`六府：${liufuText()}`);
+  if (t.includes('五官')) L.push(`五官：${wuguanText()}`);
+  if (!t.includes('五官') && !t.includes('六府')) {
+    L.push(`五官：${wuguanText()}`);
+    L.push(`六府：${liufuText()}`);
+  }
+  L.push('口径：五官取原文所列口、鼻、耳、目、人中及五司；六府取两辅骨、两颧骨、两颐骨三对。');
+  L.push('证据档：B（原文直列五官六府；只作部位索引）。');
   return { text: L.join('\n') };
 }
