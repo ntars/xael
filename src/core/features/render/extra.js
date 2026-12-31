@@ -132,6 +132,7 @@ import { ZHUJUAN, zhujuanOf } from '../../zhujuan/index.js';
 import { JIQI, jiqiOf } from '../../jiqi/index.js';
 import { GAN_WUXING, ZHI_WUXING, ganzhiWuxingOf } from '../../ganzhi-wuxing/index.js';
 import { CHUANJING, XIUJING, chuanjingOf } from '../../chuanjing/index.js';
+import { KAIGOU, kaigouOf } from '../../kaigou/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2414,6 +2415,23 @@ export function chuanjingText(ent, text) {
     L.push('可带日柱查询（例：穿井修井 甲子）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function kaigouText(ent, text) {
+  const t = String(text || '');
+  const gz = (t.match(/[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/) || [null])[0];
+  const r = gz ? kaigouOf(gz) : null;
+  const L = [];
+  L.push('【玉匣开沟吉日】依《玉匣記》开沟吉日七日，逐项照录。');
+  if (r) L.push(`${r.日柱}：${r.吉日 ? '开沟吉日' : '不在开沟吉日表'}`);
+  else {
+    L.push('开沟吉日：' + KAIGOU.join('、'));
+    L.push('可带日柱查询（例：开沟吉日 甲子）。');
+  }
+  L.push('口径：原文另言宜开、平日；只作条文索引。');
   L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }
