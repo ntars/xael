@@ -34,7 +34,7 @@ export const FEATURES = [
     key: 'purple-star', name: '紫微斗数', shortName: '排紫微', handler: 'purple-star', needsBirth: true,
     triggers: ['排紫微斗数', '紫微斗数', '排紫微', '紫微命盘', '紫微'],
     note: '农历五虎遁起宫干、纳音定五行局、紫微星按局数与日数定位，十四主星与辅星依口诀入宫，另出大限与生年四化',
-    source: '《紫微斗數全書》三卷本·诸星问答论（断语直录 168 格）；安星诀见同书卷二（原为口诀缺载，三卷本入库后补直证）',
+    source: '《紫微斗數全書·諸星問答論》《紫微斗數全書·安身命例》《紫微斗數全書·安南北斗诸星诀》《紫微斗數全書·安命主》《紫微斗數全書·安身主》《紫微斗數全書·安禄权科忌四星变化诀》（三卷本；断语直录 168 格、卷二安星/四化原文直证；紫微起位表以标准盘互参）',
   },
   {
     key: 'mystic-gates-hour', name: '时家转盘拆补', shortName: '排奇门', handler: 'mystic-gates-hour', needsBirth: true,
@@ -88,7 +88,7 @@ export const FEATURES = [
     key: 'transformations', name: '紫微四化流运', shortName: '解四化', handler: 'transformations', needsBirth: true,
     triggers: ['解紫微四化', '紫微四化', '解四化', '四化'],
     note: '依生年天干起禄权科忌四化，标出四化所落宫位，附大限流转',
-    source: '《紫微斗數全書》三卷本（安星诸诀与安禄权科忌四星变化诀原书直证；壬科天府/左辅异说已标）',
+    source: '《紫微斗數全書·安禄权科忌四星变化诀》（三卷本；十干十句原文直证；壬科天府原书/左辅中州异说已标）',
   },
   {
     key: 'mystic-gates-day', name: '日家奇门', shortName: '排日家', handler: 'mystic-gates-day', needsBirth: true,
