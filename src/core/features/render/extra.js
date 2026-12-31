@@ -55,6 +55,7 @@ import { SHENGQI, shengqiOf } from '../../shengqi/index.js';
 import { gouguOf, GOUGU_EXAMPLES } from '../../zhoubi/index.js';
 import { rigaoOf } from '../../rigao/index.js';
 import { WU_YAO as ZHAI_WU_YAO, wuyaoOf as zhaiWuyaoOf } from '../../zhaifa-wuyao/index.js';
+import { YING, yingOf } from '../../moleying/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1018,5 +1019,21 @@ export function cuiguanShenText(ent, text) {
   }
   L.push('口径：只作名物索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列四神八将三火三阳）。');
+  return { text: L.join('\n') };
+}
+
+
+export function moleyingText(ent, text) {
+  const t = String(text || '');
+  const r = yingOf(t);
+  const L = [];
+  L.push('【公笃相法痣应】依《公笃相法》痣位上应下口诀，逐项照录。');
+  if (r) L.push(`痣位：${r.痣位}｜相应：${r.相应}`);
+  else {
+    for (const [k, v] of Object.entries(YING)) L.push(`${k}应${v}`);
+    L.push('可带痣位查询（例：公笃痣应 额）。');
+  }
+  L.push('口径：只作文本索引，不作医疗或现实吉凶建议。');
+  L.push('证据档：B（原文口诀直列）。');
   return { text: L.join('\n') };
 }
