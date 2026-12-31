@@ -130,6 +130,7 @@ import { JIQI, jiqiOf } from '../src/core/jiqi/index.js';
 import { GAN_WUXING, ZHI_WUXING, ganzhiWuxingOf } from '../src/core/ganzhi-wuxing/index.js';
 import { CHUANJING, XIUJING, chuanjingOf } from '../src/core/chuanjing/index.js';
 import { KAIGOU, kaigouOf } from '../src/core/kaigou/index.js';
+import { XIETU, xietuOf } from '../src/core/xietu/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -867,6 +868,11 @@ eq(chuanjingOf('庚子').修井, true, '庚子修井');
 eq(KAIGOU.length, 7, '开沟七日');
 eq(kaigouOf('甲子').吉日, true, '甲子开沟');
 eq(kaigouOf('甲午').吉日, false, '甲午非开沟');
+
+/* 谢土吉日 */
+eq(XIETU.length, 8, '谢土八日');
+eq(xietuOf('庚午').吉日, true, '庚午谢土');
+eq(xietuOf('甲子').吉日, false, '甲子非谢土');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
