@@ -1,0 +1,96 @@
+/**
+ * tests/extra-algorithms.test.js —— 新增七项：太乙八门 / 撼龙九星 / 七政四余 / 五行生成数 / 京房八宫 / 火珠林卦身 / 冰鉴五行
+ */
+import { taiyiBamenChart } from '../src/core/taiyi-bamen/index.js';
+import { JIUXING, fengXing, jiuXingShengKe } from '../src/core/kanyu-core/index.js';
+import { liMingYuan, siyuJiXiong } from '../src/core/qizheng/index.js';
+import { wuxingShengChengOf, wuxingOfGan, wuxingOfZhi, wuxingOfGanzhi } from '../src/core/wuxing-dayi/index.js';
+import { BAGONG, bagongOf, palaceOf } from '../src/core/jingfang-bagong/index.js';
+import { linesOf, guashenOf, guashenOfGua } from '../src/core/huozhulin/index.js';
+import { bingjianHe } from '../src/core/bingjian/index.js';
+import { YANQIN_28, YANQIN_36, yanqinOfXiu } from '../src/core/yanqin/index.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText } from '../src/core/features/render/extra.js';
+import { analyze } from '../src/core/features/analyzer.js';
+
+let pass = 0, fail = 0;
+function eq(actual, expected, label) {
+  const a = typeof actual === 'object' ? JSON.stringify(actual) : String(actual);
+  const e = typeof expected === 'object' ? JSON.stringify(expected) : String(expected);
+  if (a === e) pass += 1;
+  else { fail += 1; console.error(`✗ ${label}: 期望 ${e}，实际 ${a}`); }
+}
+function ok(cond, label) { if (cond) pass += 1; else { fail += 1; console.error(`✗ ${label}`); } }
+
+/* 太乙八门 */
+const tb = taiyiBamenChart('乙', '酉');
+eq([tb.palace, tb.door, tb.gua, tb.yinYang, tb.start], [8, '伤', '艮', '阴', 9], '太乙八门 乙酉日 → 8宫伤门艮');
+eq(tb.pathDoors, ['景', '伤'], '太乙八门 路径门序');
+eq(taiyiBamenChart('甲', '子').palace, 1, '甲子日阳卦起一宫');
+eq(taiyiBamenChart('X', '子'), null, '非法天干返回 null');
+
+/* 撼龙九星 */
+eq(fengXing('贪狼').wx, '木', '贪狼属木');
+eq(fengXing('贪狼').sanji, true, '贪狼为三吉');
+eq(jiuXingShengKe('贪狼', '廉贞').relation, '生', '贪狼木生廉贞火');
+eq(jiuXingShengKe('贪狼', '巨门').relation, '克', '贪狼木克巨门土');
+eq(Object.keys(JIUXING).length, 9, '九星九种');
+
+/* 七政四余 */
+eq(liMingYuan('张'), { xuan: '张', wuxing: '月', zheng: '月', yuan: '偏垣' }, '张宿偏垣');
+eq(liMingYuan('星').yuan, '正垣', '星宿正垣');
+eq(siyuJiXiong(['月', '孛']).verdict, '四余孛独行，主贵', '孛独行主贵');
+eq(siyuJiXiong(['计', '罗']).conflict, true, '计罗同见冲突');
+
+/* 五行生成数 */
+eq(wuxingShengChengOf('水'), { wx: '水', 生数: 1, 成数: 6, 方位: '北', 地支: '亥子', 天干: '壬癸' }, '水一六');
+eq(wuxingShengChengOf('土').成数, 10, '土成数十');
+eq(wuxingOfGan('乙'), '木', '乙木');
+eq(wuxingOfZhi('酉'), '金', '酉金');
+eq(wuxingOfGanzhi('乙酉'), { ganWx: '木', zhiWx: '金' }, '乙酉干支五行');
+
+/* 京房八宫 */
+eq(Object.keys(BAGONG).length, 8, '八宫');
+eq(Object.values(BAGONG).flat().length, 64, '六十四卦');
+eq(bagongOf('姤'), { gua: '姤', palace: '乾', generation: 1, generationName: '一世', 世: 1, 应: 4 }, '姤属乾宫一世');
+eq(bagongOf('大有').generationName, '归魂', '大有归魂');
+eq(bagongOf('师').palace, '坎', '师属坎宫');
+eq(palaceOf('乾').length, 8, '乾宫八卦');
+
+/* 火珠林卦身 */
+eq(linesOf('姤').length, 6, '姤六爻');
+eq(guashenOf(1, false), '午', '阴世初爻卦身午');
+eq(guashenOf(3, true), '寅', '阳世三爻卦身寅');
+eq(guashenOfGua('姤').卦身, '午', '姤卦身午');
+eq(guashenOfGua('乾').卦身, '巳', '乾上世阳卦身巳');
+eq(guashenOf(0, true), null, '非法爻位返回 null');
+
+/* 冰鉴五行 */
+eq(bingjianHe('金', '火').type, '逆合', '金形带火逆合');
+eq(bingjianHe('木', '火').type, '顺合', '木形带火顺合');
+eq(bingjianHe('火', '金').type, '逆合反例', '火形带金反例');
+eq(bingjianHe('土', '木').type, '杂格', '未列组合为杂格');
+
+/* 演禽 */
+eq(YANQIN_28.length, 28, '二十八宿禽星表');
+eq(yanqinOfXiu('角').名, '角木蛟', '角木蛟');
+eq(YANQIN_36.子.join(''), '鼠蝠燕', '子支三禽');
+eq(Object.keys(YANQIN_36).length, 12, '十二支三十六禽');
+
+/* 出料与入口 */
+const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
+ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
+ok((await kanyuText(ent, '贪狼 廉贞')).text.includes('主贪狼生对廉贞'), '峦头出料生克');
+ok((await qizhengText(ent, '张')).text.includes('偏垣'), '七政出料命宿');
+ok((await wuxingDayiText(ent, '水')).text.includes('生数 1'), '五行生成数出料');
+ok((await jingfangText(ent, '姤')).text.includes('乾宫'), '京房出料');
+ok((await huozhulinText(ent, '姤')).text.includes('卦身：午'), '火珠林出料');
+ok((await bingjianText(ent, '金 火')).text.includes('其贵非常'), '冰鉴出料');
+ok((await yanqinText(ent, '角')).text.includes('角木蛟'), '演禽出料');
+const a = await analyze('京房八宫 姤');
+ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
+
+export const passed = pass;
+export const failed = fail;
+export function run() { return { passed: pass, failed: fail }; }
+if (fail) { console.error(`extra-algorithms: 通过 ${pass} 项，失败 ${fail} 项`); process.exitCode = 1; }
+else console.log(`extra-algorithms: 通过 ${pass} 项，失败 0 项`);

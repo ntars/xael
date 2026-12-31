@@ -1,0 +1,8 @@
+{
+  "id": "10-jingfang-001",
+  "name": "京房八宫卦序与世应",
+  "input": { "calendar": "国历", "date": "2005-06-09", "hour": "子", "sex": "女", "gua": "姤" },
+  "expected": { "bagong": { "gua": "姤", "palace": "乾", "generation": 1, "generationName": "一世", "世": 1, "应": 4 } },
+  "evidence": { "grade": "B", "quote": "凡八卦分为八宫，每宫八卦，八八六十四卦。定吉凶，配人事。", "source": "《京氏易传》" },
+  "note": "基准日期仅作统一样例；gua 为卦名参数（短名如乾、姤、泰）。"
+}

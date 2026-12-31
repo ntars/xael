@@ -24,13 +24,13 @@ const mast = document.querySelector('.mast');
 /* 十二支门类（§24.3 四库七属主干 + 五层补充）—— 侧栏按支分组折叠 */
 const SYS = [
   ['1 数学之属', ['taixuan']],
-  ['2 占候之属', ['astrology-cn', 'almanac', 'lunisolar-convert']],
-  ['3 相宅相墓', ['fengshui', 'flying-stars', 'eight-mansions']],
-  ['4 占卜之属', ['lingqi', 'divination-slips', 'guanyin']],
-  ['5 命书相书', ['xiangs', 'naming', 'kangxi', 'wuge', 'four-pillars', 'luck-cycles', 'chart-patterns', 'symbolic-stars', 'purple-star', 'transformations']],
-  ['6 阴阳五行', ['misc']],
+  ['2 占候之属', ['astrology-cn', 'almanac', 'lunisolar-convert', 'yanqin']],
+  ['3 相宅相墓', ['fengshui', 'flying-stars', 'eight-mansions', 'kanyu']],
+  ['4 占卜之属', ['lingqi', 'divination-slips', 'guanyin', 'jingfang-bagong', 'huozhulin']],
+  ['5 命书相书', ['xiangs', 'naming', 'kangxi', 'wuge', 'four-pillars', 'luck-cycles', 'chart-patterns', 'symbolic-stars', 'purple-star', 'transformations', 'bingjian']],
+  ['6 阴阳五行', ['misc', 'wuxing-dayi']],
   ['7 杂技术之属', ['dreams']],
-  ['8 三式独立', ['jinkoujue', 'mystic-gates-hour', 'mystic-gates-day', 'mystic-gates-quarter', 'mystic-gates-mirror', 'mystic-gates-year-month', 'mystic-gates-flying', 'mystic-gates-patterns', 'six-ren', 'six-ren-bifa']],
+  ['8 三式独立', ['jinkoujue', 'mystic-gates-hour', 'mystic-gates-day', 'mystic-gates-quarter', 'mystic-gates-mirror', 'mystic-gates-year-month', 'mystic-gates-flying', 'mystic-gates-patterns', 'six-ren', 'six-ren-bifa', 'taiyi-bamen']],
   ['9 民间术数', ['jianchu']],
   ['10 道教术数', []],
   ['11 少数民族术数', ['meizhong']],
@@ -53,6 +53,8 @@ const NEUTRAL = {
   'astrology-cn': '七政周天周期', 'xiangs': '相法五行五官', 'naming': '命名天干方位', 'dreams': '梦占四法',
   'divination-slips': '签占诸葛神数', 'misc': '五运六气', 'fengshui': '八宅命卦游年',
   'kangxi': '康熙字典检字', 'wuge': '五格数理剖象', 'guanyin': '观音灵签索引',
+  'taiyi-bamen': '太乙八门入式', 'kanyu': '撼龙九星峦头', 'qizheng': '七政四余立命',
+  'wuxing-dayi': '五行生成数', 'jingfang-bagong': '京房八宫卦序', 'huozhulin': '火珠林卦身', 'bingjian': '冰鉴五行形相', 'yanqin': '演禽二十八宿',
 };
 /* 问句参数只给内核真会读的规则：六爻两家按事类取用神，六壬只从问句认「本命某支／虚岁N」以推行年。
  * 毕法赋、梅花、奇门时家的出料不读事类（奇门时家只认年家月家等家别字样），给框子等于收一个不用的参数。 */
@@ -64,6 +66,13 @@ const QUERY_FIELDS = {
   'wuge': { label: '姓名（两字以上，例：王明 / 欧阳修；复姓可在问句里注明）', chip: '姓名参数' },
   'guanyin': { label: '签号（1–100）或签文关键词（例：第12签 / 姻缘 / 钟离成道）', chip: '签号或关键词' },
   'dreams': { label: '梦境关键词（例：蛇；留空则看梦占四法）', chip: '梦境关键词' },
+  'kanyu': { label: '星名（可选，例：贪狼；写两个星名看生克）', chip: '九星' },
+  'qizheng': { label: '命宿（可选，例：角、房、张；留空按当日值宿）', chip: '命宿' },
+  'wuxing-dayi': { label: '五行（可选，例：木、火、水；留空按日干五行）', chip: '五行' },
+  'jingfang-bagong': { label: '卦名（例：乾、姤、泰；留空看八宫总表）', chip: '卦名' },
+  'huozhulin': { label: '卦名（例：乾、姤、泰；按世爻起卦身）', chip: '卦名' },
+  'bingjian': { label: '两个五行（例：金 火；看形相合）', chip: '五行组合' },
+  'yanqin': { label: '宿名（可选，例：角、房、张；留空按当日值宿）', chip: '宿名' },
 };
 /* 括号里的白话注解：只解释「这条规则能算什么」，不改学术名称 */
 const PLAIN = {
@@ -104,6 +113,14 @@ const PLAIN = {
   'wuge': '按姓名笔画看五格数理',
   'guanyin': '查观音签诗与解曰',
   'shushu': '术数书目分类索引',
+  'taiyi-bamen': '按日干支起八门',
+  'kanyu': '看九星峰形与生克',
+  'qizheng': '看命宿垣次与四余',
+  'wuxing-dayi': '查生数成数与方位',
+  'jingfang-bagong': '查卦所属宫与世应',
+  'huozhulin': '按世爻起卦身',
+  'bingjian': '看五行形相顺逆合',
+  'yanqin': '按日宿查禽星',
 };
 const baseLabelOf = (f) => NEUTRAL[f.key] || neutralize(f.shortName);
 const labelOf = (f) => {

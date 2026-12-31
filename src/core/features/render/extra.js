@@ -1,0 +1,195 @@
+/**
+ * src/core/features/render/extra.js —— 太乙八门 / 撼龙九星 / 七政四余 / 五行生成数 / 京房八宫 / 火珠林卦身 / 冰鉴五行
+ * 文本出料（入参统一 birthPack + 问句文本）。
+ */
+
+import { daySexagenary } from '../../calendar/sexagenary.js';
+import { xiu28Of } from '../../almanac/lunar-mansions.js';
+import { taiyiBamenChart } from '../../taiyi-bamen/index.js';
+import { JIUXING, SANJI, fengXing, jiuXingShengKe } from '../../kanyu-core/index.js';
+import { XIU_WUXING, ZHENG_XIU, liMingYuan, siyuJiXiong, SIYU } from '../../qizheng/index.js';
+import { WUXING_ORDER, wuxingShengChengOf, wuxingOfGan, wuxingOfZhi } from '../../wuxing-dayi/index.js';
+import { BAGONG, bagongOf, palaceOf } from '../../jingfang-bagong/index.js';
+import { guashenOfGua } from '../../huozhulin/index.js';
+import { HE_RULES, bingjianHe, wxOf } from '../../bingjian/index.js';
+import { YANQIN_28, YANQIN_36, yanqinOfXiu, yanqinOfDay } from '../../yanqin/index.js';
+
+const D = (ent) => (ent && ent.date && ent.date.year ? ent.date : null);
+const dayGzOf = (d) => daySexagenary(d.year, d.month, d.day);
+
+function dayGzLine(d) {
+  const gz = dayGzOf(d);
+  return `${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')} 日柱 ${gz}`;
+}
+
+/** 从问句里找第一个属于 names 的词（长词优先） */
+function pickName(text, names) {
+  const t = String(text || '');
+  return names.filter((n) => t.includes(n)).sort((a, b) => b.length - a.length)[0] || null;
+}
+
+export function taiyiBamenText(ent, text) {
+  const d = D(ent);
+  if (!d) return { prompt: '请先填历元（公历日期），以太乙八门入式按日干支起宫。' };
+  const gz = dayGzOf(d);
+  const r = taiyiBamenChart(gz[0], gz[1]);
+  if (!r) return { prompt: '日柱不在可算范围，请调整历元。' };
+  const L = [];
+  L.push('【太乙八门入式】依《黄帝太乙八门入式诀》以日干支入式，阳卦顺行、阴卦逆行。');
+  L.push(`历元：${dayGzLine(d)}（${r.yinYang}日）`);
+  L.push(`起宫：第 ${r.start} 宫；行 ${r.path.length - 1} 步，落第 ${r.palace} 宫（${r.gua}宫）`);
+  L.push(`所得八门：${r.door || '中宫不立门'}${r.door ? '' : '（落中五宫，不立门）'}`);
+  L.push(`三奇：${r.sanQiText}`);
+  L.push(`所历宫位门序：${r.pathDoors.join(' → ')}`);
+  L.push('口径：甲日定起宫，本干从甲推进干序；九宫按 1 至 9 线性回卷，落 5 为中宫不立门。');
+  L.push('证据档：B（原文入式歌直证；逐日配干为结构推导）。');
+  return { text: L.join('\n') };
+}
+
+export function kanyuText(ent, text) {
+  const names = Object.keys(JIUXING);
+  const picked = names.filter((n) => String(text || '').includes(n));
+  const L = [];
+  L.push('【撼龙九星峦头】依《撼龙经》九星配五行、峰形与吉凶，附《青乌经》峦头纲领。');
+  if (picked.length >= 2) {
+    const [a, b] = picked;
+    const sk = jiuXingShengKe(a, b);
+    L.push(`主星：${a}（${JIUXING[a].wx}，${JIUXING[a].ji}，${JIUXING[a].shape}）`);
+    L.push(`对星：${b}（${JIUXING[b].wx}，${JIUXING[b].ji}，${JIUXING[b].shape}）`);
+    L.push(`生克：${sk.relation || '—'}；${sk.verdict}`);
+  } else if (picked.length === 1) {
+    const r = fengXing(picked[0]);
+    L.push(`星名：${picked[0]}｜五行：${r.wx}｜峰形：${r.shape}｜吉凶：${r.ji}${r.sanji ? '（三吉之一）' : ''}`);
+    L.push(`断语：${r.note}`);
+  } else {
+    for (const n of names) {
+      const r = JIUXING[n];
+      L.push(`${n}（${r.wx}）：${r.shape}，${r.ji}；${r.note}`);
+    }
+  }
+  L.push(`三吉：${SANJI.join('、')}；吉星之下无不吉，凶星作关锁亦可取。`);
+  L.push('青乌纲领：大水洋朝，无极之贵；空阔平夷，生气秀丽。');
+  L.push('证据档：B（《撼龙经》九星配五行与吉凶、《青乌经》纲领明文；逐峰细辨需互参）。');
+  return { text: L.join('\n') };
+}
+
+export function qizhengText(ent, text) {
+  const d = D(ent);
+  const xiNames = Object.keys(XIU_WUXING);
+  const picked = pickName(text, xiNames);
+  const dayXiu = d ? xiu28Of(d.year, d.month, d.day).宿 : null;
+  const xiu = picked || dayXiu || '角';
+  const lm = liMingYuan(xiu);
+  const L = [];
+  L.push('【七政四余立命】依《星命总括》二十八宿垣次与四余吉凶，看命宿所归七政及正偏垣。');
+  if (d) L.push(`历元：${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}，当日值宿 ${dayXiu}${picked ? `；查询命宿 ${picked}` : ''}`);
+  L.push(`命宿：${lm.xuan}｜宿五行：${lm.wuxing}｜所归七政：${lm.zheng}｜${lm.yuan}`);
+  const yu = Object.keys(SIYU).filter((k) => String(text || '').includes(k));
+  if (yu.length) {
+    const r = siyuJiXiong(yu);
+    L.push(`四余：${yu.join('、')}；${r.verdict}`);
+  } else {
+    L.push('四余：计都（岁）、罗睺、孛（彗）、气（彗）；四余不宜冲突，惟喜独行为佳。');
+  }
+  L.push('口径：正垣宿依原文明列（星鬼尾室虚牛翼觜房娄亢），余为偏垣；宿五行用二十八宿配七政表。');
+  L.push('证据档：B（垣次与四余条文皆明文；逐度精算需互参）。');
+  return { text: L.join('\n') };
+}
+
+export function wuxingDayiText(ent, text) {
+  const d = D(ent);
+  const picked = WUXING_ORDER.find((w) => String(text || '').includes(w));
+  let dayWx = null;
+  if (d) {
+    const gz = dayGzOf(d);
+    dayWx = { gz, ganWx: wuxingOfGan(gz[0]), zhiWx: wuxingOfZhi(gz[1]) };
+  }
+  const wx = picked || (dayWx && dayWx.ganWx) || '水';
+  const sc = wuxingShengChengOf(wx);
+  const L = [];
+  L.push('【五行生成数】依《五行大义》论五行生成数：天一生水、地六成之，五位相得而各有合。');
+  if (d && dayWx) L.push(`历元：${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}，日柱 ${dayWx.gz}（天干${dayWx.ganWx}，地支${dayWx.zhiWx}）`);
+  L.push(`所取五行：${wx}｜生数 ${sc.生数}｜成数 ${sc.成数}｜方位 ${sc.方位}｜天干 ${sc.天干}｜地支 ${sc.地支}`);
+  L.push('五行总表：' + WUXING_ORDER.map((w) => {
+    const v = wuxingShengChengOf(w);
+    return `${w} ${v.生数}/${v.成数}`;
+  }).join('；'));
+  L.push('口径：水一六、火二七、木三八、金四九、土五十；土王四季而居中央，五行更互须土。');
+  L.push('证据档：B（生成数原文直证；干支配五行为通行体系）。');
+  return { text: L.join('\n') };
+}
+
+const ALL_GUA = Object.values(BAGONG).flat();
+
+export function jingfangText(ent, text) {
+  const gua = pickName(text, ALL_GUA);
+  const L = [];
+  L.push('【京房八宫卦序】依《京氏易传》八卦分八宫，每宫八卦，共六十四卦，配世应。');
+  if (gua) {
+    const info = bagongOf(gua);
+    L.push(`卦名：${info.gua}｜所属宫：${info.palace}宫｜世次：${info.generationName}`);
+    L.push(`世爻：第 ${info.世} 爻｜应爻：第 ${info.应} 爻`);
+    L.push(`本宫八世：${palaceOf(info.palace).join('、')}`);
+  } else {
+    for (const [palace, list] of Object.entries(BAGONG)) L.push(`${palace}宫：${list.join('、')}`);
+    L.push('可用问句带卦名（如「京房八宫 姤」）查单卦世应。');
+  }
+  L.push('口径：本宫世六应三，一世世初应四，二世世二应五，三世世三应上，四世世四应初，五世世五应二，游魂世四应初，归魂世三应上。');
+  L.push('证据档：B（八宫与卦名依原书；世应取京房通例）。');
+  return { text: L.join('\n') };
+}
+
+export function huozhulinText(ent, text) {
+  const gua = pickName(text, ALL_GUA);
+  if (!gua) return { prompt: '请给卦名（如「火珠林卦身 姤」）；本项按世爻阴阳与爻位起卦身。' };
+  const r = guashenOfGua(gua);
+  if (!r) return { prompt: `未收卦名「${gua}」，请换一个六十四卦短名（如乾、姤、泰）。` };
+  const L = [];
+  L.push('【火珠林卦身】依《火珠林》「阳世则从子月起，阴世还当午月生」定卦身。');
+  L.push(`卦名：${r.gua}（${r.palace}宫·${r.generationName}）｜世爻第 ${r.世} 爻（${r.世爻}）｜应爻第 ${r.应} 爻`);
+  L.push(`卦身：${r.卦身}（世爻属${r.世爻}，从${r.世爻 === '阳' ? '子' : '午'}月起，数至第 ${r.世} 爻）`);
+  L.push('口径：世爻属阳从子月起，世爻属阴从午月起，逐爻顺数至世爻；只取卦身结构，不作吉凶断语。');
+  L.push('证据档：B（卦身起例原文直证）。');
+  return { text: L.join('\n') };
+}
+
+export function bingjianText(ent, text) {
+  const t = String(text || '');
+  const elems = (t.match(/[木火土金水]/g) || []);
+  const L = [];
+  L.push('【冰鉴五行形相】依《冰鉴·第二刚柔》五行形相顺逆合，看主形带客形之宜忌。');
+  if (elems.length >= 2) {
+    const r = bingjianHe(elems[0], elems[1]);
+    L.push(`主形：${r.main}｜客形：${r.guest}｜类属：${r.type}`);
+    L.push(`断语：${r.verdict}`);
+  } else {
+    for (const r of HE_RULES) L.push(`${r.main}形带${r.guest}：${r.type}，${r.verdict}`);
+    L.push('可用问句带两个五行（如「冰鉴五行 金 火」）直接判一组。');
+  }
+  L.push('口径：原文只列顺合（木带火、水带木）、逆合（金带火、水带土、木带金）及三组逆合反例；其余为杂格。');
+  L.push('证据档：B（原文直证；不推广未言组合）。');
+  return { text: L.join('\n') };
+}
+
+
+export function yanqinText(ent, text) {
+  const d = D(ent);
+  const xiuNames = YANQIN_28.map((x) => x.宿);
+  const picked = pickName(text, xiuNames);
+  const day = d ? yanqinOfDay(d.year, d.month, d.day) : null;
+  const q = picked ? yanqinOfXiu(picked) : null;
+  const L = [];
+  L.push('【演禽二十八宿】依《演禽通纂》二十八宿禽星名例与三十六禽歌，看宿禽与日支禽。');
+  if (d && day) L.push(`历元：${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}，当日值宿 ${day.值宿}（${day.名}，${day.吉凶}）`);
+  if (q) L.push(`所取宿：${q.宿}｜禽星：${q.名}｜五行：${q.五行}｜禽：${q.禽}${q.明暗 ? '｜' + q.明暗 : ''}`);
+  if (d) {
+    const gz = dayGzOf(d);
+    const zhi = gz[1];
+    const trio = YANQIN_36[zhi];
+    if (trio) L.push(`日支 ${zhi} 之三十六禽：${trio.join('、')}`);
+  }
+  L.push('二十八宿禽名：' + YANQIN_28.map((x) => x.名).join('、'));
+  L.push('口径：二十八宿禽名与明暗依原书夹注（尾火虎、箕水豹为暗禽，昴日鸡为明禽）；日支三禽依三十六禽歌。');
+  L.push('证据档：B（禽名与三十六禽歌原文直列；逐日值宿沿用黄历通例）。');
+  return { text: L.join('\n') };
+}

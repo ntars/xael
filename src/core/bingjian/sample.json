@@ -1,0 +1,8 @@
+{
+  "id": "12-bingjian-001",
+  "name": "冰鉴五行形相顺逆合",
+  "input": { "calendar": "国历", "date": "2005-06-09", "hour": "子", "sex": "女", "main": "金", "guest": "火" },
+  "expected": { "he": { "main": "金", "guest": "火", "type": "逆合", "verdict": "逆而合，其贵非常" } },
+  "evidence": { "grade": "B", "quote": "木合火，水合木，此顺而合；金与火仇，有时合火……金形带火则然，火形带金，则三十死矣", "source": "《冰鉴》" },
+  "note": "main/guest 为五行形相参数；基准日期仅作统一样例。"
+}

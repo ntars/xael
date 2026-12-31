@@ -1,0 +1,8 @@
+{
+  "id": "11-huozhulin-001",
+  "name": "火珠林卦身（阳世从子月 阴世从午月）",
+  "input": { "calendar": "国历", "date": "2005-06-09", "hour": "子", "sex": "女", "gua": "姤" },
+  "expected": { "guashen": { "gua": "姤", "palace": "乾", "generationName": "一世", "世": 1, "应": 4, "世爻": "阴", "卦身": "午" } },
+  "evidence": { "grade": "B", "quote": "卦身当一亲……阳世则从子月起，阴世还当午月生，此即卦身也。", "source": "《火珠林》" },
+  "note": "基准日期仅作统一样例；gua 为卦名参数。"
+}
