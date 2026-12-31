@@ -97,6 +97,7 @@ import { XIANG_CI, xiangciOf } from '../../xiangci/index.js';
 import { WUYUE, SIDU, wuyueOf } from '../../wuyue/index.js';
 import { SHANGWU, YANG_STEM, YIN_STEM, shangwuOf } from '../../shangwu/index.js';
 import { WUGUAN as SG_WUGUAN, wuguanOf as sgWuguanOf } from '../../wuguan/index.js';
+import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1754,6 +1755,23 @@ export function shenxiangWuguanText(ent, text) {
   else {
     L.push(Object.entries(SG_WUGUAN).map(([k, v]) => `${k}为${v}`).join('、'));
     L.push('可带部位查询（例：五官 眉）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function liueText(ent, text) {
+  const t = String(text || '');
+  const zhi = ['申', '子', '辰', '寅', '午', '戌', '亥', '卯', '未', '巳', '酉', '丑'].find((x) => t.includes(x)) || null;
+  const r = zhi ? liueOf(zhi) : null;
+  const L = [];
+  L.push('【三命六厄】依《三命通会》六厄，三合局查厄支。');
+  if (r) L.push(`${r.支}（${r.组}）：六厄 ${r.六厄}`);
+  else {
+    for (const [k, v] of Object.entries(LIUE)) L.push(`${k}：六厄 ${v}`);
+    L.push('可带三合支查询（例：六厄 申）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
