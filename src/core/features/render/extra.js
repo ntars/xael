@@ -42,6 +42,7 @@ import { yuxiajiRijiOf } from '../../yuxiaji-riji/index.js';
 import { TIANDE_MONTH, tiandeOfMonth } from '../../tiande/index.js';
 import { DAOZHANG, daozhangOf } from '../../daozhang/index.js';
 import { SIJING, sijingOf } from '../../sijing/index.js';
+import { SHUI_XIANG, xiangOfShui } from '../../rudiyan/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -721,5 +722,22 @@ export function sijingText(ent, text) {
   }
   L.push('口径：只作山向归类，不作现实吉凶建议。');
   L.push('证据档：B（原文四经五行直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function rudiyanText(ent, text) {
+  const t = String(text || '');
+  const shui = ['坤', '乾', '巽', '卯', '午', '子', '酉', '艮'].find((x) => t.includes(x + '水') || t.includes(x));
+  const r = shui ? xiangOfShui(shui) : null;
+  const L = [];
+  L.push('【入地眼阴阳配向】依《入地眼全书》水与向八卦夫妇相配，逐路照录。');
+  if (r) L.push(`来水：${r.水}｜立向：${r.向}`);
+  else {
+    L.push(SHUI_XIANG.map(([a, b]) => `${a}水来，立${b}向`).join('；'));
+    L.push('可带来水查询（例：入地眼 坤水）。');
+  }
+  L.push('口径：只作水向配属索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文八路水向直列）。');
   return { text: L.join('\n') };
 }
