@@ -28,7 +28,9 @@ import { JIANG_ORDER, JIANG, jiangOf } from '../../liuren-jiang/index.js';
 import { TAIYI_PALACES, taiyiJinianOfYear, taiyiPalaceOfJinian, taiyiPalaceOfYear } from '../../taiyi-jing/index.js';
 import { YUGUAN_WUXING, yuguanOf } from '../../yuguan/index.js';
 import { LIUFU as SHEN_LIUFU, liufuOf as shenLiufuOf } from '../../shenxiang/index.js';
+import { qimenYuanOf } from '../../qimen-yuan/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
+
 
 const D = (ent) => (ent && ent.date && ent.date.year ? ent.date : null);
 const dayGzOf = (d) => daySexagenary(d.year, d.month, d.day);
@@ -465,5 +467,21 @@ export function shenxiangText(ent, text) {
   }
   L.push('口径：只作相法条文索引，不作现实吉凶建议；与《人伦大统赋》六府说并存。');
   L.push('证据档：B（原文三府宜忌直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function qimenYuanText(ent, text) {
+  const d = D(ent);
+  if (!d) return { prompt: '请先填历元（公历日期），以日干支序查奇门三元。' };
+  const gz = dayGzOf(d);
+  const idx = daySexagenaryIndex(d.year, d.month, d.day);
+  const r = qimenYuanOf(idx);
+  const L = [];
+  L.push('【奇门三元定例】依《奇门旨归》六甲三元定例，按日干支序定上中下元。');
+  L.push(`历元：${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}，日柱 ${gz}（第 ${idx + 1} 位）`);
+  L.push(`三元：${r.yuan}（十五日一块，每块前五上元、中五中元、后五下元；本块第 ${r.block + 1} 日）`);
+  L.push('口径：六十甲子循环，五日一元、十五日一块；只作三元定位，不定局。');
+  L.push('证据档：B（原文逐日列三元）。');
   return { text: L.join('\n') };
 }
