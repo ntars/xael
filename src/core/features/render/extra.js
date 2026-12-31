@@ -64,6 +64,7 @@ import { SHENHAO, GUIKU, shenhaoOf } from '../../shenhao/index.js';
 import { RENSHEN_SHI, renshenShiOf } from '../../renshen-shi/index.js';
 import { TIANFAN, tianfanOf } from '../../tianfan/index.js';
 import { SI_LI, SI_JUE, siliOf } from '../../sili/index.js';
+import { BUSIANG, TANBING, tanbingOf } from '../../tanbing/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1168,5 +1169,20 @@ export function siliText(ent, text) {
   L.push('四离：春分、秋分、夏至、冬至前一日；四绝：立春、立夏、立秋、立冬前一日。');
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文四离四绝直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function tanbingText(ent, text) {
+  const d = D(ent);
+  if (!d) return { prompt: '请先填历元（公历日期），按农历日与日柱查四不详、探病忌。' };
+  const lu = solarToLunisolar(d.year, d.month, d.day);
+  const gz = dayGzOf(d);
+  const r = lu ? tanbingOf(lu.d, gz) : null;
+  const L = [];
+  L.push('【玉匣探病与上官忌】依《玉匣記》四不详日与探病忌日两目，逐项核对。');
+  if (lu && r) L.push(`农历：${lu.y} 年 ${lu.text}，日柱 ${gz}｜四不详日：${r.四不详日 ? '是' : '否'}｜探病忌日：${r.探病忌日 ? '是' : '否'}`);
+  L.push('口径：四不详日为农历初四、初七、十六、十九、二十八；探病忌日为壬寅、壬午、庚午、甲寅、乙卯、己卯。');
+  L.push('证据档：B（原文歌诀直列）。');
   return { text: L.join('\n') };
 }
