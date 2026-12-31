@@ -127,6 +127,7 @@ import { HEJIANG, hejiangOf } from '../src/core/hejiang/index.js';
 import { MAIZHU, maizhuOf } from '../src/core/maizhu/index.js';
 import { ZHUJUAN, zhujuanOf } from '../src/core/zhujuan/index.js';
 import { JIQI, jiqiOf } from '../src/core/jiqi/index.js';
+import { GAN_WUXING, ZHI_WUXING, ganzhiWuxingOf } from '../src/core/ganzhi-wuxing/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -847,6 +848,12 @@ eq(zhujuanOf('甲午').吉日, true, '甲午作猪圈');
 eq(JIQI.length, 20, '鸡鹅鸭栖二十日');
 eq(jiqiOf('乙丑').吉日, true, '乙丑鸡栖');
 eq(jiqiOf('甲子').吉日, false, '甲子非鸡栖');
+
+/* 干支五行 */
+eq(GAN_WUXING.甲, '木', '甲木');
+eq(ZHI_WUXING.子, '水', '子水');
+eq(ganzhiWuxingOf('丙').行, '火', '丙火');
+eq(ganzhiWuxingOf('午').行, '火', '午火');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };

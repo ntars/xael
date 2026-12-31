@@ -130,6 +130,7 @@ import { HEJIANG, hejiangOf } from '../../hejiang/index.js';
 import { MAIZHU, maizhuOf } from '../../maizhu/index.js';
 import { ZHUJUAN, zhujuanOf } from '../../zhujuan/index.js';
 import { JIQI, jiqiOf } from '../../jiqi/index.js';
+import { GAN_WUXING, ZHI_WUXING, ganzhiWuxingOf } from '../../ganzhi-wuxing/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2376,6 +2377,24 @@ export function jiqiText(ent, text) {
     L.push('可带日柱查询（例：作鸡鹅鸭栖 乙丑）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function ganzhiWuxingText(ent, text) {
+  const t = String(text || '');
+  const ch = '甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥'.split('').find((x) => t.includes(x)) || null;
+  const r = ch ? ganzhiWuxingOf(ch) : null;
+  const L = [];
+  L.push('【玉匣干支五行】依《玉匣記》天干五行与地支五行，逐项照录。');
+  if (r) L.push(`${r.类} ${r.字}：${r.行}`);
+  else {
+    L.push('天干：' + Object.entries(GAN_WUXING).map(([k, v]) => `${k}${v}`).join('、'));
+    L.push('地支：' + Object.entries(ZHI_WUXING).map(([k, v]) => `${k}${v}`).join('、'));
+    L.push('可带干支字查询（例：干支五行 甲）。');
+  }
+  L.push('口径：只作条文索引。');
   L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }
