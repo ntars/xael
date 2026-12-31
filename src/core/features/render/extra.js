@@ -80,6 +80,7 @@ import { TIAN_SHE, MU_CANG, TU_WANG, tiansheOf } from '../../tianshe/index.js';
 import { CHUYOU, HUANWEI, taisuiOf } from '../../taisui/index.js';
 import { TIAN_EN, YUE_EN, tianenOf } from '../../tianen/index.js';
 import { WANGXIANG, wangxiangOf } from '../../wangxiang/index.js';
+import { FANZHI, fanzhiOf } from '../../fanzhi/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1448,5 +1449,22 @@ export function wangxiangText(ent, text) {
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文以生克定旺相休囚死直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function fanzhiText(ent, text) {
+  const t = String(text || '');
+  const zhi = Object.keys(FANZHI).find((x) => t.includes(x)) || null;
+  const r = zhi ? fanzhiOf(zhi) : null;
+  const L = [];
+  L.push('【玉匣反支日】依《玉匣記》初一日支与反支日，逐项照录。');
+  if (r) L.push(`初一 ${r.初一}日 → 反支日：初${({1:'一',2:'二',3:'三',4:'四',5:'五',6:'六'})[r.反支日]}`);
+  else {
+    L.push('初一子丑→初六；寅卯→初五；辰巳→初四；午未→初三；申酉→初二；戌亥→本日');
+    L.push('可带日支查询（例：反支日 子）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文反支日直列）。');
   return { text: L.join('\n') };
 }
