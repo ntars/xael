@@ -27,7 +27,7 @@ const SYS = [
   ['2 占候之属', ['astrology-cn', 'almanac', 'lunisolar-convert', 'yanqin', 'suixing', 'yuxiaji', 'jinfujing']],
   ['3 相宅相墓', ['fengshui', 'flying-stars', 'eight-mansions', 'kanyu', 'ershisishan', 'cuiguan', 'tianyu', 'qingnang']],
   ['4 占卜之属', ['lingqi', 'divination-slips', 'guanyin', 'jingfang-bagong', 'huozhulin', 'guibu']],
-  ['5 命书相书', ['xiangs', 'naming', 'kangxi', 'wuge', 'four-pillars', 'luck-cycles', 'chart-patterns', 'symbolic-stars', 'purple-star', 'transformations', 'bingjian', 'renlun']],
+  ['5 命书相书', ['xiangs', 'naming', 'kangxi', 'wuge', 'four-pillars', 'luck-cycles', 'chart-patterns', 'symbolic-stars', 'purple-star', 'transformations', 'bingjian', 'renlun', 'xufu']],
   ['6 阴阳五行', ['misc', 'wuxing-dayi']],
   ['7 杂技术之属', ['dreams']],
   ['8 三式独立', ['jinkoujue', 'mystic-gates-hour', 'mystic-gates-day', 'mystic-gates-quarter', 'mystic-gates-mirror', 'mystic-gates-year-month', 'mystic-gates-flying', 'mystic-gates-patterns', 'six-ren', 'six-ren-bifa', 'taiyi-bamen']],
@@ -54,7 +54,7 @@ const NEUTRAL = {
   'divination-slips': '签占诸葛神数', 'misc': '五运六气', 'fengshui': '八宅命卦游年',
   'kangxi': '康熙字典检字', 'wuge': '五格数理剖象', 'guanyin': '观音灵签索引',
   'taiyi-bamen': '太乙八门入式', 'kanyu': '撼龙九星峦头', 'qizheng': '七政四余立命',
-  'wuxing-dayi': '五行生成数', 'jingfang-bagong': '京房八宫卦序', 'huozhulin': '火珠林卦身', 'bingjian': '冰鉴五行形相', 'yanqin': '演禽二十八宿', 'ershisishan': '二十四山兼向', 'suixing': '岁星纪年', 'yuxiaji': '玉匣记日辰', 'jinfujing': '金符经九星', 'cuiguan': '催官篇三吉六秀', 'renlun': '人伦大统赋五官六府', 'tianyu': '天玉经三卦', 'guibu': '龟卜六属', 'qingnang': '青囊奥语玄空九星',
+  'wuxing-dayi': '五行生成数', 'jingfang-bagong': '京房八宫卦序', 'huozhulin': '火珠林卦身', 'bingjian': '冰鉴五行形相', 'yanqin': '演禽二十八宿', 'ershisishan': '二十四山兼向', 'suixing': '岁星纪年', 'yuxiaji': '玉匣记日辰', 'jinfujing': '金符经九星', 'cuiguan': '催官篇三吉六秀', 'renlun': '人伦大统赋五官六府', 'tianyu': '天玉经三卦', 'guibu': '龟卜六属', 'qingnang': '青囊奥语玄空九星', 'xufu': '许负相法十六篇',
 };
 /* 问句参数只给内核真会读的规则：六爻两家按事类取用神，六壬只从问句认「本命某支／虚岁N」以推行年。
  * 毕法赋、梅花、奇门时家的出料不读事类（奇门时家只认年家月家等家别字样），给框子等于收一个不用的参数。 */
@@ -79,6 +79,7 @@ const QUERY_FIELDS = {
   'tianyu': { label: '龙位（可选，例：寅龙 / 申山）', chip: '龙位' },
   'guibu': { label: '方位（可选，例：东 / 天）', chip: '方位' },
   'qingnang': { label: '山向（可选，例：坤山 / 乙山）', chip: '山向' },
+  'xufu': { label: '篇目（可选，例：目 / 鼻 / 手 / 声）', chip: '篇目' },
 };
 /* 括号里的白话注解：只解释「这条规则能算什么」，不改学术名称 */
 const PLAIN = {
@@ -136,6 +137,7 @@ const PLAIN = {
   'tianyu': '查二十四龙三卦',
   'guibu': '查六龟名物',
   'qingnang': '查山向所配九星',
+  'xufu': '查相法十六篇',
 };
 const baseLabelOf = (f) => NEUTRAL[f.key] || neutralize(f.shortName);
 const labelOf = (f) => {

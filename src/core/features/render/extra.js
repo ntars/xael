@@ -23,6 +23,7 @@ import { WUGUAN, LIUFU, wuguanText, liufuText } from '../../renlun/index.js';
 import { SAN_GUA, tianyuOf } from '../../tianyu/index.js';
 import { GUIBU, guibuOf } from '../../guibu/index.js';
 import { QINGNANG, qingnangOf } from '../../qingnang/index.js';
+import { XUFU_SECTIONS, xufuOf } from '../../xufu/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 const D = (ent) => (ent && ent.date && ent.date.year ? ent.date : null);
@@ -371,5 +372,25 @@ export function qingnangText(ent, text) {
   }
   L.push('口径：底本「艮丙心」之「心」照录不改；只作山向归类，不作现实吉凶建议。');
   L.push('证据档：B（原文四句直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function xufuText(ent, text) {
+  const t = String(text || '');
+  const keys = ['目', '鼻', '人中', '耳', '唇', '口', '齿', '舌', '胸', '腹', '手', '脚', '阴', '尿屎', '行', '声'];
+  const key = keys.find((k) => t.includes(k));
+  const sec = key ? xufuOf(key) : null;
+  const L = [];
+  L.push('【许负相法十六篇】依《许负相法》相法十六篇，逐篇照录原书条文。');
+  if (sec) {
+    L.push(`篇目：${sec.title}`);
+    L.push(`条文：${sec.lines.join('；')}`);
+  } else {
+    L.push('十六篇：' + XUFU_SECTIONS.map((x) => x.title).join('、'));
+    L.push('可带篇目查询（例：许负相法 目 / 鼻 / 手）。');
+  }
+  L.push('口径：只作相法条文索引，不作现实吉凶建议；底本为节录，未收之篇不补造。');
+  L.push('证据档：B（原文十六篇直列）。');
   return { text: L.join('\n') };
 }

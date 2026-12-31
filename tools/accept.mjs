@@ -109,7 +109,8 @@ async function main() {
     await page.goto(base + '/#/books', { waitUntil: 'networkidle0' }); await wait(500);
     const spineN = await page.$$eval('#view a[href*="book="]', (e) => e.length);
     record('文献馆列出 22 部', spineN >= 20, spineN + ' 部');
-    const firstId = await page.$eval('#view a[href*="book="]', (a) => new URL(a.href).hash).catch(() => '');
+    const firstId = (await page.$eval('#view a[href*="book=b01"]', (a) => new URL(a.href).hash).catch(() => ''))
+      || await page.$eval('#view a[href*="book="]', (a) => new URL(a.href).hash).catch(() => '');
     if (firstId) {
       /* §28 瘦包：打开阅读面自己不取正文，点「查看全书」才向 GitHub 发一次请求。 */
       const before = ghReqs.length;

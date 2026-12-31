@@ -17,7 +17,8 @@ import { WUGUAN, LIUFU, wuguanText } from '../src/core/renlun/index.js';
 import { SAN_GUA, tianyuOf } from '../src/core/tianyu/index.js';
 import { GUIBU, guibuOf } from '../src/core/guibu/index.js';
 import { QINGNANG, qingnangOf } from '../src/core/qingnang/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText } from '../src/core/features/render/extra.js';
+import { XUFU_SECTIONS, xufuOf } from '../src/core/xufu/index.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -134,6 +135,12 @@ eq(qingnangOf('辰').star, '武曲', '巽辰亥武曲');
 eq(qingnangOf('申').star, '贪狼', '甲癸申贪狼');
 eq(Object.values(QINGNANG).flat().length, 12, '四组十二山');
 
+/* 许负相法 */
+eq(XUFU_SECTIONS.length, 16, '许负相法十六篇');
+eq(xufuOf('目').title, '相目篇第一', '目篇');
+eq(xufuOf('声').title, '听声篇第十六', '听声篇');
+eq(xufuOf('手').title, '相手篇第十一', '手篇');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -153,6 +160,7 @@ ok((await renlunText(ent, '五官')).text.includes('保寿官'), '人伦五官�
 ok((await tianyuText(ent, '天玉经 寅龙')).text.includes('江东'), '天玉三卦出料');
 ok((await guibuText(ent, '龟卜 东')).text.includes('东龟'), '龟卜出料');
 ok((await qingnangText(ent, '青囊奥语 坤山')).text.includes('巨门'), '青囊奥语出料');
+ok((await xufuText(ent, '许负相法 目')).text.includes('目秀而长'), '许负相法出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 
