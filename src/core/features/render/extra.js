@@ -71,6 +71,7 @@ import { SHUN, NI } from '../../shunni/index.js';
 import { MIEMO, miemoOf } from '../../miemo/index.js';
 import { SHUIHEN, shuihenOf } from '../../shuihen/index.js';
 import { SHEN_RULES, yuguanShenOf } from '../../yuguan-shen/index.js';
+import { JIANCHU, jianchuBaijiOf } from '../../jianchu-baiji/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1278,5 +1279,21 @@ export function yuguanShenText(ent, text) {
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文相神直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function jianchuBaijiText(ent, text) {
+  const t = String(text || '');
+  const r = jianchuBaijiOf(t);
+  const L = [];
+  L.push('【玉匣建除百忌】依《玉匣記》十二建除日宜忌，逐项照录。');
+  if (r) L.push(`${r.建除}日：${r.宜忌}`);
+  else {
+    for (const [k, v] of Object.entries(JIANCHU)) L.push(`${k}日：${v}`);
+    L.push('可带建除名查询（例：建除百忌 建）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文十二建除直列）。');
   return { text: L.join('\n') };
 }
