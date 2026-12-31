@@ -79,27 +79,27 @@ eq(versionPh, 0, '版本/底本零占位');
 eq(gradePh, 0, '校勘等级零占位');
 eq(urlBad, 0, '来源 URL 全部为链接或如实待核实');
 eq(metaPh, 0, '获取日期 / 公版依据 / 查证状态零占位');
-eq(authorPlaceholder, 12, '朝代作者仍待著录 12 部（只许降不许升）');
-eq(filenamePlaceholder, 0, '文件名不再带「待著录」占位后缀（465 部已改名）');
+eq(authorPlaceholder, 9, '朝代作者仍待著录 9 部（第十三辑回填 3 部，只许降不许升）');
+eq(filenamePlaceholder, 0, '文件名不再带「待著录」占位后缀（468 部已改名）');
 ok(ready.every(([k]) => /^《[^》]+》-.+$/.test(k)), '512 部文件名均为《书名》-作者 规范');
 ok(ready.every(([k]) => !/待著录|待核实|待定/.test(k)), '512 部文件名无占位后缀');
 const phAuthor = ready.filter(([, v]) => PLACEHOLDER.test(String(v['朝代作者'] || '')));
-eq(phAuthor.length, 12, '朝代作者待定 12 部');
-ok(phAuthor.every(([k]) => k.endsWith('-佚名')), '作者待定 12 部文件名统一收作 -佚名');
-eq(ready.filter(([k, v]) => !PLACEHOLDER.test(String(v['朝代作者'] || '')) && k.slice(k.lastIndexOf('》-') + 2) === v['朝代作者']).length, 475, '文件名后缀与朝代作者一致 475 部（含第四辑改名 453 部）');
+eq(phAuthor.length, 9, '朝代作者待定 9 部');
+ok(phAuthor.every(([k]) => k.endsWith('-佚名')), '作者待定 9 部文件名统一收作 -佚名');
+eq(ready.filter(([k, v]) => !PLACEHOLDER.test(String(v['朝代作者'] || '')) && k.slice(k.lastIndexOf('》-') + 2) === v['朝代作者']).length, 478, '文件名后缀与朝代作者一致 478 部（含第四辑改名 453 部、第十三辑回填 3 部）');
 let allRefs = 0, allRefsBad = 0;
 for (const [, v] of Object.entries(sources)) {
   if (!Array.isArray(v['对应底本'])) continue;
   for (const r of v['对应底本']) { allRefs++; if (!sources[r] || sources[r].状态 !== 'ready') allRefsBad++; }
 }
-eq(allRefs, 49, '对应底本引用 49 条');
+eq(allRefs, 50, '对应底本引用 50 条');
 eq(allRefsBad, 0, '对应底本引用无悬空（每条都指向 ready 底本）');
-eq(quoteChecked, 447, '底本内证著录依据 447 条');
+eq(quoteChecked, 450, '底本内证著录依据 450 条');
 eq(quoteBad, 0, '著录依据逐字回查 0 条不符');
 eq(oldCatalog, 7, '旧目沿用 7 条（如实标注待核）');
 eq(authorAnonymous, 123, '不著撰人/不著编者 123 部（道藏本无署名 102 + 其他无署名/旧题 21）');
 const leftTitles = ready.filter(([, v]) => PLACEHOLDER.test(String(v['朝代作者'] || ''))).map(([k]) => (k.match(/《([^》]+)》/) || [])[1]);
-eq(leftTitles.sort().join('、'), ['葬书','东坡易传','事林广记别集','事林广记前集','事林广记后集','六壬存验','六壬寻源','壬占汇选','奇门法窍','吕祖年谱海山奇遇','铜符铁卷','周易集解'].sort().join('、'), '仍待著录 12 部名单固定（底本节录无署名且旧目无作者）');
+eq(leftTitles.sort().join('、'), ['葬书','东坡易传','事林广记别集','事林广记前集','事林广记后集','六壬存验','壬占汇选','铜符铁卷','周易集解'].sort().join('、'), '仍待著录 9 部名单固定（底本节录无署名且旧目无作者）');
 
 // 归属 / 用途去占位（第三辑附）
 const withClass = ready.filter(([, v]) => '归属' in v);
@@ -124,9 +124,9 @@ const partial = pending.filter(([, v]) => v.状态 === '已入藏（部分）');
 const outsideC = pending.filter(([, v]) => v.状态 === '库外（C 档）');
 const left = pending.filter(([, v]) => v.状态 === '待核实');
 eq(pending.length, 199, '待核实池 199 条（164 待核实 + 31 已入藏 + 4 新增核心缺书）');
-eq(resolved.length, 35, '已入藏 35 条（第一辑 31 + 第二辑 3 + 第五辑 1）');
+eq(resolved.length, 36, '已入藏 36 条（第一辑 31 + 第二辑 3 + 第五辑 1 + 第十三辑 1）');
 eq(partial.length, 4, '已入藏（部分）4 条');
-eq(outsideC.length, 159, '库外（C 档）159 条');
+eq(outsideC.length, 158, '库外（C 档）158 条');
 eq(left.length, 1, '仍待核实 1 条（只许降不许升）');
 let refBad = 0, conclBad = 0, cBad = 0, evBad = 0, evChecked = 0;
 for (const [k, v] of pending) {
@@ -158,8 +158,12 @@ eq(conclBad, 0, '待核实池每条都有核实结论与核实依据');
 eq(cBad, 0, '库外 C 档条目分级 C、写明库内无底本、不虚指对应底本');
 eq(evChecked, 7, '已入藏条目带著录依据 7 条');
 eq(evBad, 0, '已入藏条目著录依据逐字回查 0 条不符');
-for (const k of ['3D.6 八宅明镜', '6.17 鳌头通书（逐日宜忌）', '6.18 象吉通书（逐日宜忌）', '8A.9 奇门刻家专篇（底本待补）', '8A.10 奇门飞盘专篇（底本待补）']) {
-  ok(sources[k] && sources[k].状态 === '库外（C 档）' && /核心缺书|0 命中/.test(sources[k]['核实依据'] || '') && /第五辑复查/.test(sources[k]['核实依据'] || ''), `核心缺书维持 C 档并记尝试：${k}`);
+for (const k of ['3D.6 八宅明镜', '6.17 鳌头通书（逐日宜忌）', '6.18 象吉通书（逐日宜忌）', '8A.9 奇门刻家专篇（底本待补）']) {
+  ok(sources[k] && sources[k].状态 === '库外（C 档）' && /核心缺书|0 命中/.test(sources[k]['核实依据'] || '') && /第五辑复查/.test(sources[k]['核实依据'] || '') && /第十三辑复查（2026-12-31）/.test(sources[k]['核实依据'] || ''), `核心缺书维持 C 档并记尝试：${k}`);
+}
+{
+  const p = sources['8A.10 奇门飞盘专篇（底本待补）'];
+  ok(p && p.状态 === '已入藏' && p['分级'] === 'B' && Array.isArray(p['对应底本']) && p['对应底本'].includes('《奇门法窍》-清·孟樨氏'), '8A.10 奇门飞盘专篇已入藏并定 B（奇门法窍全本论飞宫）');
 }
 // 第五辑：阳宅十书入藏并升 B 档
 {

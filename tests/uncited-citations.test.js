@@ -84,11 +84,13 @@ const ent = { date: { year: 2024, month: 2, day: 10 }, time: { hour: 12 }, gende
 
 /* ---------- 3. 《奇门法窍》→ 排奇门 / 解奇门格局 ---------- */
 {
-  const { body, flat } = readBook('奇门法窍');
-  ok(body.includes('直符者，系用时之旬甲') && body.includes('直使者，八门也，盖门逐符行'), '奇门法窍：直符随时干、值使逐宫原文在库');
+  const { body } = readBook('奇门法窍');
+  const han = body.replace(/[^\u3400-\u4dbf\u4e00-\u9fff]/g, '');
+  const has = (q) => han.includes(q.replace(/[^\u3400-\u4dbf\u4e00-\u9fff]/g, ''));
+  ok(has('直符者，系用时之旬甲') && has('直使者，八门也，盖门逐符行'), '奇门法窍：直符随时干、值使逐宫原文在库');
   const jx = ['甲子临三宫', '甲戌临二宫', '甲申临八宫', '甲午临九宫', '甲辰临四宫', '甲寅临四宫'];
-  ok(jx.every((x) => body.includes(x)), '奇门法窍：六仪击刑六条原文在库');
-  ok(body.includes('乙奇临二宫为入墓') && body.includes('丙奇临六宫为入墓') && body.includes('丁奇临八宫为入墓'), '奇门法窍：三奇入墓乙二/丙六/丁八原文在库');
+  ok(jx.every((x) => has(x)), '奇门法窍：六仪击刑六条原文在库');
+  ok(has('乙奇临二宫为入墓') && has('丙奇临六宫为入墓') && has('丁奇临八宫为入墓'), '奇门法窍：三奇入墓乙二/丙六/丁八原文在库');
   // 六仪击刑对拍 3 例：己2 / 癸4 / 辛9
   const cases = [[1, 1, 0, '己', 2], [1, 1, 2, '癸', 4], [1, 1, 4, '辛', 9]];
   let jxOk = 0;

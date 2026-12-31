@@ -118,7 +118,7 @@ export const FEATURES = [
     key: 'mystic-gates-flying', name: '飞盘奇门', shortName: '排飞盘', handler: 'mystic-gates-flying', needsBirth: true,
     triggers: ['排飞盘奇门', '飞盘奇门', '排飞盘', '飞盘'],
     note: '九宫飞泊、中宫不寄宫、天禽单列，与转盘派并列对照',
-    source: '《奇门宝鉴》（飞盘原书无专篇，取近世整理；四柱定局部分依《统宗·定三元法》）',
+    source: '《奇门宝鉴》（飞盘原书无专篇，取近世整理；四柱定局部分依《统宗·定三元法》）；《奇门法窍·论飞宫》《奇门法窍·论阴阳局法》',
   },
   {
     key: 'mystic-gates-patterns', name: '奇门格局库', shortName: '解奇门格局', handler: 'mystic-gates-patterns', needsBirth: true,
