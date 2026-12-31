@@ -61,6 +61,7 @@ import { YUEDE, yuedeOf } from '../../yuede/index.js';
 import { yuejiOf } from '../../yueji/index.js';
 import { baijiOf } from '../../baiji/index.js';
 import { SHENHAO, GUIKU, shenhaoOf } from '../../shenhao/index.js';
+import { RENSHEN_SHI, renshenShiOf } from '../../renshen-shi/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1118,5 +1119,22 @@ export function shenhaoText(ent, text) {
   if (lu && r) L.push(`农历：${lu.y} 年 ${lu.text}，日支 ${gz[1]}｜神号日：${r.神号日 ? '是' : '否'}｜鬼哭日：${r.鬼哭日 ? '是' : '否'}`);
   L.push('口径：两表按农历月取对应日支；只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文两表直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function renshenShiText(ent, text) {
+  const t = String(text || '');
+  const zhi = Object.keys(RENSHEN_SHI).find((x) => t.includes(x + '时') || t.includes(x)) || null;
+  const r = zhi ? renshenShiOf(zhi) : null;
+  const L = [];
+  L.push('【人神所在时】依《玉匣記》十二时人神所在部位，逐项照录。');
+  if (r) L.push(`${r.时}时：人神在${r.部位}`);
+  else {
+    L.push(Object.entries(RENSHEN_SHI).map(([k, v]) => `${k}时${v}`).join('、'));
+    L.push('可带时支查询（例：人神时 子）。');
+  }
+  L.push('口径：只作针灸避忌索引，不作医疗建议。');
+  L.push('证据档：B（原文十二时表直列）。');
   return { text: L.join('\n') };
 }
