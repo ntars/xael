@@ -125,6 +125,7 @@ import { ANJING, anjingOf } from '../src/core/anjing/index.js';
 import { ZAOQU, ZAOJIU_DAY, zaojiuOf } from '../src/core/zaojiu/index.js';
 import { HEJIANG, hejiangOf } from '../src/core/hejiang/index.js';
 import { MAIZHU, maizhuOf } from '../src/core/maizhu/index.js';
+import { ZHUJUAN, zhujuanOf } from '../src/core/zhujuan/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -834,6 +835,12 @@ eq(hejiangOf('甲子').吉日, false, '甲子非合酱');
 eq(MAIZHU.length, 9, '买猪九日');
 eq(maizhuOf('甲子').吉日, true, '甲子买猪');
 eq(maizhuOf('辛亥').出猪凶, true, '辛亥不出猪');
+
+/* 作猪圈 */
+eq(ZHUJUAN.length, 17, '作猪圈十七日');
+eq(zhujuanOf('甲子').吉日, true, '甲子作猪圈');
+eq(zhujuanOf('甲子').修圈, true, '甲子修圈');
+eq(zhujuanOf('甲午').吉日, true, '甲午作猪圈');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
