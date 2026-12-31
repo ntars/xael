@@ -46,6 +46,7 @@ import { SHUI_XIANG, xiangOfShui } from '../../rudiyan/index.js';
 import { JI_GE, XIONG_GE, geOf } from '../../xingxin/index.js';
 import { WULONG, wulongOf } from '../../wulong/index.js';
 import { YANG_GAN, YIN_GAN, yinyangOf } from '../../yuzhao/index.js';
+import { SI_SHI, WU_HAI, SI_SHOU, zangshuOf } from '../../zangshu/index.js';
 import { fourPillarsChart } from '../../four-pillars/chart.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
@@ -797,5 +798,26 @@ export function yuzhaoText(ent, text) {
   else L.push('请输入有效历元；或直接查询「四阳俱立」「阴覆全逢」。');
   L.push('口径：阳干甲丙戊庚壬，阴干乙丁己辛癸；按原注四柱阴阳盛衰取格，只作条文索引。');
   L.push('证据档：B（原文与注直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function zangshuText(ent, text) {
+  const t = String(text || '');
+  const hit = [...Object.keys(SI_SHOU), ...SI_SHI, ...WU_HAI].find((x) => t.includes(x));
+  const r = hit ? zangshuOf(hit) : null;
+  const L = [];
+  L.push('【葬书四势五害】依《葬书》四势、五害与四兽吉形，逐项照录。');
+  if (r) {
+    if (r.兽) L.push(`${r.兽}：${r.吉形}`);
+    else if (r.势) L.push(`四势：${r.势}`);
+    else L.push(`五害：${r.害}`);
+  } else {
+    L.push('四势：' + SI_SHI.join('、'));
+    L.push('五害：' + WU_HAI.join('、'));
+    L.push('四兽吉形：' + Object.entries(SI_SHOU).map(([k, v]) => `${k}${v}`).join('、'));
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列四势五害与四兽吉形）。');
   return { text: L.join('\n') };
 }
