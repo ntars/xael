@@ -106,6 +106,7 @@ import { LUSHEN, lushenOf } from '../../lushen/index.js';
 import { MAOFA, JINYE, maofaOf } from '../../tieguandao-maofa/index.js';
 import { NVXIANG, nvxiangOf } from '../../nvxiang/index.js';
 import { NVGUIJIAN, nvguijianOf } from '../../nvguijian/index.js';
+import { NV_GUI, NV_YAO, NV_JIAN, nvshiOf } from '../../nvshi/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -1933,6 +1934,24 @@ export function nvguijianText(ent, text) {
   else {
     L.push(NVGUIJIAN.map((x, i) => `${i + 1}. ${x}`).join('\n'));
     L.push('可带条文片段查询（例：贵中贱 皮肤粗燥）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function nvshiText(ent, text) {
+  const t = String(text || '');
+  const r = nvshiOf(t);
+  const L = [];
+  L.push('【公笃女相十贵十夭十贱】依《公笃相法》三组十则，逐项照录。');
+  if (r) L.push(`${r.类}：` + r.条.join('、'));
+  else {
+    L.push('十贵：' + NV_GUI.join('、'));
+    L.push('十夭：' + NV_YAO.join('、'));
+    L.push('十贱：' + NV_JIAN.join('、'));
+    L.push('可带组别查询（例：女相十贵十夭十贱 十贵）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
