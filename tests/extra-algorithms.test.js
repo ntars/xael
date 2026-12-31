@@ -20,7 +20,8 @@ import { QINGNANG, qingnangOf } from '../src/core/qingnang/index.js';
 import { XUFU_SECTIONS, xufuOf } from '../src/core/xufu/index.js';
 import { JIANG_ORDER, JIANG, jiangOf } from '../src/core/liuren-jiang/index.js';
 import { taiyiPalaceOfYear, taiyiPalaceOfJinian, taiyiJinianOfYear, TAIYI_PALACES } from '../src/core/taiyi-jing/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText } from '../src/core/features/render/extra.js';
+import { YUGUAN_WUXING, yuguanOf } from '../src/core/yuguan/index.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -155,6 +156,11 @@ eq(taiyiPalaceOfYear(2005).palace, 4, '2005 年太乙在四宫');
 eq(taiyiPalaceOfYear(2005).yearsIn, 1, '2005 入宫一年');
 eq(TAIYI_PALACES.join(''), '12346789', '八宫不游中五');
 
+/* 玉管照神五行形 */
+eq(yuguanOf('木').形, '瘦', '木形瘦');
+eq(yuguanOf('火').得, '兵机大', '火得火兵机大');
+eq(Object.keys(YUGUAN_WUXING).length, 5, '五行形五条');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -177,6 +183,7 @@ ok((await qingnangText(ent, '青囊奥语 坤山')).text.includes('巨门'), '�
 ok((await xufuText(ent, '许负相法 目')).text.includes('目秀而长'), '许负相法出料');
 ok((await liurenJiangText(ent, '六壬十二天将 螣蛇')).text.includes('丁巳'), '六壬天将出料');
 ok((await taiyiJingText(ent, '太乙九宫')).text.includes('第 4 宫'), '太乙金镜出料');
+ok((await yuguanText(ent, '玉管照神 木')).text.includes('资财阜'), '玉管照神出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 

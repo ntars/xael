@@ -26,6 +26,7 @@ import { QINGNANG, qingnangOf } from '../../qingnang/index.js';
 import { XUFU_SECTIONS, xufuOf } from '../../xufu/index.js';
 import { JIANG_ORDER, JIANG, jiangOf } from '../../liuren-jiang/index.js';
 import { TAIYI_PALACES, taiyiJinianOfYear, taiyiPalaceOfJinian, taiyiPalaceOfYear } from '../../taiyi-jing/index.js';
+import { YUGUAN_WUXING, yuguanOf } from '../../yuguan/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 const D = (ent) => (ent && ent.date && ent.date.year ? ent.date : null);
@@ -429,5 +430,22 @@ export function taiyiJingText(ent, text) {
   L.push('行宫次序：' + TAIYI_PALACES.map((p) => p + '宫').join(' → ') + '（不游中五）');
   L.push('口径：积年以周纪 360、元法 72、小周 24 依次取余，三约取宫数；中五宫不入行宫。');
   L.push('证据档：B（推太乙所在法原文直证；上元积年取原书开元十二年甲子锚点）。');
+  return { text: L.join('\n') };
+}
+
+
+export function yuguanText(ent, text) {
+  const t = String(text || '');
+  const wx = (t.match(/[金木水火土]/) || [])[0];
+  const r = wx ? yuguanOf(wx) : null;
+  const L = [];
+  L.push('【玉管照神五行形】依《玉管照神局》五行形喜忌与相得五条，逐项照录。');
+  if (r) L.push(`五行：${r.五行}｜喜形：${r.形}｜相得：似${r.五行}得${r.五行}${r.得}`);
+  else {
+    for (const [k, v] of Object.entries(YUGUAN_WUXING)) L.push(`${k}不嫌${v.形}；似${k}得${k}${v.得}`);
+    L.push('可带五行查询（例：玉管照神 木）。');
+  }
+  L.push('口径：只作形相索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文五行形与相得五条直列）。');
   return { text: L.join('\n') };
 }
