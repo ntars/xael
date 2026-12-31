@@ -20,8 +20,8 @@
 打标签前以下各项必须全部成立：
 
 1. `git status` 干净；无密钥、大文件、`dist/`、`node_modules/`、`.work/` 或同步临时文件入库。
-2. `npm test`（2122 项断言）、`npm run check`（14 项自检）、`npm run accept`（23 项验收）全部通过。
-3. `node tools/check-algo.mjs --all` 输出「实质算法 122 条，待反推空壳 0 条」。
+2. `npm test`（2124 项断言）、`npm run check`（14 项自检）、`npm run accept`（23 项验收）全部通过。
+3. `node tools/check-algo.mjs --all` 输出「实质算法 123 条，待反推空壳 0 条」。
 4. `README.md`、`CHANGELOG.md`、`THIRD-PARTY.md`、`SOURCES.json` 的版本、算法数与底本数口径一致。
 5. 来源变更时同步更新 `THIRD-PARTY.md` 与证据档（A/B/C/D）。
 6. 浏览器实测：新首页与离线 `sw.js` 正常，按需数据集不进预缓存。

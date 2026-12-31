@@ -107,6 +107,7 @@ import { MAOFA, JINYE, maofaOf } from '../../tieguandao-maofa/index.js';
 import { NVXIANG, nvxiangOf } from '../../nvxiang/index.js';
 import { NVGUIJIAN, nvguijianOf } from '../../nvguijian/index.js';
 import { NV_GUI, NV_YAO, NV_JIAN, nvshiOf } from '../../nvshi/index.js';
+import { PINJI, pinjiOf } from '../../pinji/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -1952,6 +1953,22 @@ export function nvshiText(ent, text) {
     L.push('十夭：' + NV_YAO.join('、'));
     L.push('十贱：' + NV_JIAN.join('、'));
     L.push('可带组别查询（例：女相十贵十夭十贱 十贵）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function pinjiText(ent, text) {
+  const t = String(text || '');
+  const r = pinjiOf(t);
+  const L = [];
+  L.push('【公笃相法十品】依《公笃相法》相法品级说，逐项照录。');
+  if (r) L.push(r);
+  else {
+    L.push(PINJI.join('；'));
+    L.push('可带品级片段查询（例：相法十品 仙佛）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
