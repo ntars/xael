@@ -126,6 +126,7 @@ import { ZAOCHUANG_JISU, zaochuangOf } from '../../zaochuang/index.js';
 import { HEZHANG, hezhangOf } from '../../hezhang/index.js';
 import { ANJING, anjingOf } from '../../anjing/index.js';
 import { ZAOQU, ZAOJIU_DAY, zaojiuOf } from '../../zaojiu/index.js';
+import { HEJIANG, hejiangOf } from '../../hejiang/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2302,6 +2303,23 @@ export function zaojiuText(ent, text) {
     L.push('可带日柱查询（例：造曲造酒 辛未）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function hejiangText(ent, text) {
+  const t = String(text || '');
+  const gz = (t.match(/[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/) || [null])[0];
+  const r = gz ? hejiangOf(gz) : null;
+  const L = [];
+  L.push('【玉匣合酱吉日】依《玉匣記》合酱吉日五日，逐项照录。');
+  if (r) L.push(`${r.日柱}：${r.吉日 ? '合酱吉日' : '不在合酱吉日表'}`);
+  else {
+    L.push('合酱吉日：' + HEJIANG.join('、'));
+    L.push('可带日柱查询（例：合酱吉日 丙寅）。');
+  }
+  L.push('口径：忌水痕日；只作条文索引。');
   L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }
