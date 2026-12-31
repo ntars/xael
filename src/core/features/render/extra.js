@@ -33,6 +33,7 @@ import { YUEJIANG, yuejiangOf } from '../../liuren-yuejiang/index.js';
 import { GAN_CHANGSHENG, WUXING_CHANGSHENG, changshengOf } from '../../liuren-changsheng/index.js';
 import { WUXU, WUSHI, zhaijingOf } from '../../zhaijing/index.js';
 import { RENSHEN_GAN, RENSHEN_ZHI, renshenOf } from '../../renshen/index.js';
+import { NAYIN_60, nayinOf } from '../../nayin/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -557,5 +558,21 @@ export function renshenText(ent, text) {
   L.push(`日干 ${gz[0]} 人神：${r.干 || '—'}｜日支 ${gz[1]} 人神：${r.支 || '—'}`);
   L.push('口径：原文用以避针灸；此处只作条文索引，不作医疗建议。');
   L.push('证据档：B（原文两表直列；底本节录，逐日三十日表不全不收）。');
+  return { text: L.join('\n') };
+}
+
+
+export function nayinText(ent, text) {
+  const d = D(ent);
+  const t = String(text || '');
+  const m = t.match(/[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/);
+  const gz = m ? m[0] : d ? dayGzOf(d) : null;
+  const r = gz ? nayinOf(gz) : null;
+  const L = [];
+  L.push('【六十甲子纳音】依《五行精纪》六十甲子纳音表，两两一组共三十纳音。');
+  if (r) L.push(`干支：${r.gz}｜同组：${r.pair}｜纳音：${r.nayin}`);
+  L.push('三十纳音：' + Array.from({ length: 30 }, (_, i) => NAYIN_60[i]).join('、'));
+  L.push('口径：底本异体字（白腊/砂中/金萡/桑拓）与通行写法并存；查干支取六十甲子序。');
+  L.push('证据档：B（原文六十甲子纳音直列）。');
   return { text: L.join('\n') };
 }
