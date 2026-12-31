@@ -101,6 +101,7 @@ import { YANG_GAN as GJ_YANG_GAN, BRANCHES as GJ_BRANCHES, goujiaoOf } from '../
 import { YIMA, yimaOf } from '../src/core/yima/index.js';
 import { LUSHEN, lushenOf } from '../src/core/lushen/index.js';
 import { MAOFA, JINYE, maofaOf } from '../src/core/tieguandao-maofa/index.js';
+import { NVXIANG, nvxiangOf } from '../src/core/nvxiang/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -690,6 +691,10 @@ eq(lushenOf('丙').禄, '巳', '丙禄巳');
 eq(MAOFA.发, '心', '发属心');
 eq(maofaOf('须').属, '肾', '须属肾');
 eq(JINYE.汗, '心', '汗属心');
+
+/* 女相十二则 */
+eq(NVXIANG.length, 12, '女相十二则');
+eq(nvxiangOf('山林破痕').includes('中岳圆厚'), true, '女相山林破痕');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };

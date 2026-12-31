@@ -104,6 +104,7 @@ import { YANG_GAN as GJ_YANG_GAN, BRANCHES as GJ_BRANCHES, goujiaoOf } from '../
 import { YIMA, yimaOf } from '../../yima/index.js';
 import { LUSHEN, lushenOf } from '../../lushen/index.js';
 import { MAOFA, JINYE, maofaOf } from '../../tieguandao-maofa/index.js';
+import { NVXIANG, nvxiangOf } from '../../nvxiang/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -1899,6 +1900,22 @@ export function maofaText(ent, text) {
     L.push('毛发：' + Object.entries(MAOFA).map(([k, v]) => `${k}属${v}`).join('、'));
     L.push('五液：' + Object.entries(JINYE).map(([k, v]) => `${k}属${v}`).join('、'));
     L.push('可带部位查询（例：毛发所属 发）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function nvxiangText(ent, text) {
+  const t = String(text || '');
+  const r = nvxiangOf(t);
+  const L = [];
+  L.push('【公笃女相十二则】依《公笃相法》女有贱中贵者十二则，逐项照录。');
+  if (r) L.push(r);
+  else {
+    L.push(NVXIANG.map((x, i) => `${i + 1}. ${x}`).join('\n'));
+    L.push('可带条文片段查询（例：女相十二则 山林破痕）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
