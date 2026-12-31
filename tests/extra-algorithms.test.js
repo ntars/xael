@@ -96,6 +96,7 @@ import { WUGUAN as SG_WUGUAN, wuguanOf as sgWuguanOf } from '../src/core/wuguan/
 import { LIUE, liueOf } from '../src/core/liue/index.js';
 import { SANTING, santingOf } from '../src/core/santing/index.js';
 import { DAY8, DAY6, datouxiuOf } from '../src/core/datouxiu/index.js';
+import { YUEKONG, yuekongOf } from '../src/core/yuekong/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -659,6 +660,11 @@ eq(DAY8.length, 8, '八日');
 eq(DAY6.length, 6, '六日');
 eq(datouxiuOf('壬子').八日, true, '壬子八日');
 eq(datouxiuOf('丙辰').六日, true, '丙辰六日');
+
+/* 月空 */
+eq(YUEKONG.寅午戌, '壬', '寅午戌月空壬');
+eq(yuekongOf('卯').月空, '庚', '亥卯未月空庚');
+eq(yuekongOf('酉').月空, '甲', '巳酉丑月空甲');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };

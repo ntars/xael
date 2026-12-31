@@ -99,6 +99,7 @@ import { SHANGWU, YANG_STEM, YIN_STEM, shangwuOf } from '../../shangwu/index.js'
 import { WUGUAN as SG_WUGUAN, wuguanOf as sgWuguanOf } from '../../wuguan/index.js';
 import { SANTING, santingOf } from '../../santing/index.js';
 import { DAY8, DAY6, datouxiuOf } from '../../datouxiu/index.js';
+import { YUEKONG, yuekongOf } from '../../yuekong/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -1808,6 +1809,23 @@ export function datouxiuText(ent, text) {
     L.push('大偷修八日：' + DAY8.join('、'));
     L.push('郑氏六日：' + DAY6.join('、'));
     L.push('可带日柱查询（例：大偷修 壬子）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function yuekongText(ent, text) {
+  const t = String(text || '');
+  const zhi = ['寅', '午', '戌', '亥', '卯', '未', '申', '子', '辰', '巳', '酉', '丑'].find((x) => t.includes(x)) || null;
+  const r = zhi ? yuekongOf(zhi) : null;
+  const L = [];
+  L.push('【三命月空】依《三命通会》月空，三合月组查月空干。');
+  if (r) L.push(`${r.支}（${r.组}）：月空 ${r.月空}`);
+  else {
+    for (const [k, v] of Object.entries(YUEKONG)) L.push(`${k}：月空 ${v}`);
+    L.push('可带月支查询（例：月空 寅）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');

@@ -28,7 +28,7 @@ const SYS = [
   ['3 相宅相墓', ['fengshui', 'flying-stars', 'eight-mansions', 'kanyu', 'ershisishan', 'cuiguan', 'cuiguan-shen', 'tianyu', 'qingnang', 'zhaijing', 'zhai-fangwei', 'zhaifa', 'zhaifa-fangwei', 'sanyuanlong', 'zhaifa-xing', 'daozhang', 'sijing', 'rudiyan', 'xingxin', 'wulong', 'zangshu', 'tianyuan', 'yangzhai', 'zhaifa-wuyao', 'yilong', 'ershisisha', 'yangzhai-sanyuan']],
   ['4 占卜之属', ['lingqi', 'divination-slips', 'guanyin', 'jingfang-bagong', 'huozhulin', 'guibu', 'six-lines', 'six-lines-strength', 'plum-blossom']],
   ['5 命书相书', ['xiangs', 'naming', 'kangxi', 'wuge', 'four-pillars', 'luck-cycles', 'chart-patterns', 'symbolic-stars', 'purple-star', 'transformations', 'bingjian', 'renlun', 'xufu', 'yuguan', 'yuguan-shen', 'shenxiang', 'shiguan', 'liuzhuang', 'tieguandao', 'gongdu', 'moleying', 'xiangci', 'wuyue', 'wuguan']],
-  ['6 阴阳五行', ['misc', 'wuxing-dayi', 'nayin', 'yuzhao', 'shengqi', 'sanqi', 'yuede', 'tianyi', 'luowang', 'wenchang', 'taiji', 'jinyu', 'taohua']],
+  ['6 阴阳五行', ['misc', 'wuxing-dayi', 'nayin', 'yuzhao', 'shengqi', 'sanqi', 'yuede', 'tianyi', 'luowang', 'wenchang', 'taiji', 'jinyu', 'taohua', 'yuekong']],
   ['7 杂技术之属', ['dreams']],
   ['8 三式独立', ['jinkoujue', 'mystic-gates-hour', 'mystic-gates-day', 'mystic-gates-quarter', 'mystic-gates-mirror', 'mystic-gates-year-month', 'mystic-gates-flying', 'mystic-gates-patterns', 'six-ren', 'six-ren-bifa', 'taiyi-bamen', 'taiyi-jing', 'liuren-jiang', 'liuren-yuejiang', 'liuren-changsheng', 'qimen-yuan']],
   ['9 民间术数', ['jianchu']],
