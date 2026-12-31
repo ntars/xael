@@ -84,17 +84,52 @@ eq(quoteChecked, 286, '底本内证著录依据 286 条');
 eq(quoteBad, 0, '著录依据逐字回查 0 条不符');
 eq(oldCatalog, 6, '旧目沿用 6 条（如实标注待核）');
 
-// 待核实池
-const resolved = pending.filter(([, v]) => String(v.状态).startsWith('已入藏'));
+// 待核实池逐条核实（第二辑）
+const resolved = pending.filter(([, v]) => v.状态 === '已入藏');
+const partial = pending.filter(([, v]) => v.状态 === '已入藏（部分）');
+const outsideC = pending.filter(([, v]) => v.状态 === '库外（C 档）');
 const left = pending.filter(([, v]) => v.状态 === '待核实');
-eq(resolved.length, 31, '待核实池已入藏 31 条');
-eq(left.length, 164, '待核实池仍待核实 164 条');
-let refBad = 0;
-for (const [k, v] of resolved) {
-  if (!Array.isArray(v['对应底本']) || !v['对应底本'].length) refBad++;
-  else for (const r of v['对应底本']) if (!sources[r] || sources[r].状态 !== 'ready') refBad++;
+eq(pending.length, 199, '待核实池 199 条（164 待核实 + 31 已入藏 + 4 新增核心缺书）');
+eq(resolved.length, 34, '已入藏 34 条（第一辑 31 + 第二辑 3）');
+eq(partial.length, 4, '已入藏（部分）4 条');
+eq(outsideC.length, 160, '库外（C 档）160 条');
+eq(left.length, 1, '仍待核实 1 条（只许降不许升）');
+let refBad = 0, conclBad = 0, cBad = 0, evBad = 0, evChecked = 0;
+for (const [k, v] of pending) {
+  if (!v['核实结论'] || !v['核实依据']) conclBad++;
+  if (v.状态 === '已入藏' || v.状态 === '已入藏（部分）') {
+    if (!Array.isArray(v['对应底本']) || !v['对应底本'].length) refBad++;
+    else {
+      for (const r of v['对应底本']) if (!sources[r] || sources[r].状态 !== 'ready') refBad++;
+      if (v.状态 === '已入藏（部分）' && !v['备注']) refBad++;
+      const ev = v['著录依据'];
+      if (ev && !String(ev).startsWith('旧目')) {
+        evChecked++;
+        const hit = v['对应底本'].some((r) => {
+          const raw = readFileSync(join(SRC, r + '.md'), 'utf8');
+          const i = raw.indexOf('\n---');
+          const body = i < 0 ? raw : raw.slice(raw.indexOf('\n', i + 1) + 1);
+          return norm(body).includes(norm(ev));
+        });
+        if (!hit) evBad++;
+      }
+    }
+  }
+  if (v.状态 === '库外（C 档）') {
+    if (v['分级'] !== 'C' || !String(v['版本/底本'] || '').includes('库内无底本') || '对应底本' in v) cBad++;
+  }
 }
-eq(refBad, 0, '已入藏条目对应底本全部真实存在且 ready');
+eq(refBad, 0, '已入藏/部分入藏对应底本真实存在、ready，部分入藏有备注');
+eq(conclBad, 0, '待核实池每条都有核实结论与核实依据');
+eq(cBad, 0, '库外 C 档条目分级 C、写明库内无底本、不虚指对应底本');
+eq(evChecked, 7, '已入藏条目带著录依据 7 条');
+eq(evBad, 0, '已入藏条目著录依据逐字回查 0 条不符');
+for (const k of ['3D.6 八宅明镜', '3D.3 阳宅十书', '6.17 鳌头通书（逐日宜忌）', '6.18 象吉通书（逐日宜忌）', '8A.9 奇门刻家专篇（底本待补）', '8A.10 奇门飞盘专篇（底本待补）']) {
+  ok(sources[k] && sources[k].状态 === '库外（C 档）' && /核心缺书|0 命中/.test(sources[k]['核实依据'] || ''), `核心缺书登记：${k}`);
+}
+for (const k of ['3A.1 青乌先生葬经（青乌经）', '3A.6 葬法十二杖', '8B.8 六壬金口诀']) {
+  ok(sources[k] && sources[k].状态 === '已入藏' && sources[k]['对应底本'].length === 1, `第二辑新入藏：${k}`);
+}
 
 export const passed = pass;
 export const failed = fail;

@@ -7,8 +7,10 @@
  *   ② 每部 ready 都有「朝代作者」，且 SOURCES.json 与底本头部所写一致；
  *   ③ 每条「著录依据」若是底本内证，必须能在对应底本正文里逐字查到（去空白后）；
  *      旧目沿用者（以「旧目」开头）单独计数，不冒充内证；
- *   ④ 新式著录的 版本/底本、校勘等级、来源 URL 不再留占位；
- *   ⑤ SOURCES.json 的「已入藏」条目必须给出真实存在且 ready 的 对应底本。
+ *   ④ 新式著录的 版本/底本、校勘等级、来源 URL、日期/公版/查证状态不再留占位；
+ *   ⑤ 待核实池逐条有结论（核实结论/核实依据）：「已入藏」指向真实存在且 ready 的
+ *      对应底本（部分入藏须写备注、著录依据逐字回查）；「库外（C 档）」须标 分级 C、
+ *      写明库内无底本、不得虚指对应底本；「待核实」须写明原因且只许降不许升。
  *
  * 退出码：0 全部合规；1 有结构性问题。
  * 用法：node tools/audit-catalog.mjs
@@ -23,10 +25,16 @@ const SRC = join(ROOT, 'refs-texts');
 const PLACEHOLDER = /待定|待核实|待著录/;
 // 去占位只许降不许升：本次对账后「朝代作者」仍待著录的部数上限（2026-12-31 第一辑）
 const AUTHOR_PLACEHOLDER_MAX = 173;
+// 待核实池逐条核实后仍保留「待核实」的条目上限（2026-12-31 第二辑）
+const PENDING_UNVERIFIED_MAX = 1;
 
 const norm = (s) => String(s).replace(/[\s\u3000\u00a0]+/g, '');
 const bad = [];
 const fail = (msg) => bad.push(msg);
+const bodyOf = (raw) => {
+  const i = raw.indexOf('\n---');
+  return i < 0 ? raw : raw.slice(raw.indexOf('\n', i + 1) + 1);
+};
 
 const sources = JSON.parse(readFileSync(join(ROOT, 'SOURCES.json'), 'utf8'));
 const files = readdirSync(SRC).filter((f) => f.endsWith('.md') && f !== 'README.md');
@@ -41,7 +49,8 @@ const st = {
   evidenceChecked: 0, evidenceBad: 0,
   newSchema: 0, oldSchema: 0,
   versionPlaceholder: 0, gradePlaceholder: 0, urlBad: 0, metaPlaceholder: 0,
-  resolved: 0, resolvedPartial: 0, pendingLeft: 0,
+  resolved: 0, resolvedPartial: 0, outsideC: 0, pendingLeft: 0,
+  pendingEvidence: 0, pendingEvidenceBad: 0,
 };
 
 if (ready.length !== files.length) fail(`SOURCES.json ready=${ready.length} ≠ refs-texts=${files.length}`);
@@ -54,7 +63,7 @@ for (const [key, v] of ready) {
   const raw = readFileSync(path, 'utf8');
   const i = raw.indexOf('\n---');
   const head = i < 0 ? raw : raw.slice(0, i);
-  const body = i < 0 ? raw : raw.slice(raw.indexOf('\n', i + 1) + 1);
+  const body = bodyOf(raw);
   const meta = {};
   for (const line of head.split('\n')) {
     const m = line.match(/^-\s*([^：:]+)[：:]\s*(.*)$/);
@@ -91,21 +100,46 @@ for (const [key, v] of ready) {
   }
 }
 
-// ⑤ 已入藏条目指向真实底本
+// ⑤ 待核实池逐条结论
 for (const [key, v] of pending) {
+  if (!v['核实结论'] || !v['核实依据']) { fail(`待核实池缺结论字段：${key}`); continue; }
   if (v.状态 === '已入藏' || v.状态 === '已入藏（部分）') {
     const refs = v['对应底本'];
     if (!Array.isArray(refs) || refs.length === 0) { fail(`已入藏条目缺对应底本：${key}`); continue; }
+    let refsOk = true;
     for (const r of refs) {
-      if (!sources[r] || sources[r].状态 !== 'ready') fail(`对应底本不存在或非 ready：${key} → ${r}`);
+      if (!sources[r] || sources[r].状态 !== 'ready') { refsOk = false; fail(`对应底本不存在或非 ready：${key} → ${r}`); }
     }
-    if (v.状态 === '已入藏（部分）') st.resolvedPartial++; else st.resolved++;
-  } else if (v.状态 === '待核实') st.pendingLeft++;
-  else fail(`待核实池出现未知状态：${key}｜${v.状态}`);
+    if (v.状态 === '已入藏（部分）') {
+      st.resolvedPartial++;
+      if (!v['备注']) fail(`部分入藏缺备注：${key}`);
+    } else st.resolved++;
+    const ev = v['著录依据'];
+    if (ev && !String(ev).startsWith('旧目') && refsOk) {
+      st.pendingEvidence++;
+      const hit = refs.some((r) => {
+        const p = join(SRC, r + '.md');
+        return existsSync(p) && norm(bodyOf(readFileSync(p, 'utf8'))).includes(norm(ev));
+      });
+      if (!hit) { st.pendingEvidenceBad++; fail(`已入藏条目著录依据在对底本查不到：${key}｜${String(ev).slice(0, 40)}`); }
+    }
+  } else if (v.状态 === '库外（C 档）') {
+    st.outsideC++;
+    if (v['分级'] !== 'C') fail(`库外条目分级不是 C：${key}｜${v['分级']}`);
+    if (!String(v['版本/底本'] || '').includes('库内无底本')) fail(`库外条目未写明库内无底本：${key}`);
+    if ('对应底本' in v) fail(`库外条目不得虚指对应底本：${key}`);
+  } else if (v.状态 === '待核实') {
+    st.pendingLeft++;
+  } else {
+    fail(`待核实池出现未知状态：${key}｜${v.状态}`);
+  }
 }
 
 if (st.authorPlaceholder > AUTHOR_PLACEHOLDER_MAX) {
   fail(`朝代作者仍待著录 ${st.authorPlaceholder} 部，超过上限 ${AUTHOR_PLACEHOLDER_MAX}（去占位只许降不许升）`);
+}
+if (st.pendingLeft > PENDING_UNVERIFIED_MAX) {
+  fail(`待核实池仍余 ${st.pendingLeft} 条，超过上限 ${PENDING_UNVERIFIED_MAX}（逐条核实只许降不许升）`);
 }
 
 console.log(`底本著录对账 —— ready ${st.ready} 部 / refs-texts ${st.files} 部`
@@ -113,7 +147,8 @@ console.log(`底本著录对账 —— ready ${st.ready} 部 / refs-texts ${st.f
   + `｜著录依据逐字回查 ${st.evidenceChecked} 条（不符 ${st.evidenceBad}）`
   + `｜新式著录 ${st.newSchema} 部：版本占位 ${st.versionPlaceholder}、校勘占位 ${st.gradePlaceholder}、URL 异常 ${st.urlBad}、日期/公版/查证占位 ${st.metaPlaceholder}`
   + `｜旧式著录 ${st.oldSchema} 部`
-  + `｜待核实池：已入藏 ${st.resolved}、部分入藏 ${st.resolvedPartial}、仍待核实 ${st.pendingLeft}`);
+  + `｜待核实池：已入藏 ${st.resolved}、部分入藏 ${st.resolvedPartial}、库外 C 档 ${st.outsideC}、仍待核实 ${st.pendingLeft}`
+  + `（已入藏著录依据回查 ${st.pendingEvidence} 条，不符 ${st.pendingEvidenceBad}）`);
 if (bad.length) {
   console.log(`✗ 底本著录对账失败 ${bad.length} 条：`);
   bad.slice(0, 20).forEach((b) => console.log('  ' + b));
