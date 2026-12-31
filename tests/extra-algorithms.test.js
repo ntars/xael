@@ -95,6 +95,7 @@ import { SHANGWU, YANG_STEM, YIN_STEM, shangwuOf } from '../src/core/shangwu/ind
 import { WUGUAN as SG_WUGUAN, wuguanOf as sgWuguanOf } from '../src/core/wuguan/index.js';
 import { LIUE, liueOf } from '../src/core/liue/index.js';
 import { SANTING, santingOf } from '../src/core/santing/index.js';
+import { DAY8, DAY6, datouxiuOf } from '../src/core/datouxiu/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -652,6 +653,12 @@ eq(liueOf('巳').六厄, '子', '巳酉丑厄子');
 eq(SANTING.上停, '额门', '上停额门');
 eq(santingOf('中停').部, '准头', '中停准头');
 eq(santingOf('下停').部, '地角', '下停地角');
+
+/* 大偷修日 */
+eq(DAY8.length, 8, '八日');
+eq(DAY6.length, 6, '六日');
+eq(datouxiuOf('壬子').八日, true, '壬子八日');
+eq(datouxiuOf('丙辰').六日, true, '丙辰六日');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };

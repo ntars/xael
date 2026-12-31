@@ -98,6 +98,7 @@ import { WUYUE, SIDU, wuyueOf } from '../../wuyue/index.js';
 import { SHANGWU, YANG_STEM, YIN_STEM, shangwuOf } from '../../shangwu/index.js';
 import { WUGUAN as SG_WUGUAN, wuguanOf as sgWuguanOf } from '../../wuguan/index.js';
 import { SANTING, santingOf } from '../../santing/index.js';
+import { DAY8, DAY6, datouxiuOf } from '../../datouxiu/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -1789,6 +1790,24 @@ export function santingText(ent, text) {
   else {
     L.push(Object.entries(SANTING).map(([k, v]) => `${k}${v}`).join('、'));
     L.push('可带三停查询（例：三停 上停）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function datouxiuText(ent, text) {
+  const t = String(text || '');
+  const gz = DAY8.concat(DAY6).find((x) => t.includes(x)) || null;
+  const r = gz ? datouxiuOf(gz) : null;
+  const L = [];
+  L.push('【玉匣大偷修日】依《玉匣記》大偷修八日与郑氏六日，逐项照录。');
+  if (r) L.push(`${r.日柱}：大偷修八日 ${r.八日 ? '是' : '否'}；郑氏六日 ${r.六日 ? '是' : '否'}`);
+  else {
+    L.push('大偷修八日：' + DAY8.join('、'));
+    L.push('郑氏六日：' + DAY6.join('、'));
+    L.push('可带日柱查询（例：大偷修 壬子）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
