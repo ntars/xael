@@ -10,7 +10,8 @@ import { linesOf, guashenOf, guashenOfGua } from '../src/core/huozhulin/index.js
 import { bingjianHe } from '../src/core/bingjian/index.js';
 import { YANQIN_28, YANQIN_36, yanqinOfXiu } from '../src/core/yanqin/index.js';
 import { SHAN_XIANG, shanxiangOf } from '../src/core/ershisishan/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText } from '../src/core/features/render/extra.js';
+import { suixingOfBranch } from '../src/core/suixing/index.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -82,6 +83,11 @@ eq(Object.keys(SHAN_XIANG).length, 48, '四十八山向');
 eq(shanxiangOf('壬', '子').startsWith('主子孙富贵'), true, '壬山兼子断语');
 eq(shanxiangOf('子山兼癸') !== null, true, '支持「子山兼癸」写法');
 
+/* 岁星纪年 */
+eq(suixingOfBranch('酉'), { zhi: '酉', ming: '作噩', su: '轸' }, '酉岁作噩·轸');
+eq(suixingOfBranch('寅').ming, '摄提格', '寅岁摄提格');
+eq(suixingOfBranch('丑').ming, '赤奋若', '丑岁赤奋若');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -93,6 +99,7 @@ ok((await huozhulinText(ent, '姤')).text.includes('卦身：午'), '火珠林�
 ok((await bingjianText(ent, '金 火')).text.includes('其贵非常'), '冰鉴出料');
 ok((await yanqinText(ent, '角')).text.includes('角木蛟'), '演禽出料');
 ok((await shanxiangText(ent, '壬山兼子')).text.includes('主子孙富贵'), '二十四山出料');
+ok((await suixingText(ent, '岁星纪年')).text.includes('作噩'), '岁星纪年出料（2005 乙酉）');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 

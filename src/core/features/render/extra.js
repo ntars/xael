@@ -14,6 +14,8 @@ import { guashenOfGua } from '../../huozhulin/index.js';
 import { HE_RULES, bingjianHe, wxOf } from '../../bingjian/index.js';
 import { YANQIN_28, YANQIN_36, yanqinOfXiu, yanqinOfDay } from '../../yanqin/index.js';
 import { SHAN_ORDER, shanxiangOf } from '../../ershisishan/index.js';
+import { SUI_ORDER, suixingOfBranch } from '../../suixing/index.js';
+import { yearSexagenary } from '../../calendar/sexagenary.js';
 
 const D = (ent) => (ent && ent.date && ent.date.year ? ent.date : null);
 const dayGzOf = (d) => daySexagenary(d.year, d.month, d.day);
@@ -218,5 +220,23 @@ export function shanxiangText(ent, text) {
   L.push(`断语：${verdict}`);
   L.push('口径：只作原书条文索引，不作现实吉凶建议；同书异本或未收之向不补造。');
   L.push('证据档：B（原书逐条列向与断语；底本为节录，已收四十八向）。');
+  return { text: L.join('\n') };
+}
+
+
+export function suixingText(ent, text) {
+  const d = D(ent);
+  if (!d) return { prompt: '请先填历元（公历日期），以年支查岁星纪年。' };
+  const h = ent && ent.time ? ent.time.hour : null;
+  const ygz = yearSexagenary(d.year, d.month, d.day, h);
+  const zhi = ygz[1];
+  const r = suixingOfBranch(zhi);
+  const L = [];
+  L.push('【岁星纪年】依《马王堆汉墓帛书五星占》岁星十二岁名与所在宿次。');
+  L.push(`历元：${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}，年柱 ${ygz}（岁支 ${zhi}）`);
+  L.push(`岁名：${r.ming}｜岁星所在宿：${r.su}`);
+  L.push('十二岁名：' + SUI_ORDER.map((z) => `${z}·${suixingOfBranch(z).ming}`).join('、'));
+  L.push('口径：岁星正月起营室、二月东壁……十二月虚，十二岁而周；年支取立春换年。');
+  L.push('证据档：B（原文岁名与宿次直列；年支换岁为结构整理）。');
   return { text: L.join('\n') };
 }
