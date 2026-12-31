@@ -134,6 +134,7 @@ import { GAN_WUXING, ZHI_WUXING, ganzhiWuxingOf } from '../../ganzhi-wuxing/inde
 import { CHUANJING, XIUJING, chuanjingOf } from '../../chuanjing/index.js';
 import { KAIGOU, kaigouOf } from '../../kaigou/index.js';
 import { XIETU, xietuOf } from '../../xietu/index.js';
+import { ZUOCE, TIANLONG, DIYA, zuoceOf } from '../../zuoce/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2448,6 +2449,25 @@ export function xietuText(ent, text) {
   else {
     L.push('谢土吉日：' + XIETU.join('、'));
     L.push('可带日柱查询（例：谢土吉日 庚午）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function zuoceText(ent, text) {
+  const t = String(text || '');
+  const gz = (t.match(/[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/) || [null])[0];
+  const r = gz ? zuoceOf(gz) : null;
+  const L = [];
+  L.push('【玉匣作厕吉日】依《玉匣記》作厕吉日三组，逐项照录。');
+  if (r) L.push(`${r.日柱}：作厕吉日 ${r.吉日 ? '是' : '否'}；天聋日 ${r.天聋 ? '是' : '否'}；地哑日 ${r.地哑 ? '是' : '否'}`);
+  else {
+    L.push('常日：甲子、丙寅、戊辰、丙申');
+    L.push('天聋日：' + TIANLONG.join('、'));
+    L.push('地哑日：' + DIYA.join('、'));
+    L.push('可带日柱查询（例：作厕吉日 甲子）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
