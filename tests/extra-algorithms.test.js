@@ -45,7 +45,8 @@ import { SHIGUAN, shiguanOf } from '../src/core/shiguan/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../src/core/liuzhuang/index.js';
 import { SANYUAN_FANG, tianyuanOf } from '../src/core/tianyuan/index.js';
 import { SANCAI, QI_SE, sancaiOf } from '../src/core/tieguandao/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText } from '../src/core/features/render/extra.js';
+import { MOLES_GOOD, MOLES_BAD, MOLE_TYPES, gongduOf } from '../src/core/gongdu/index.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -326,6 +327,12 @@ eq(SANCAI.天, '额至眉', '天额至眉');
 eq(sancaiOf('人').部位, '眉至准', '人眉至准');
 eq(QI_SE.length, 2, '气色二条');
 
+/* 公笃相法痣相 */
+eq(MOLES_GOOD.length, 6, '吉痣六位');
+eq(MOLES_BAD.length, 3, '凶痣三类');
+eq(gongduOf('结喉').类, '凶痣', '结喉凶');
+eq(MOLE_TYPES.记, '红而平者', '记形');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -373,6 +380,7 @@ ok((await shiguanText(ent, '神相十观 6')).text.includes('取五官六府'), 
 ok((await liuzhuangText(ent, '柳庄相法 左耳')).text.includes('金'), '柳庄五行出料');
 ok((await tianyuanText(ent, '天元五歌 离')).text.includes('上元'), '天元五歌出料');
 ok((await tieguandaoText(ent, '神相铁关刀 天')).text.includes('额至眉'), '铁关刀出料');
+ok((await gongduText(ent, '结喉')).text.includes('凶痣'), '公笃痣相出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 

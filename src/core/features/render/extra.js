@@ -50,6 +50,7 @@ import { SI_SHI, WU_HAI, SI_SHOU, zangshuOf } from '../../zangshu/index.js';
 import { SHIGUAN, shiguanOf } from '../../shiguan/index.js';
 import { SANYUAN_FANG, tianyuanOf } from '../../tianyuan/index.js';
 import { SANCAI, QI_SE, sancaiOf } from '../../tieguandao/index.js';
+import { MOLES_GOOD, MOLES_BAD, MOLE_TYPES, gongduOf } from '../../gongdu/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
 import { fourPillarsChart } from '../../four-pillars/chart.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
@@ -895,5 +896,25 @@ export function tieguandaoText(ent, text) {
   }
   L.push('口径：只作文本索引，不作现实吉凶建议。');
   L.push('证据档：B（原文相气秘诀直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function gongduText(ent, text) {
+  const t = String(text || '');
+  const hit = [...MOLES_GOOD, ...MOLES_BAD, ...Object.keys(MOLE_TYPES)].find((x) => t.includes(x));
+  const r = hit ? gongduOf(hit) : null;
+  const L = [];
+  L.push('【公笃相法痣相】依《公笃相法》面痣身痣宜忌与痣记斑形态，逐项照录。');
+  if (r) {
+    if (r.类 === '形态') L.push(`${r.形}：${r.释}`);
+    else L.push(`${r.类}：${r.部位}`);
+  } else {
+    L.push('吉痣：' + MOLES_GOOD.join('、'));
+    L.push('凶痣：' + MOLES_BAD.join('、'));
+    L.push('形态：' + Object.entries(MOLE_TYPES).map(([k, v]) => `${v}为${k}`).join('；'));
+  }
+  L.push('口径：只作文本索引，不作医疗或现实吉凶建议。');
+  L.push('证据档：B（原文痣相宜忌直列）。');
   return { text: L.join('\n') };
 }
