@@ -36,6 +36,7 @@ import { RENSHEN_GAN, RENSHEN_ZHI, renshenOf } from '../../renshen/index.js';
 import { NAYIN_60, nayinOf } from '../../nayin/index.js';
 import { JU_BY_WATER, juOf } from '../../zhaifa/index.js';
 import { SHAN_GUA, GUA_STAR, fangweiOf } from '../../zhaifa-fangwei/index.js';
+import { SANYUAN_LONG, sanyuanLongOf } from '../../sanyuanlong/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -610,5 +611,22 @@ export function zhaifaFangweiText(ent, text) {
   }
   L.push('口径：只作方位条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列二十四山分隶与九星五行）。');
+  return { text: L.join('\n') };
+}
+
+
+export function sanyuanLongText(ent, text) {
+  const t = String(text || '');
+  const zhi = ['子', '午', '卯', '酉', '辰', '戌', '丑', '未', '寅', '申', '巳', '亥'].find((z) => t.includes(z));
+  const r = zhi ? sanyuanLongOf(zhi) : null;
+  const L = [];
+  L.push('【地理古镜歌三元龙】依《地理古镜歌》十二支三元：天元、地元、人元。');
+  if (r) L.push(`地支：${r.支}｜三元：${r.元}`);
+  else {
+    for (const [k, list] of Object.entries(SANYUAN_LONG)) L.push(`${k}：${list.join('、')}`);
+    L.push('可带地支查询（例：地理古镜歌 子）。');
+  }
+  L.push('口径：原文此节只列十二支；八干四维不补；只作归类索引。');
+  L.push('证据档：B（原文三句直列）。');
   return { text: L.join('\n') };
 }

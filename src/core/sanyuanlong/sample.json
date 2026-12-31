@@ -1,0 +1,8 @@
+{
+  "id": "35-sanyuanlong-001",
+  "name": "地理古镜歌三元龙（十二支天元地元人元）",
+  "input": { "calendar": "国历", "date": "2005-06-09", "hour": "子", "sex": "女", "zhi": "子" },
+  "expected": { "sanyuanlong": { "支": "子", "元": "天元" } },
+  "evidence": { "grade": "B", "quote": "子午卯酉天元存……辰戌丑未地元观……寅申巳亥人元名", "source": "《地理古镜歌》" },
+  "note": "zhi 为十二支参数；基准日期仅作统一样例。"
+}
