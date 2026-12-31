@@ -122,6 +122,7 @@ import { ANCHUANG, anchuangOf } from '../src/core/anchuang/index.js';
 import { ZAOCHUANG_JISU, zaochuangOf } from '../src/core/zaochuang/index.js';
 import { HEZHANG, hezhangOf } from '../src/core/hezhang/index.js';
 import { ANJING, anjingOf } from '../src/core/anjing/index.js';
+import { ZAOQU, ZAOJIU_DAY, zaojiuOf } from '../src/core/zaojiu/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -815,6 +816,12 @@ eq(hezhangOf('甲午').吉日, true, '甲午合帐裁衣');
 eq(ANJING.length, 29, '安机经络二十九日');
 eq(anjingOf('甲子').吉日, true, '甲子安机经络');
 eq(anjingOf('癸亥').吉日, false, '癸亥非安机经络');
+
+/* 造曲造酒 */
+eq(ZAOQU.length, 3, '造曲三日');
+eq(ZAOJIU_DAY.length, 5, '造酒五日');
+eq(zaojiuOf('辛未').造曲, true, '辛未造曲');
+eq(zaojiuOf('丁卯').造酒, true, '丁卯造酒');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };

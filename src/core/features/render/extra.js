@@ -125,6 +125,7 @@ import { ANCHUANG, anchuangOf } from '../../anchuang/index.js';
 import { ZAOCHUANG_JISU, zaochuangOf } from '../../zaochuang/index.js';
 import { HEZHANG, hezhangOf } from '../../hezhang/index.js';
 import { ANJING, anjingOf } from '../../anjing/index.js';
+import { ZAOQU, ZAOJIU_DAY, zaojiuOf } from '../../zaojiu/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2281,6 +2282,24 @@ export function anjingText(ent, text) {
   else {
     L.push('安机经络吉日：' + ANJING.join('、'));
     L.push('可带日柱查询（例：安机经络 甲子）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function zaojiuText(ent, text) {
+  const t = String(text || '');
+  const gz = (t.match(/[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/) || [null])[0];
+  const r = gz ? zaojiuOf(gz) : null;
+  const L = [];
+  L.push('【玉匣造曲造酒吉日】依《玉匣記》造曲吉日与造酒吉日，逐项照录。');
+  if (r) L.push(`${r.日柱}：造曲 ${r.造曲 ? '是' : '否'}；造酒 ${r.造酒 ? '是' : '否'}`);
+  else {
+    L.push('造曲吉日：' + ZAOQU.join('、') + '；又三伏日');
+    L.push('造酒吉日：' + ZAOJIU_DAY.join('、'));
+    L.push('可带日柱查询（例：造曲造酒 辛未）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
