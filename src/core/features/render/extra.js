@@ -86,6 +86,7 @@ import { ZHAI_FANG, zhaiFangOf } from '../../zhai-fangwei/index.js';
 import { LIUYI, SANQI_RI, liuyiOf } from '../../liuyi/index.js';
 import { SANDE, sandeOf } from '../../sande/index.js';
 import { LUOWANG, luowangOf } from '../../luowang/index.js';
+import { JIAOZHAI, jiaozhaiOf } from '../../jiaozhai/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1554,6 +1555,26 @@ export function luowangText(ent, text) {
     L.push('可带命五行查询（例：天罗地网 火命）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function jiaozhaiText(ent, text) {
+  const t = String(text || '');
+  const fang = ['东', '南', '西', '北', '中'].find((x) => t.includes(x)) || null;
+  const r = fang ? jiaozhaiOf(fang) : null;
+  const L = [];
+  L.push('【正一醮宅五方】依《正一醮宅仪》五方色、数、谷、龙、门，逐项照录。');
+  if (r) L.push(`${r.方}：${r.色}${r.数}｜谷 ${r.谷}｜${r.龙}｜${r.门}`);
+  else {
+    for (const f of ['东', '南', '西', '北', '中']) {
+      const v = JIAOZHAI[f];
+      L.push(`${f}：${v.色}${v.数}、${v.谷}、${v.龙}、${v.门}`);
+    }
+    L.push('可带方位查询（例：醮宅五方 东）。');
+  }
+  L.push('口径：只作条文索引，不作现实用途。');
   L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }
