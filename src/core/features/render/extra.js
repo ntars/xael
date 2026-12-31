@@ -74,6 +74,7 @@ import { SHEN_RULES, yuguanShenOf } from '../../yuguan-shen/index.js';
 import { JIANCHU, jianchuBaijiOf } from '../../jianchu-baiji/index.js';
 import { FU72, zhenfuOf } from '../../zhenfu/index.js';
 import { SANYUAN_SHUI, sanyuanShuiOf } from '../../yangzhai-sanyuan/index.js';
+import { SHENGJIANG, JISHI, zhenfuGongOf } from '../../zhenfu-gong/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1330,5 +1331,22 @@ export function zhenfuText(ent, text) {
   }
   L.push('口径：只作符目索引，不作现实用途；配套符式由 SVG 代码绘制。');
   L.push('证据档：B（原文符目直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function zhenfuGongText(ent, text) {
+  const t = String(text || '');
+  const r = zhenfuGongOf(t);
+  const L = [];
+  L.push('【镇宅符供养日】依《太上秘法镇宅灵符》每月圣降日与忌食名录，逐项照录。');
+  if (r) L.push(`条目：${r.日 || r.忌食}`);
+  else {
+    L.push('圣降日：' + SHENGJIANG.join('、'));
+    L.push('忌食：' + JISHI.join('、'));
+    L.push('可带日期或食物查询（例：镇宅供养 七月初七）。');
+  }
+  L.push('口径：只作条文索引，不作现实用途。');
+  L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }

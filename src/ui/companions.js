@@ -50,6 +50,19 @@ function ritualSvg(desc) {
   return svg('0 0 360 360', `坛场：${desc.glyph}`, inner);
 }
 
+function zhenfuGridSvg(desc) {
+  let inner = `<rect x="12" y="12" width="416" height="336" fill="none" stroke="currentColor" stroke-width="1" opacity=".4"/>`;
+  for (let i = 0; i < 72; i++) {
+    const c = i % 9, r = Math.floor(i / 9);
+    const x = 22 + c * 45, y = 26 + r * 41;
+    inner += `<rect x="${x}" y="${y}" width="36" height="32" fill="none" stroke="currentColor" stroke-width="1"/>`;
+    inner += `<path d="M${x + 6} ${y + 6} Q${x + 18} ${y + 2} ${x + 30} ${y + 8} M${x + 9} ${y + 13} Q${x + 18} ${y + 9} ${x + 28} ${y + 15} M${x + 18} ${y + 4} L${x + 18} ${y + 27} M${x + 12} ${y + 22} Q${x + 18} ${y + 28} ${x + 25} ${y + 20}" fill="none" stroke="currentColor" stroke-width="1"/>`;
+    inner += txt(x + 32, y + 30, String(i + 1), 5, 'end', 'opacity=".6"');
+  }
+  inner += txt(220, 348, '太上秘法镇宅灵符 · 七十二道', 10, 'middle', 'opacity=".7"');
+  return svg('0 0 440 360', `镇宅灵符七十二道：${desc.glyph}`, inner);
+}
+
 function hexagramSvg(desc) {
   let inner = '';
   let idx = 0;
@@ -216,7 +229,7 @@ const DRAW = {
 /** 生成某部底本的配套图示 HTML（纯代码 SVG） */
 export function companionHtml(book, desc) {
   const d = desc || { kind: 'scroll', label: '文献书影', glyph: book && book.title, note: '按书名与著录以代码绘文献书影。' };
-  const draw = DRAW[d.kind] || scrollSvg;
+  const draw = book && book.id === 'b260' ? zhenfuGridSvg : (DRAW[d.kind] || scrollSvg);
   return `<section class="sec book-comp" id="book-comp">
     <h2 class="sec-h">配套图示 · 《${esc((book && book.title) || '文献')}》${esc(d.label || '文献书影')}</h2>
     <div class="comp-wrap">${draw(d)}</div>
