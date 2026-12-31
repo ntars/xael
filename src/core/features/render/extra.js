@@ -56,6 +56,7 @@ import { gouguOf, GOUGU_EXAMPLES } from '../../zhoubi/index.js';
 import { rigaoOf } from '../../rigao/index.js';
 import { WU_YAO as ZHAI_WU_YAO, wuyaoOf as zhaiWuyaoOf } from '../../zhaifa-wuyao/index.js';
 import { YING, yingOf } from '../../moleying/index.js';
+import { SANQI, sanqiOf } from '../../sanqi/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1035,5 +1036,23 @@ export function moleyingText(ent, text) {
   }
   L.push('口径：只作文本索引，不作医疗或现实吉凶建议。');
   L.push('证据档：B（原文口诀直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function sanqiText(ent, text) {
+  const d = D(ent);
+  let stems = '';
+  if (d) {
+    const chart = fourPillarsChart({ y: d.year, m: d.month, d: d.day, h: ent && ent.time ? ent.time.hour : 0, minute: ent && ent.time ? ent.time.minute || 0 : 0 });
+    stems = [chart.pillars.年.干支, chart.pillars.月.干支, chart.pillars.日.干支, chart.pillars.时.干支].map((g) => g[0]).join('');
+  }
+  const r = stems ? sanqiOf(stems) : null;
+  const L = [];
+  L.push('【三命通会三奇】依《三命通会·论三奇》天上三奇甲戊庚、地下三奇乙丙丁、人中三奇壬癸辛。');
+  if (r) L.push(`四柱天干：${r.天干}｜三奇：${r.类}${r.干 ? '（' + r.干 + '）' : ''}`);
+  else L.push('请输入有效历元。');
+  L.push('口径：原文重顺布，按四柱天干顺排检；逆序不计。只作条文索引。');
+  L.push('证据档：B（原文三奇诗句直列）。');
   return { text: L.join('\n') };
 }
