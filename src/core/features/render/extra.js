@@ -62,6 +62,7 @@ import { yuejiOf } from '../../yueji/index.js';
 import { baijiOf } from '../../baiji/index.js';
 import { SHENHAO, GUIKU, shenhaoOf } from '../../shenhao/index.js';
 import { RENSHEN_SHI, renshenShiOf } from '../../renshen-shi/index.js';
+import { TIANFAN, tianfanOf } from '../../tianfan/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1136,5 +1137,21 @@ export function renshenShiText(ent, text) {
   }
   L.push('口径：只作针灸避忌索引，不作医疗建议。');
   L.push('证据档：B（原文十二时表直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function tianfanText(ent, text) {
+  const d = D(ent);
+  if (!d) return { prompt: '请先填历元（公历日期），按农历月与时辰支查天翻地覆时。' };
+  const lu = solarToLunisolar(d.year, d.month, d.day);
+  const h = ent && ent.time ? ent.time.hour : 0;
+  const zhi = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'][Math.floor((h + 1) / 2) % 12];
+  const r = lu ? tianfanOf(lu.m, zhi) : null;
+  const L = [];
+  L.push('【玉匣天翻地覆时】依《玉匣記》十二月天翻地覆时，按月核对时辰。');
+  if (lu && r) L.push(`农历 ${lu.y} 年 ${lu.text}｜月支：${r.月}月｜时辰：${r.时支}时｜忌时：${r.时.join('、')}时｜命中：${r.命中 ? '是' : '否'}`);
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文十二月时辰表直列）。');
   return { text: L.join('\n') };
 }

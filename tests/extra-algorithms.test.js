@@ -58,8 +58,9 @@ import { yuejiOf, YUEJI, YANGGONG } from '../src/core/yueji/index.js';
 import { GAN_BAIJI, ZHI_BAIJI, baijiOf } from '../src/core/baiji/index.js';
 import { SHENHAO, GUIKU, shenhaoOf } from '../src/core/shenhao/index.js';
 import { RENSHEN_SHI, renshenShiOf } from '../src/core/renshen-shi/index.js';
+import { TIANFAN, tianfanOf } from '../src/core/tianfan/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText } from '../src/core/features/render/extra.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -421,6 +422,12 @@ eq(Object.keys(RENSHEN_SHI).length, 12, '十二时人神');
 eq(renshenShiOf('子').部位, '踝', '子时踝');
 eq(renshenShiOf('午').部位, '胸肋', '午时胸肋');
 
+/* 天翻地覆时 */
+eq(TIANFAN[1].join(''), '巳亥', '正月巳亥');
+eq(TIANFAN[5].join(''), '丑卯', '五月丑卯');
+eq(tianfanOf(5, '卯').命中, true, '五月卯时命中');
+eq(tianfanOf(5, '子').命中, false, '五月子时不中');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -482,6 +489,7 @@ ok((await yuejiText(ent, '玉匣月忌')).text.includes('杨公忌日'), '玉匣
 ok((await baijiText(ent, '彭祖百忌')).text.includes('不开仓'), '彭祖百忌出料');
 ok((await shenhaoText(ent, '神号鬼哭')).text.includes('神号日'), '神号鬼哭出料');
 ok((await renshenShiText(ent, '人神时 子')).text.includes('子时：人神在踝'), '人神时出料');
+ok((await tianfanText(ent, '天翻地覆时')).text.includes('忌时'), '天翻地覆时出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 
