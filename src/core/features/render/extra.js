@@ -70,6 +70,7 @@ import { ERSHISISHA, ershisishaOf } from '../../ershisisha/index.js';
 import { SHUN, NI } from '../../shunni/index.js';
 import { MIEMO, miemoOf } from '../../miemo/index.js';
 import { SHUIHEN, shuihenOf } from '../../shuihen/index.js';
+import { SHEN_RULES, yuguanShenOf } from '../../yuguan-shen/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1261,5 +1262,21 @@ export function shuihenText(ent, text) {
   L.push('小月：' + SHUIHEN.小月.join('、'));
   L.push('口径：忌造酒、合酱；只作条文索引。');
   L.push('证据档：B（原文水痕日表直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function yuguanShenText(ent, text) {
+  const t = String(text || '');
+  const r = yuguanShenOf(t);
+  const L = [];
+  L.push('【玉管照神相神】依《玉管照神局》相神四目，逐项照录。');
+  if (r) L.push(`${r.名}：${r.诀}`);
+  else {
+    for (const x of SHEN_RULES) L.push(`${x.名}：${x.诀}`);
+    L.push('可带条目查询（例：玉管相神 深浅）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文相神直列）。');
   return { text: L.join('\n') };
 }

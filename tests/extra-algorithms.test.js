@@ -66,8 +66,9 @@ import { ERSHISISHA, ershisishaOf } from '../src/core/ershisisha/index.js';
 import { SHUN, NI } from '../src/core/shunni/index.js';
 import { MIEMO, miemoOf } from '../src/core/miemo/index.js';
 import { SHUIHEN, shuihenOf } from '../src/core/shuihen/index.js';
+import { SHEN_RULES, yuguanShenOf } from '../src/core/yuguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText } from '../src/core/features/render/extra.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -472,6 +473,11 @@ eq(SHUIHEN.小月.length, 4, '小月四日');
 eq(shuihenOf('大月', 1).命中, true, '大月初一');
 eq(shuihenOf('小月', 26).命中, true, '小月二十六');
 
+/* 玉管相神 */
+eq(SHEN_RULES.length, 4, '相神四目');
+eq(yuguanShenOf('深浅').名, '深浅', '深浅');
+eq(yuguanShenOf('近远').诀.includes('近观'), true, '近远');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -541,6 +547,7 @@ ok((await ershisishaText(ent, '二十四砂 担伞')).text.includes('担伞'), '
 ok((await shunniText(ent, '四顺四逆')).text.includes('建宜行'), '四顺四逆出料');
 ok((await miemoText(ent, '灭没日 夏')).text.includes('亢'), '灭没日出料');
 ok((await shuihenText(ent, '水痕日')).text.includes('大月'), '水痕日出料');
+ok((await yuguanShenText(ent, '玉管相神 深浅')).text.includes('神深'), '玉管相神出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 
