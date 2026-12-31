@@ -36,7 +36,7 @@ ok(ready.every(([k]) => fileSet.has(k)), 'ready 键与 refs-texts 文件名逐�
 ok([...fileSet].every((f) => sources[f] && sources[f].状态 === 'ready'), '每部底本都有 ready 著录');
 
 const headers = {};
-let authorPlaceholder = 0, filenamePlaceholder = 0, quoteChecked = 0, quoteBad = 0, oldCatalog = 0;
+let authorPlaceholder = 0, filenamePlaceholder = 0, quoteChecked = 0, quoteBad = 0, oldCatalog = 0, authorAnonymous = 0;
 let versionPh = 0, gradePh = 0, urlBad = 0, metaPh = 0, newSchema = 0, oldSchema = 0;
 for (const [key, v] of ready) {
   const raw = readFileSync(join(SRC, key + '.md'), 'utf8');
@@ -52,6 +52,7 @@ for (const [key, v] of ready) {
   if (!v['朝代作者']) { fail += 1; console.error(`✗ 缺朝代作者字段：${key}`); }
   if (meta['朝代作者'] !== v['朝代作者']) { fail += 1; console.error(`✗ 朝代作者不一致：${key}`); }
   if (PLACEHOLDER.test(String(meta['朝代作者'] || ''))) authorPlaceholder++;
+  if (/^(不著撰人|不著编者)/.test(String(meta['朝代作者'] || ''))) authorAnonymous++;
   if (/待著录/.test(key)) filenamePlaceholder++;
   if (v['著录依据']) {
     eq(meta['著录依据'], v['著录依据'], `头部著录依据一致：${key}`);
@@ -78,11 +79,31 @@ eq(versionPh, 0, '版本/底本零占位');
 eq(gradePh, 0, '校勘等级零占位');
 eq(urlBad, 0, '来源 URL 全部为链接或如实待核实');
 eq(metaPh, 0, '获取日期 / 公版依据 / 查证状态零占位');
-eq(authorPlaceholder, 173, '朝代作者仍待著录 173 部（只许降不许升）');
+eq(authorPlaceholder, 12, '朝代作者仍待著录 12 部（只许降不许升）');
 eq(filenamePlaceholder, 465, '文件名带「待著录」仍 465 部（阅读器按文件名向 GitHub 取件，改名须与远端同步）');
-eq(quoteChecked, 286, '底本内证著录依据 286 条');
+eq(quoteChecked, 447, '底本内证著录依据 447 条');
 eq(quoteBad, 0, '著录依据逐字回查 0 条不符');
 eq(oldCatalog, 6, '旧目沿用 6 条（如实标注待核）');
+eq(authorAnonymous, 123, '不著撰人/不著编者 123 部（道藏本无署名 102 + 其他无署名/旧题 21）');
+const leftTitles = ready.filter(([, v]) => PLACEHOLDER.test(String(v['朝代作者'] || ''))).map(([k]) => (k.match(/《([^》]+)》/) || [])[1]);
+eq(leftTitles.sort().join('、'), ['葬书','东坡易传','事林广记别集','事林广记前集','事林广记后集','六壬存验','六壬寻源','壬占汇选','奇门法窍','吕祖年谱海山奇遇','铜符铁卷','周易集解'].sort().join('、'), '仍待著录 12 部名单固定（底本节录无署名且旧目无作者）');
+
+// 归属 / 用途去占位（第三辑附）
+const withClass = ready.filter(([, v]) => '归属' in v);
+eq(withClass.length, 489, '新式著录 489 部有归属字段');
+eq(withClass.filter(([, v]) => v['归属'] === '待定').length, 22, '归属待定 22 部（均写原因说明）');
+eq(withClass.filter(([, v]) => v['归属'] === '待定' && v['归属说明']).length, 22, '归属待定 22 部均写归属说明');
+eq(ready.filter(([, v]) => String(v['用途'] || '').includes('待归支')).length, 0, '用途待归支 0 部');
+eq(ready.filter(([, v]) => v['归属依据']).length, 67, '归属依据 67 条');
+let classBad = 0;
+for (const [key, v] of ready) {
+  if (!v['归属依据']) continue;
+  const raw = readFileSync(join(SRC, key + '.md'), 'utf8');
+  const i = raw.indexOf('\n---');
+  const body = i < 0 ? raw : raw.slice(raw.indexOf('\n', i + 1) + 1);
+  if (!norm(body).includes(norm(v['归属依据']))) classBad++;
+}
+eq(classBad, 0, '归属依据逐字回查 0 条不符');
 
 // 待核实池逐条核实（第二辑）
 const resolved = pending.filter(([, v]) => v.状态 === '已入藏');

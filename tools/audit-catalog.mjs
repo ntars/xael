@@ -23,8 +23,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'refs-texts');
 const PLACEHOLDER = /待定|待核实|待著录/;
-// 去占位只许降不许升：本次对账后「朝代作者」仍待著录的部数上限（2026-12-31 第一辑）
-const AUTHOR_PLACEHOLDER_MAX = 173;
+// 去占位只许降不许升：第三辑收敛后「朝代作者」仍待著录的部数上限（2026-12-31）
+const AUTHOR_PLACEHOLDER_MAX = 12;
 // 待核实池逐条核实后仍保留「待核实」的条目上限（2026-12-31 第二辑）
 const PENDING_UNVERIFIED_MAX = 1;
 
@@ -45,10 +45,11 @@ const pending = entries.filter(([, v]) => v.状态 !== 'ready');
 
 const st = {
   ready: ready.length, files: files.length,
-  authorQuote: 0, authorOld: 0, authorPlaceholder: 0,
+  authorQuote: 0, authorOld: 0, authorPlaceholder: 0, authorAnonymous: 0,
   evidenceChecked: 0, evidenceBad: 0,
   newSchema: 0, oldSchema: 0,
   versionPlaceholder: 0, gradePlaceholder: 0, urlBad: 0, metaPlaceholder: 0,
+  classAssigned: 0, classPending: 0, classBasis: 0, classBasisBad: 0, purposePending: 0,
   resolved: 0, resolvedPartial: 0, outsideC: 0, pendingLeft: 0,
   pendingEvidence: 0, pendingEvidenceBad: 0,
 };
@@ -73,6 +74,7 @@ for (const [key, v] of ready) {
   if (!v['朝代作者']) fail(`ready 缺「朝代作者」字段：${key}`);
   else if (meta['朝代作者'] !== v['朝代作者']) fail(`朝代作者不一致：${key}｜SOURCES=${v['朝代作者']}｜头部=${meta['朝代作者']}`);
   if (meta['朝代作者'] && PLACEHOLDER.test(meta['朝代作者'])) st.authorPlaceholder++;
+  if (/^(不著撰人|不著编者)/.test(String(meta['朝代作者'] || ''))) st.authorAnonymous++;
 
   // ③ 著录依据逐字回查
   const ev = v['著录依据'] || meta['著录依据'];
@@ -97,6 +99,21 @@ for (const [key, v] of ready) {
   } else {
     st.oldSchema++;
     if (!v['底本来源']) fail(`旧式著录缺底本来源：${key}`);
+  }
+  // ⑥ 归属 / 用途
+  if (String(v['用途'] || '').includes('待归支')) { st.purposePending++; fail(`用途仍待归支：${key}`); }
+  if ('归属' in v) {
+    if (v['归属'] === '待定') {
+      st.classPending++;
+      if (!v['归属说明']) fail(`归属待定缺原因说明：${key}`);
+      if (!v['归属依据']) fail(`归属待定缺归属依据：${key}`);
+    } else {
+      st.classAssigned++;
+    }
+    if (v['归属依据']) {
+      st.classBasis++;
+      if (!norm(body).includes(norm(v['归属依据']))) { st.classBasisBad++; fail(`归属依据在底本正文查不到：${key}｜${v['归属依据']}`); }
+    }
   }
 }
 
@@ -143,10 +160,11 @@ if (st.pendingLeft > PENDING_UNVERIFIED_MAX) {
 }
 
 console.log(`底本著录对账 —— ready ${st.ready} 部 / refs-texts ${st.files} 部`
-  + `｜朝代作者：底本内证 ${st.authorQuote}、旧目沿用 ${st.authorOld}、仍待著录 ${st.authorPlaceholder}`
+  + `｜朝代作者：底本内证 ${st.authorQuote}、旧目沿用 ${st.authorOld}、不著撰人/编者 ${st.authorAnonymous}、仍待著录 ${st.authorPlaceholder}`
   + `｜著录依据逐字回查 ${st.evidenceChecked} 条（不符 ${st.evidenceBad}）`
   + `｜新式著录 ${st.newSchema} 部：版本占位 ${st.versionPlaceholder}、校勘占位 ${st.gradePlaceholder}、URL 异常 ${st.urlBad}、日期/公版/查证占位 ${st.metaPlaceholder}`
   + `｜旧式著录 ${st.oldSchema} 部`
+  + `｜归属：已定 ${st.classAssigned}、待定 ${st.classPending}（均写依据/说明，依据回查 ${st.classBasis} 条不符 ${st.classBasisBad}）、用途待归支 ${st.purposePending}`
   + `｜待核实池：已入藏 ${st.resolved}、部分入藏 ${st.resolvedPartial}、库外 C 档 ${st.outsideC}、仍待核实 ${st.pendingLeft}`
   + `（已入藏著录依据回查 ${st.pendingEvidence} 条，不符 ${st.pendingEvidenceBad}）`);
 if (bad.length) {
