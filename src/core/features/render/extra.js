@@ -92,6 +92,7 @@ import { TAIJI, taijiOf } from '../../taiji/index.js';
 import { JINYU, jinyuOf } from '../../jinyu/index.js';
 import { TAOHUA, HONGYAN, taohuaOf, hongyanOf } from '../../taohua/index.js';
 import { GUCHEN, guchenOf } from '../../guchen/index.js';
+import { JIESHA, jieshaOf } from '../../jiesha/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1665,6 +1666,23 @@ export function guchenText(ent, text) {
   else {
     for (const [k, v] of Object.entries(GUCHEN)) L.push(`${k}：孤辰${v.孤辰}、寡宿${v.寡宿}`);
     L.push('可带年支查询（例：孤辰寡宿 子）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function jieshaText(ent, text) {
+  const t = String(text || '');
+  const zhi = ['申', '子', '辰', '寅', '午', '戌', '巳', '酉', '丑', '亥', '卯', '未'].find((x) => t.includes(x)) || null;
+  const r = zhi ? jieshaOf(zhi) : null;
+  const L = [];
+  L.push('【三命劫煞亡神】依《三命通会》三合组劫煞、亡神。');
+  if (r) L.push(`${r.支}（${r.组}）：劫煞 ${r.劫煞}；亡神 ${r.亡神}`);
+  else {
+    for (const [k, v] of Object.entries(JIESHA)) L.push(`${k}：劫煞${v.劫煞}、亡神${v.亡神}`);
+    L.push('可带三合支查询（例：劫煞亡神 申）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
