@@ -116,6 +116,7 @@ import { ZAOZAO, MONTH_ZHI, zaozaoOf } from '../src/core/zaozao/index.js';
 import { PINGJI, pingjiOf } from '../src/core/pingji/index.js';
 import { SHANGLIANG, shangliangOf } from '../src/core/shangliang/index.js';
 import { QIGONG, qigongOf } from '../src/core/qigong/index.js';
+import { CHUFANG, chufangOf } from '../src/core/chufang/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -779,6 +780,11 @@ eq(shangliangOf('甲辰').吉日, false, '甲辰非上梁');
 eq(QIGONG.length, 23, '起工架马二十三日');
 eq(qigongOf('己巳').吉日, true, '己巳起工');
 eq(qigongOf('甲子').吉日, false, '甲子非起工');
+
+/* 修作厨房 */
+eq(CHUFANG.length, 12, '修作厨房十二日');
+eq(chufangOf('丙寅').吉日, true, '丙寅修作厨房');
+eq(chufangOf('甲子').吉日, false, '甲子非修作厨房');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
