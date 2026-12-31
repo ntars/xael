@@ -38,7 +38,8 @@ import { DAOZHANG, daozhangOf } from '../src/core/daozhang/index.js';
 import { SIJING, sijingOf } from '../src/core/sijing/index.js';
 import { SHUI_XIANG, xiangOfShui } from '../src/core/rudiyan/index.js';
 import { JI_GE, XIONG_GE, geOf } from '../src/core/xingxin/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText } from '../src/core/features/render/extra.js';
+import { WULONG, wulongOf } from '../src/core/wulong/index.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -281,6 +282,11 @@ eq(XIONG_GE.length, 10, '十凶格');
 eq(geOf('降伏').类, '十吉格', '降伏属吉');
 eq(geOf('推车').类, '十凶格', '推车属凶');
 
+/* 入地眼五龙 */
+eq(Object.keys(WULONG).length, 5, '五龙');
+eq(wulongOf('亥').左, '乾', '亥龙左乾');
+eq(wulongOf('卯').右, '乙', '卯龙右乙');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -321,6 +327,7 @@ ok((await daozhangText(ent, '倒杖十二法 顺杖')).text.includes('顺杖'), 
 ok((await sijingText(ent, '青囊序 子山')).text.includes('金'), '四经五行出料');
 ok((await rudiyanText(ent, '入地眼 坤水')).text.includes('乾'), '入地眼出料');
 ok((await xingxinText(ent, '十吉格')).text.includes('排衙'), '醒心录出料');
+ok((await wulongText(ent, '入地眼五龙 亥')).text.includes('左兼：乾'), '五龙出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 

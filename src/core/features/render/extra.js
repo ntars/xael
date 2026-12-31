@@ -44,6 +44,7 @@ import { DAOZHANG, daozhangOf } from '../../daozhang/index.js';
 import { SIJING, sijingOf } from '../../sijing/index.js';
 import { SHUI_XIANG, xiangOfShui } from '../../rudiyan/index.js';
 import { JI_GE, XIONG_GE, geOf } from '../../xingxin/index.js';
+import { WULONG, wulongOf } from '../../wulong/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -759,5 +760,22 @@ export function xingxinText(ent, text) {
   }
   L.push('口径：只作峦头格名索引，不作现实吉凶建议。');
   L.push('证据档：B（原文十格名目直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function wulongText(ent, text) {
+  const t = String(text || '');
+  const long = ['亥', '辛', '午', '巽', '卯'].find((x) => t.includes(x));
+  const r = long ? wulongOf(long) : null;
+  const L = [];
+  L.push('【入地眼五龙难下】依《入地眼全书》二十四龙中五龙难下，列左右兼位。');
+  if (r) L.push(`龙位：${r.龙}｜左兼：${r.左}｜右兼：${r.右}`);
+  else {
+    for (const [k, v] of Object.entries(WULONG)) L.push(`${k}龙：左${v.左}右${v.右}`);
+    L.push('可带龙位查询（例：入地眼五龙 亥）。');
+  }
+  L.push('口径：只作龙位条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文五龙左右直列）。');
   return { text: L.join('\n') };
 }
