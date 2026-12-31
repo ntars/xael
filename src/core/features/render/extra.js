@@ -88,6 +88,7 @@ import { SANDE, sandeOf } from '../../sande/index.js';
 import { LUOWANG, luowangOf } from '../../luowang/index.js';
 import { JIAOZHAI, jiaozhaiOf } from '../../jiaozhai/index.js';
 import { WENCHANG, wenchangOf } from '../../wenchang/index.js';
+import { TAIJI, taijiOf } from '../../taiji/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1594,5 +1595,22 @@ export function wenchangText(ent, text) {
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文诗诀直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function taijiText(ent, text) {
+  const t = String(text || '');
+  const gan = '甲乙丙丁戊己庚辛壬癸'.split('').find((x) => t.includes(x)) || null;
+  const r = gan ? taijiOf(gan) : null;
+  const L = [];
+  L.push('【三命太极贵人】依《三命通会》太极贵，日干查二支（戊己四库）。');
+  if (r) L.push(`${r.干}：${r.贵人.join('、')}`);
+  else {
+    for (const [k, v] of Object.entries(TAIJI)) L.push(`${k}：${v.join('、')}`);
+    L.push('可带天干查询（例：太极贵人 甲）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }
