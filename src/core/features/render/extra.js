@@ -93,6 +93,7 @@ import { JINYU, jinyuOf } from '../../jinyu/index.js';
 import { TAOHUA, HONGYAN, taohuaOf, hongyanOf } from '../../taohua/index.js';
 import { GUCHEN, guchenOf } from '../../guchen/index.js';
 import { JIESHA, jieshaOf } from '../../jiesha/index.js';
+import { XIANG_CI, xiangciOf } from '../../xiangci/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1685,6 +1686,22 @@ export function jieshaText(ent, text) {
     L.push('可带三合支查询（例：劫煞亡神 申）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function xiangciText(ent, text) {
+  const t = String(text || '');
+  const r = xiangciOf(t);
+  const L = [];
+  L.push('【神相全编相法次序】依《神相全编》相法次第，逐项照录。');
+  if (r) L.push(`条目：${r}`);
+  else {
+    L.push(XIANG_CI.map((x, i) => `${i + 1}. ${x}`).join('\n'));
+    L.push('可带条目查询（例：相法次序 先观骨格）。');
+  }
+  L.push('口径：只作文本索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }
