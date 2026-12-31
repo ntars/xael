@@ -9,7 +9,8 @@ import { BAGONG, bagongOf, palaceOf } from '../src/core/jingfang-bagong/index.js
 import { linesOf, guashenOf, guashenOfGua } from '../src/core/huozhulin/index.js';
 import { bingjianHe } from '../src/core/bingjian/index.js';
 import { YANQIN_28, YANQIN_36, yanqinOfXiu } from '../src/core/yanqin/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText } from '../src/core/features/render/extra.js';
+import { SHAN_XIANG, shanxiangOf } from '../src/core/ershisishan/index.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -76,6 +77,11 @@ eq(yanqinOfXiu('角').名, '角木蛟', '角木蛟');
 eq(YANQIN_36.子.join(''), '鼠蝠燕', '子支三禽');
 eq(Object.keys(YANQIN_36).length, 12, '十二支三十六禽');
 
+/* 二十四山兼向 */
+eq(Object.keys(SHAN_XIANG).length, 48, '四十八山向');
+eq(shanxiangOf('壬', '子').startsWith('主子孙富贵'), true, '壬山兼子断语');
+eq(shanxiangOf('子山兼癸') !== null, true, '支持「子山兼癸」写法');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -86,6 +92,7 @@ ok((await jingfangText(ent, '姤')).text.includes('乾宫'), '京房出料');
 ok((await huozhulinText(ent, '姤')).text.includes('卦身：午'), '火珠林出料');
 ok((await bingjianText(ent, '金 火')).text.includes('其贵非常'), '冰鉴出料');
 ok((await yanqinText(ent, '角')).text.includes('角木蛟'), '演禽出料');
+ok((await shanxiangText(ent, '壬山兼子')).text.includes('主子孙富贵'), '二十四山出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 

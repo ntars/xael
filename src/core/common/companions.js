@@ -29,12 +29,41 @@ export function shortGlyph(title, n = 6) {
   return Array.from(t).slice(0, n).join('') || String(title || '').slice(0, n);
 }
 
+/* 各类底本的“书内用语”词表：从正文中捡出现过的实词，供图示旁注，不改原文。 */
+const TERM_LISTS = {
+  talisman: ['符', '箓', '籙', '神咒', '真言', '法印', '敕令', '五岳', '镇宅', '护身', '佩带', '吞服'],
+  ritual: ['天尊', '帝君', '星君', '真君', '元君', '神王', '菩萨', '祖师', '真人', '灯仪', '宝忏', '斋醮', '行道', '转经', '拔度', '炼度'],
+  hexagram: ['乾', '坤', '屯', '蒙', '需', '讼', '师', '比', '小畜', '履', '泰', '否', '同人', '大有', '谦', '豫', '随', '蛊', '临', '观', '噬嗑', '贲', '剥', '复', '无妄', '大畜', '颐', '大过', '坎', '离', '咸', '恒', '遁', '大壮', '晋', '明夷', '家人', '睽', '蹇', '解', '损', '益', '夬', '姤', '萃', '升', '困', '井', '革', '鼎', '震', '艮', '渐', '归妹', '丰', '旅', '巽', '兑', '涣', '节', '中孚', '小过', '既济', '未济', '卦', '爻'],
+  star: ['角', '亢', '氐', '房', '心', '尾', '箕', '斗', '牛', '女', '虚', '危', '室', '壁', '奎', '娄', '胃', '昴', '毕', '觜', '参', '井', '鬼', '柳', '星', '张', '翼', '轸', '岁星', '荧惑', '填星', '太白', '辰星', '七政', '四余'],
+  compass: ['二十四山', '罗经', '八卦', '九宫', '乾', '坤', '艮', '巽', '甲', '乙', '丙', '丁', '庚', '辛', '壬', '癸', '子', '午', '卯', '酉', '宅', '墓', '龙', '水', '砂', '向'],
+  face: ['三停', '五官', '五岳', '天庭', '地阁', '印堂', '山根', '颧骨', '人中', '眉', '眼', '耳', '鼻', '口', '骨', '气色', '神'],
+  palm: ['掌', '纹', '手', '八卦', '乾', '坎', '艮', '震', '巽', '离', '坤', '兑', '纹路', '掌纹', '指'],
+  pillars: ['十神', '正官', '七杀', '正印', '偏印', '正财', '偏财', '食神', '伤官', '比肩', '劫财', '大运', '流年', '月令', '格局', '用神', '调候', '五行', '纳音', '神煞'],
+  'nine-palace': ['休门', '生门', '伤门', '杜门', '景门', '死门', '惊门', '开门', '值符', '值使', '九星', '八神', '三奇', '六仪', '天盘', '地盘', '九宫'],
+  calendar: ['二十四节气', '节气', '朔', '望', '闰月', '干支', '甲子', '冬至', '夏至', '春分', '秋分', '历法'],
+  alchemy: ['铅', '汞', '龙', '虎', '炉', '鼎', '周天', '火候', '药物', '金丹', '还丹', '黄芽', '沐浴', '抽添'],
+  scripture: ['天尊', '真人', '大道', '经', '咒', '奉', '敕', '玉清', '上清', '灵宝', '无上', '元始'],
+  scroll: ['卷', '篇', '目录', '序', '论', '说', '记', '传', '集', '注', '疏', '解', '录', '书目'],
+};
+
+function pickTerms(kind, body, title) {
+  const s = String(body || '');
+  const list = TERM_LISTS[kind] || [];
+  const hits = list.filter((t) => s.includes(t));
+  // 优先正文中确实出现的词；不足时用标题补齐（最多 8 个）
+  const out = [];
+  for (const t of hits) { if (!out.includes(t)) out.push(t); if (out.length >= 8) break; }
+  if (!out.length) for (const ch of Array.from(String(title || '').replace(/[《》]/g, ''))) { if (!out.includes(ch)) out.push(ch); if (out.length >= 8) break; }
+  return out;
+}
+
 /**
  * 底本 → 配套图示描述。
  * @param {{id:string,title:string,meta?:object}} b
- * @returns {{kind:string,label:string,glyph:string,note:string}}
+ * @param {string} [body] 底本正文（构建期传入；只用于抽取书内用语，不改写）
+ * @returns {{kind:string,label:string,glyph:string,note:string,terms:string[]}}
  */
-export function companionOf(b) {
+export function companionOf(b, body = '') {
   const title = String(b && b.title || '');
   let kind = 'scroll';
   if (/阴符经/.test(title)) kind = 'scripture';
@@ -68,6 +97,7 @@ export function companionOf(b) {
     label: labels[kind] || labels.scroll,
     glyph: shortGlyph(title, kind === 'talisman' ? 4 : 6),
     note: notes[kind] || notes.scroll,
+    terms: pickTerms(kind, body, title),
   };
 }
 

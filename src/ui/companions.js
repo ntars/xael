@@ -220,6 +220,7 @@ export function companionHtml(book, desc) {
     <h2 class="sec-h">配套图示 · ${esc(d.label || '文献书影')}</h2>
     <div class="comp-wrap">${draw(d)}</div>
     <p class="hint">${esc(d.note || '')}（图示由 SVG 代码实时绘制，不含图片。）</p>
+    ${Array.isArray(d.terms) && d.terms.length ? `<p class="hint comp-terms">书内用语：${esc(d.terms.join(' · '))}</p>` : ''}
   </section>`;
 }
 

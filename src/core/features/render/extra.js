@@ -13,6 +13,7 @@ import { BAGONG, bagongOf, palaceOf } from '../../jingfang-bagong/index.js';
 import { guashenOfGua } from '../../huozhulin/index.js';
 import { HE_RULES, bingjianHe, wxOf } from '../../bingjian/index.js';
 import { YANQIN_28, YANQIN_36, yanqinOfXiu, yanqinOfDay } from '../../yanqin/index.js';
+import { SHAN_ORDER, shanxiangOf } from '../../ershisishan/index.js';
 
 const D = (ent) => (ent && ent.date && ent.date.year ? ent.date : null);
 const dayGzOf = (d) => daySexagenary(d.year, d.month, d.day);
@@ -191,5 +192,31 @@ export function yanqinText(ent, text) {
   L.push('二十八宿禽名：' + YANQIN_28.map((x) => x.名).join('、'));
   L.push('口径：二十八宿禽名与明暗依原书夹注（尾火虎、箕水豹为暗禽，昴日鸡为明禽）；日支三禽依三十六禽歌。');
   L.push('证据档：B（禽名与三十六禽歌原文直列；逐日值宿沿用黄历通例）。');
+  return { text: L.join('\n') };
+}
+
+
+export function shanxiangText(ent, text) {
+  const t = String(text || '');
+  let a = null, b = null;
+  for (const x of SHAN_ORDER) {
+    if (t.includes(x + '山兼')) {
+      const rest = t.slice(t.indexOf(x + '山兼') + 3);
+      for (const y of SHAN_ORDER) if (rest.startsWith(y)) { a = x; b = y; break; }
+    }
+  }
+  if (!a) {
+    const m = t.match(/([壬子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥])山?兼([壬子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥])/);
+    if (m) { a = m[1]; b = m[2]; }
+  }
+  if (!a) return { prompt: '请给山向（例：壬山兼子 / 子山兼癸）；本项按《二十四山八卦罗经图》查四十八向断语。' };
+  const verdict = shanxiangOf(a, b);
+  if (!verdict) return { prompt: `原书未收「${a}山兼${b}」这一向。` };
+  const L = [];
+  L.push('【二十四山兼向】依《二十四山八卦罗经图》四十八向条文，逐向照录，不改字。');
+  L.push(`山向：${a}山兼${b}`);
+  L.push(`断语：${verdict}`);
+  L.push('口径：只作原书条文索引，不作现实吉凶建议；同书异本或未收之向不补造。');
+  L.push('证据档：B（原书逐条列向与断语；底本为节录，已收四十八向）。');
   return { text: L.join('\n') };
 }

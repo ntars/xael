@@ -214,7 +214,7 @@ writeFileSync(join(OUT, 'graph.json'), JSON.stringify({ generated: new Date().to
 writeFileSync(join(OUT, 'reverse.json'), JSON.stringify(reverse, null, 2));
 writeFileSync(join(OUT, 'evidence.json'), JSON.stringify(evRows, null, 2));
 /* 每部底本的配套图示描述（UI 读取后以代码绘制，不存图片） */
-const companionsOut = Object.fromEntries(books.map((b) => [b.id, companionOf(b)]));
+const companionsOut = Object.fromEntries(books.map((b) => [b.id, companionOf(b, b.body)]));
 writeFileSync(join(OUT, 'companions.json'), JSON.stringify(companionsOut, null, 2));
 for (const [src, name] of LAZY_DATA) {
   const from = join(ROOT, 'src', src);
