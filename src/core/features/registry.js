@@ -130,7 +130,7 @@ export const FEATURES = [
     key: 'six-ren', name: '大六壬', shortName: '排六壬', handler: 'six-ren', needsBirth: true,
     triggers: ['排大六壬', '大六壬', '排六壬', '六壬'],
     note: '月将加占时布天地盘、日干寄宫起四课，按贼克、比用、涉害、遥克、昴星、别责、八专、伏吟、返吟九门发用；另按课经判三光、轩盖、铸印、斩关、闭口等 18 杂课，并按十二将释列天将喜畏',
-    source: '《六壬大全·卷一起例/观月经》《六壬大全·课经集》（卷七至卷十，一至四）；《大六壬指南·大六壬心印赋》',
+    source: '《六壬大全·卷一起例/观月经》《六壬大全·课经集》（卷七至卷十，一至四）；《大六壬指南·大六壬心印赋》；《六壬兵占·十干寄宫歌/卦体》《六壬括囊赋略疏》',
   },
   {
     key: 'six-ren-bifa', name: '毕法赋', shortName: '解毕法', handler: 'six-ren-bifa', needsBirth: true,
@@ -394,7 +394,7 @@ export const FEATURES = [
     key: 'liuren-changsheng', name: '六壬长生起例', shortName: '查长生', handler: 'liuren-changsheng',
     triggers: ['六壬长生', '长生起例', '十干长生', '五生四长生'],
     note: '《六壬寻源》十干长生（阳顺阴逆）与五行四长生，临官取十干禄位',
-    source: '《六壬寻源》「甲木长生在亥，自亥顺行至寅乃临官也；乙木长生在午，自午逆行，至卯亦临官也」「甲乙寅卯木长生在亥，丙丁巳午火长生在寅……」',
+    source: '《六壬寻源》「甲木长生在亥，自亥顺行至寅乃临官也；乙木长生在午，自午逆行，至卯亦临官也」「甲乙寅卯木长生在亥，丙丁巳午火长生在寅……」；《六壬拃河棹·长生图》',
   },
   {
     key: 'zhaijing', name: '宅经五虚五实', shortName: '查宅经虚实', handler: 'zhaijing',
@@ -682,7 +682,7 @@ export const FEATURES = [
     key: 'tianyi', name: '三命通会天乙贵人', shortName: '查天乙贵人', handler: 'tianyi',
     triggers: ['天乙贵人', '天乙', '甲戊庚牛羊'],
     note: '《三命通会》天乙贵人诗：甲戊庚丑未、乙己子申、丙丁亥酉、壬癸卯巳、六辛午寅',
-    source: '《三命通会》「甲戊庚牛羊，乙己鼠猴乡，丙丁猪鸡位，壬癸兔蛇藏，六辛逢马虎」；《李虚中命书》',
+    source: '《三命通会》「甲戊庚牛羊，乙己鼠猴乡，丙丁猪鸡位，壬癸兔蛇藏，六辛逢马虎」；《李虚中命书》；《六壬兵占·贵人歌》',
   },
   {
     key: 'tianshe', name: '玉匣天赦母仓', shortName: '查天赦母仓', handler: 'tianshe',
