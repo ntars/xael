@@ -34,6 +34,7 @@ import { GAN_CHANGSHENG, WUXING_CHANGSHENG, changshengOf } from '../../liuren-ch
 import { WUXU, WUSHI, zhaijingOf } from '../../zhaijing/index.js';
 import { RENSHEN_GAN, RENSHEN_ZHI, renshenOf } from '../../renshen/index.js';
 import { NAYIN_60, nayinOf } from '../../nayin/index.js';
+import { JU_BY_WATER, juOf } from '../../zhaifa/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -574,5 +575,21 @@ export function nayinText(ent, text) {
   L.push('三十纳音：' + Array.from({ length: 30 }, (_, i) => NAYIN_60[i]).join('、'));
   L.push('口径：底本异体字（白腊/砂中/金萡/桑拓）与通行写法并存；查干支取六十甲子序。');
   L.push('证据档：B（原文六十甲子纳音直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function zhaifaText(ent, text) {
+  const t = String(text || '');
+  const r = juOf(t);
+  const L = [];
+  L.push('【宅法举隅相局】依《宅法举隅》凭水立局，逐方列水与宅局对应。');
+  if (r) L.push(`水在${r.方} → ${r.局}`);
+  else {
+    for (const [k, v] of Object.entries(JU_BY_WATER)) L.push(`水在${k} → ${v}`);
+    L.push('可带水之方位查询（例：宅法举隅 南）。');
+  }
+  L.push('口径：只作宅法条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文逐方列局直证）。');
   return { text: L.join('\n') };
 }
