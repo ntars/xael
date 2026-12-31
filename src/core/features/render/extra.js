@@ -63,6 +63,7 @@ import { baijiOf } from '../../baiji/index.js';
 import { SHENHAO, GUIKU, shenhaoOf } from '../../shenhao/index.js';
 import { RENSHEN_SHI, renshenShiOf } from '../../renshen-shi/index.js';
 import { TIANFAN, tianfanOf } from '../../tianfan/index.js';
+import { SI_LI, SI_JUE, siliOf } from '../../sili/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1153,5 +1154,19 @@ export function tianfanText(ent, text) {
   if (lu && r) L.push(`农历 ${lu.y} 年 ${lu.text}｜月支：${r.月}月｜时辰：${r.时支}时｜忌时：${r.时.join('、')}时｜命中：${r.命中 ? '是' : '否'}`);
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文十二月时辰表直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function siliText(ent, text) {
+  const d = D(ent);
+  if (!d) return { prompt: '请先填历元（公历日期），以节气前一日查四离四绝。' };
+  const r = siliOf(d.year, d.month, d.day);
+  const L = [];
+  L.push('【玉匣四离四绝】依《玉匣記》四离、四绝各节气前一日。');
+  L.push(`日期：${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}｜四离：${r.四离 || '否'}｜四绝：${r.四绝 || '否'}`);
+  L.push('四离：春分、秋分、夏至、冬至前一日；四绝：立春、立夏、立秋、立冬前一日。');
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文四离四绝直列）。');
   return { text: L.join('\n') };
 }

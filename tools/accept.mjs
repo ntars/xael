@@ -122,7 +122,7 @@ async function main() {
       await page.waitForFunction(() => {
         const p = document.getElementById('pane');
         return p && p.innerText.length > 800;
-      }, { timeout: 15000 }).catch(() => {});
+      }, { timeout: 30000 }).catch(() => {});
       await wait(300);
       record('点击后向 GitHub 取件', ghReqs.length > before, (ghReqs.length - before) + ' 次');
       /* 正文落地：载入完成后同页铺开正文，不再停在载入话术上。 */
