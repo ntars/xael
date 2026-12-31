@@ -129,6 +129,7 @@ import { ZAOQU, ZAOJIU_DAY, zaojiuOf } from '../../zaojiu/index.js';
 import { HEJIANG, hejiangOf } from '../../hejiang/index.js';
 import { MAIZHU, maizhuOf } from '../../maizhu/index.js';
 import { ZHUJUAN, zhujuanOf } from '../../zhujuan/index.js';
+import { JIQI, jiqiOf } from '../../jiqi/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2356,6 +2357,23 @@ export function zhujuanText(ent, text) {
     L.push('作猪圈吉日：' + ZHUJUAN.join('、'));
     L.push('修猪圈吉日：宜申、子、辰日。');
     L.push('可带日柱查询（例：作猪圈 甲子）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function jiqiText(ent, text) {
+  const t = String(text || '');
+  const gz = (t.match(/[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/) || [null])[0];
+  const r = gz ? jiqiOf(gz) : null;
+  const L = [];
+  L.push('【玉匣作鸡鹅鸭栖吉日】依《玉匣記》作鸡鹅鸭栖吉日二十日，逐项照录。');
+  if (r) L.push(`${r.日柱}：${r.吉日 ? '作鸡鹅鸭栖吉日' : '不在作鸡鹅鸭栖吉日表'}`);
+  else {
+    L.push('作鸡鹅鸭栖吉日：' + JIQI.join('、'));
+    L.push('可带日柱查询（例：作鸡鹅鸭栖 乙丑）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
