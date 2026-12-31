@@ -59,6 +59,7 @@ import { YING, yingOf } from '../../moleying/index.js';
 import { SANQI, sanqiOf } from '../../sanqi/index.js';
 import { YUEDE, yuedeOf } from '../../yuede/index.js';
 import { yuejiOf } from '../../yueji/index.js';
+import { baijiOf } from '../../baiji/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1087,5 +1088,19 @@ export function yuejiText(ent, text) {
   if (lu && r) L.push(`农历：${lu.y} 年 ${lu.text}｜月忌日：${r.月忌日 ? '是' : '否'}｜杨公忌日：${r.杨公忌日 ? '是' : '否'}`);
   L.push('口径：月忌日初五、十四、二十三；杨公忌日按月列日；只作条文索引。');
   L.push('证据档：B（原文月忌歌与杨公忌日表直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function baijiText(ent, text) {
+  const d = D(ent);
+  if (!d) return { prompt: '请先填历元（公历日期），以日干日支查彭祖百忌。' };
+  const gz = dayGzOf(d);
+  const r = baijiOf(gz[0], gz[1]);
+  const L = [];
+  L.push('【玉匣彭祖百忌】依《玉匣記》彭祖百忌十干、十二支日忌，逐项照录。');
+  L.push(`日柱：${gz}｜${gz[0]}日：${r.干忌 ? r.干忌.join('，') : '—'}｜${gz[1]}日：${r.支忌 ? r.支忌.join('，') : '—'}`);
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文十干十二支百忌直列）。');
   return { text: L.join('\n') };
 }
