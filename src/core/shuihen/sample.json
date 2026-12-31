@@ -1,0 +1,8 @@
+{
+  "id": "71-shuihen-001",
+  "name": "玉匣水痕日（大月小月水痕日）",
+  "input": { "calendar": "国历", "date": "2005-06-09", "hour": "子", "sex": "女", "monthSize": "大月", "day": 1 },
+  "expected": { "shuihen": { "月": "大月", "日": 1, "命中": true } },
+  "evidence": { "grade": "B", "quote": "水痕日：大月：初一、初七、十一、十七、二十三、三十；小月：初三、初七、十二、二十六", "source": "《玉匣記》" },
+  "note": "monthSize/day 为参数；基准日期仅作统一样例。"
+}

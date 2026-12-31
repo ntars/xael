@@ -69,6 +69,7 @@ import { SHI_WEN, yilongOf } from '../../yilong/index.js';
 import { ERSHISISHA, ershisishaOf } from '../../ershisisha/index.js';
 import { SHUN, NI } from '../../shunni/index.js';
 import { MIEMO, miemoOf } from '../../miemo/index.js';
+import { SHUIHEN, shuihenOf } from '../../shuihen/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1248,5 +1249,17 @@ export function miemoText(ent, text) {
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文四季灭没直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function shuihenText(ent, text) {
+  const t = String(text || '');
+  const L = [];
+  L.push('【玉匣水痕日】依《玉匣記》大月、小月水痕日，逐项照录。');
+  L.push('大月：' + SHUIHEN.大月.join('、'));
+  L.push('小月：' + SHUIHEN.小月.join('、'));
+  L.push('口径：忌造酒、合酱；只作条文索引。');
+  L.push('证据档：B（原文水痕日表直列）。');
   return { text: L.join('\n') };
 }
