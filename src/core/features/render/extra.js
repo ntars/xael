@@ -52,6 +52,7 @@ import { SANYUAN_FANG, tianyuanOf } from '../../tianyuan/index.js';
 import { SANCAI, QI_SE, sancaiOf } from '../../tieguandao/index.js';
 import { MOLES_GOOD, MOLES_BAD, MOLE_TYPES, gongduOf } from '../../gongdu/index.js';
 import { SHENGQI, shengqiOf } from '../../shengqi/index.js';
+import { gouguOf, GOUGU_EXAMPLES } from '../../zhoubi/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
 import { fourPillarsChart } from '../../four-pillars/chart.js';
@@ -951,5 +952,22 @@ export function yangzhaiText(ent, text) {
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文五要诀直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function zhoubiText(ent, text) {
+  const t = String(text || '');
+  const nums = (t.match(/\d+/g) || []).map(Number).filter((n) => n > 0);
+  const r = nums.length >= 2 ? gouguOf(nums[0], nums[1]) : null;
+  const L = [];
+  L.push('【周髀算经勾股】依《周髀算经》「句广三，股修四，径隅五」及句股各自乘并而开方除之术。');
+  if (r) L.push(`句 ${r.句}，股 ${r.股} → 弦 ${r.弦整 != null ? r.弦整 : r.弦.toFixed(4)}`);
+  else {
+    L.push('原文例：句三股四弦五；句六股八弦十。');
+    L.push('可给两数查询（例：周髀算经 6 8）。');
+  }
+  L.push('口径：句股各自乘，并而开方除之；只作算术演示。');
+  L.push('证据档：B（原文直列勾三股四弦五与开方之术）。');
   return { text: L.join('\n') };
 }
