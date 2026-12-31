@@ -69,9 +69,9 @@ const ent = { date: { year: 2024, month: 1, day: 1 }, time: { hour: 1 } };
   const fP = FEATURES.find((x) => x.key === 'mystic-gates-patterns');
   ok(fP && ['门宫迫制', '论宫门奇仪生克吉凶', '论门宫生克'].every((x) => fP.source.includes(`《奇门法窍·${x}》`)), '解奇门格局注册表出处含门宫迫制/论宫门奇仪生克吉凶/论门宫生克');
   const out = mysticGatesPatternsText(ent).text;
-  ok(out.includes('宫迫 GONG_PO 8/8') && out.includes('吉事不吉，凶事不凶') && out.includes('灾殃尤甚') && out.includes('门生宫/宫生门/比和（义/和）未收'), '解奇门格局出料带宫迫 8/8、吉凶判语与义/和未收说明');
+  ok(out.includes('宫迫 GONG_PO 8/8') && out.includes('吉事不吉，凶事不凶') && out.includes('灾殃尤甚') && out.includes('生克数组') && out.includes('不自动判吉凶'), '解奇门格局出料带宫迫 8/8、吉凶判语与义/和生克数组说明');
   const r = mysticGatesPatternsOf({ y: 2024, m: 1, d: 1, h: 1 });
-  ok(String(r.缺口 || '').includes('宫迫依') && String(r.缺口 || '').includes('义/和）未收') && !String(r.缺口 || '').includes('未收宫迫'), '缺口：已收宫迫并注明义/和未收（旧「未收宫迫」已改）');
+  ok(String(r.缺口 || '').includes('宫迫依') && String(r.缺口 || '').includes('生克') && String(r.缺口 || '').includes('未实现') && !String(r.缺口 || '').includes('义/和）未收'), '缺口：已收宫迫与义/和生克数组，注明旺相/天地盘/日时未实现（旧「义/和未收」已改）');
   ok(String(r.破格提示 || '').includes('宫迫'), '破格提示：已列宫迫');
 }
 
