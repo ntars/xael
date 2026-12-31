@@ -1,0 +1,8 @@
+{
+  "id": "114-liuzhuang-wuguanliufu-001",
+  "name": "柳庄五官六府（眉保寿官、天仓上二府等）",
+  "input": { "calendar": "国历", "date": "2005-06-09", "hour": "子", "sex": "女", "part": "眉" },
+  "expected": { "liuzhuangWuguanLiufu": { "类": "五官", "部": "眉", "名": "保寿官" } },
+  "evidence": { "grade": "B", "quote": "五官：眉为保寿官，眼为监察官，鼻为审判官，耳为采听官，口为出纳官；六府：天仓为上二府，颧骨为中二府，地库为下二府", "source": "《柳庄相法》" },
+  "note": "part 为部位参数；基准日期仅作统一样例。"
+}

@@ -108,6 +108,7 @@ import { PINJI, pinjiOf } from '../src/core/pinji/index.js';
 import { HEZHI, hezhiOf } from '../src/core/tieguandao-hezhi/index.js';
 import { NVXING, NVKU, nvxingkuOf } from '../src/core/nvxingku/index.js';
 import { LIUZHUANG_WUXING, liuzhuangWuxingOf } from '../src/core/liuzhuang-wuxing/index.js';
+import { WUGUAN_LZ, LIUFU_LZ, lzWuguanLiufuOf } from '../src/core/liuzhuang-wuguanliufu/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -731,6 +732,11 @@ eq(nvxingkuOf('二十四苦').条[0], '眉淡如无', '二十四苦首条');
 eq(LIUZHUANG_WUXING.左耳, '金', '左耳金');
 eq(liuzhuangWuxingOf('鼻').行, '土', '鼻土');
 eq(liuzhuangWuxingOf('口').行, '水', '口水');
+
+/* 柳庄五官六府 */
+eq(WUGUAN_LZ.眉, '保寿官', '眉保寿官');
+eq(LIUFU_LZ.天仓, '上二府', '天仓上二府');
+eq(lzWuguanLiufuOf('地库').名, '下二府', '地库下二府');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
