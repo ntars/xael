@@ -75,6 +75,7 @@ import { JIANCHU, jianchuBaijiOf } from '../../jianchu-baiji/index.js';
 import { FU72, zhenfuOf } from '../../zhenfu/index.js';
 import { SANYUAN_SHUI, sanyuanShuiOf } from '../../yangzhai-sanyuan/index.js';
 import { SHENGJIANG, JISHI, zhenfuGongOf } from '../../zhenfu-gong/index.js';
+import { TIANYI, tianyiOf } from '../../tianyi/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1348,5 +1349,30 @@ export function zhenfuGongText(ent, text) {
   }
   L.push('口径：只作条文索引，不作现实用途。');
   L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function tianyiText(ent, text) {
+  const t = String(text || '');
+  const gan = Object.keys(TIANYI).find((x) => t.includes(x)) || null;
+  let g = gan;
+  if (!g) {
+    const d = D(ent);
+    if (d) {
+      const chart = fourPillarsChart({ y: d.year, m: d.month, d: d.day, h: ent && ent.time ? ent.time.hour : 0, minute: ent && ent.time ? ent.time.minute || 0 : 0 });
+      g = chart.pillars.日.干支[0];
+    }
+  }
+  const r = g ? tianyiOf(g) : null;
+  const L = [];
+  L.push('【三命通会天乙贵人】依《三命通会》天乙贵人诗，日干查二支。');
+  if (r) L.push(`干：${r.干}｜天乙贵人：${r.贵人.join('、')}`);
+  else {
+    for (const [k, v] of Object.entries(TIANYI)) L.push(`${k}：${v.join('、')}`);
+    L.push('可带天干查询（例：天乙贵人 甲）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文天乙贵人诗直列）。');
   return { text: L.join('\n') };
 }
