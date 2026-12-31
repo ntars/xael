@@ -111,6 +111,7 @@ import { LIUZHUANG_WUXING, liuzhuangWuxingOf } from '../src/core/liuzhuang-wuxin
 import { WUGUAN_LZ, LIUFU_LZ, lzWuguanLiufuOf } from '../src/core/liuzhuang-wuguanliufu/index.js';
 import { XIANGKE, xiangkeOf } from '../src/core/liuzhuang-xiangke/index.js';
 import { YANGREN, yangrenOf } from '../src/core/yangren/index.js';
+import { SHUZHU, SIZHU, shuzhuOf } from '../src/core/shuzhu/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -749,6 +750,11 @@ eq(xiangkeOf('鼻大口小').克, '土克水', '鼻大口小土克水');
 eq(YANGREN.甲, '卯', '甲羊刃卯');
 eq(yangrenOf('甲').飞刃, '酉', '甲飞刃酉');
 eq(yangrenOf('癸').羊刃, '丑', '癸羊刃丑');
+
+/* 竖柱吉日 */
+eq(SHUZHU.length, 4, '竖柱四日');
+eq(SIZHU.join(''), '寅申巳亥', '四柱日支');
+eq(shuzhuOf('丙寅').吉日, true, '丙寅竖柱吉日');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };

@@ -114,6 +114,7 @@ import { LIUZHUANG_WUXING, liuzhuangWuxingOf } from '../../liuzhuang-wuxing/inde
 import { WUGUAN_LZ, LIUFU_LZ, lzWuguanLiufuOf } from '../../liuzhuang-wuguanliufu/index.js';
 import { XIANGKE, xiangkeOf } from '../../liuzhuang-xiangke/index.js';
 import { YANGREN, yangrenOf } from '../../yangren/index.js';
+import { SHUZHU, SIZHU, shuzhuOf } from '../../shuzhu/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2077,6 +2078,24 @@ export function yangrenText(ent, text) {
       L.push(`${k}：羊刃${v}、飞刃${f}`);
     }
     L.push('可带天干查询（例：羊刃 甲）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function shuzhuText(ent, text) {
+  const t = String(text || '');
+  const gz = SHUZHU.concat(['甲寅','甲申','甲巳','甲亥','乙寅','乙申','乙巳','乙亥','丙寅','丙申','丙巳','丙亥','丁寅','丁申','丁巳','丁亥','戊寅','戊申','戊巳','戊亥','己寅','己申','己巳','己亥','庚寅','庚申','庚巳','庚亥','辛寅','辛申','辛巳','辛亥','壬寅','壬申','壬巳','壬亥','癸寅','癸申','癸巳','癸亥']).find((x) => t.includes(x)) || null;
+  const r = gz ? shuzhuOf(gz) : null;
+  const L = [];
+  L.push('【玉匣竖柱吉日】依《玉匣記》竖柱吉日与四柱日，逐项照录。');
+  if (r) L.push(`${r.日柱}：竖柱吉日 ${r.吉日 ? '是' : '否'}；四柱日 ${r.四柱日 ? '是' : '否'}`);
+  else {
+    L.push('竖柱吉日：' + SHUZHU.join('、'));
+    L.push('四柱日支：' + SIZHU.join('、'));
+    L.push('可带日柱查询（例：竖柱吉日 丙寅）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
