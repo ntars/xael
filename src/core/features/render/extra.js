@@ -52,6 +52,7 @@ import { SANYUAN_FANG, tianyuanOf } from '../../tianyuan/index.js';
 import { SANCAI, QI_SE, sancaiOf } from '../../tieguandao/index.js';
 import { MOLES_GOOD, MOLES_BAD, MOLE_TYPES, gongduOf } from '../../gongdu/index.js';
 import { SHENGQI, shengqiOf } from '../../shengqi/index.js';
+import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
 import { fourPillarsChart } from '../../four-pillars/chart.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
@@ -934,5 +935,21 @@ export function shengqiText(ent, text) {
   }
   L.push('口径：只作归类索引，不作现实吉凶建议。');
   L.push('证据档：B（原注直列四组三合生气）。');
+  return { text: L.join('\n') };
+}
+
+
+export function yangzhaiText(ent, text) {
+  const t = String(text || '');
+  const r = wuyaoOf(t);
+  const L = [];
+  L.push('【阳宅指南五要诀】依《阳宅指南》五要诀名目与首句要义，逐项照录。');
+  if (r) L.push(`第${r.序}要诀：${r.名}——${r.诀}`);
+  else {
+    for (const x of WU_YAO) L.push(`第${x.序}要诀 ${x.名}：${x.诀}`);
+    L.push('可带序或名查询（例：阳宅指南 三 / 看生向）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文五要诀直列）。');
   return { text: L.join('\n') };
 }
