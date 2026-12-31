@@ -24,6 +24,7 @@ import { SAN_GUA, tianyuOf } from '../../tianyu/index.js';
 import { GUIBU, guibuOf } from '../../guibu/index.js';
 import { QINGNANG, qingnangOf } from '../../qingnang/index.js';
 import { XUFU_SECTIONS, xufuOf } from '../../xufu/index.js';
+import { JIANG_ORDER, JIANG, jiangOf } from '../../liuren-jiang/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 const D = (ent) => (ent && ent.date && ent.date.year ? ent.date : null);
@@ -392,5 +393,24 @@ export function xufuText(ent, text) {
   }
   L.push('口径：只作相法条文索引，不作现实吉凶建议；底本为节录，未收之篇不补造。');
   L.push('证据档：B（原文十六篇直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function liurenJiangText(ent, text) {
+  const t = String(text || '');
+  const name = JIANG_ORDER.find((k) => t.includes(k));
+  const r = name ? jiangOf(name) : null;
+  const L = [];
+  L.push('【六壬十二天将】依《六壬心镜》贵人旦暮十二天将，逐项照录名、序、干支与五行。');
+  if (r) L.push(`天将：${r.将}｜序位：${r.名}｜所配：${r.干}${r.支}（${r.五行}）`);
+  else {
+    for (const k of JIANG_ORDER) {
+      const x = JIANG[k];
+      L.push(`${x.名}：${x.干}${x.支}（${x.五行}）`);
+    }
+  }
+  L.push('口径：只作天将名物索引，不作现实吉凶建议；起课仍以六壬课式为准。');
+  L.push('证据档：B（原文直列十二天将）。');
   return { text: L.join('\n') };
 }
