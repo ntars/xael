@@ -128,6 +128,7 @@ import { MAIZHU, maizhuOf } from '../src/core/maizhu/index.js';
 import { ZHUJUAN, zhujuanOf } from '../src/core/zhujuan/index.js';
 import { JIQI, jiqiOf } from '../src/core/jiqi/index.js';
 import { GAN_WUXING, ZHI_WUXING, ganzhiWuxingOf } from '../src/core/ganzhi-wuxing/index.js';
+import { CHUANJING, XIUJING, chuanjingOf } from '../src/core/chuanjing/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -854,6 +855,12 @@ eq(GAN_WUXING.甲, '木', '甲木');
 eq(ZHI_WUXING.子, '水', '子水');
 eq(ganzhiWuxingOf('丙').行, '火', '丙火');
 eq(ganzhiWuxingOf('午').行, '火', '午火');
+
+/* 穿井修井 */
+eq(CHUANJING.length, 10, '穿井十日');
+eq(XIUJING.length, 7, '修井七日');
+eq(chuanjingOf('甲子').穿井, true, '甲子穿井');
+eq(chuanjingOf('庚子').修井, true, '庚子修井');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };

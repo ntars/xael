@@ -131,6 +131,7 @@ import { MAIZHU, maizhuOf } from '../../maizhu/index.js';
 import { ZHUJUAN, zhujuanOf } from '../../zhujuan/index.js';
 import { JIQI, jiqiOf } from '../../jiqi/index.js';
 import { GAN_WUXING, ZHI_WUXING, ganzhiWuxingOf } from '../../ganzhi-wuxing/index.js';
+import { CHUANJING, XIUJING, chuanjingOf } from '../../chuanjing/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2395,6 +2396,24 @@ export function ganzhiWuxingText(ent, text) {
     L.push('可带干支字查询（例：干支五行 甲）。');
   }
   L.push('口径：只作条文索引。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function chuanjingText(ent, text) {
+  const t = String(text || '');
+  const gz = (t.match(/[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/) || [null])[0];
+  const r = gz ? chuanjingOf(gz) : null;
+  const L = [];
+  L.push('【玉匣穿井修井吉日】依《玉匣記》穿井吉日与修井吉日，逐项照录。');
+  if (r) L.push(`${r.日柱}：穿井吉日 ${r.穿井 ? '是' : '否'}；修井吉日 ${r.修井 ? '是' : '否'}`);
+  else {
+    L.push('穿井吉日：' + CHUANJING.join('、'));
+    L.push('修井吉日：' + XIUJING.join('、'));
+    L.push('可带日柱查询（例：穿井修井 甲子）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }
