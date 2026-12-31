@@ -60,6 +60,7 @@ import { SANQI, sanqiOf } from '../../sanqi/index.js';
 import { YUEDE, yuedeOf } from '../../yuede/index.js';
 import { yuejiOf } from '../../yueji/index.js';
 import { baijiOf } from '../../baiji/index.js';
+import { SHENHAO, GUIKU, shenhaoOf } from '../../shenhao/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1102,5 +1103,20 @@ export function baijiText(ent, text) {
   L.push(`日柱：${gz}｜${gz[0]}日：${r.干忌 ? r.干忌.join('，') : '—'}｜${gz[1]}日：${r.支忌 ? r.支忌.join('，') : '—'}`);
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文十干十二支百忌直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function shenhaoText(ent, text) {
+  const d = D(ent);
+  if (!d) return { prompt: '请先填历元（公历日期），按农历月与日支查神号鬼哭日。' };
+  const lu = solarToLunisolar(d.year, d.month, d.day);
+  const gz = dayGzOf(d);
+  const r = lu ? shenhaoOf(lu.m, gz[1]) : null;
+  const L = [];
+  L.push('【玉匣神号鬼哭】依《玉匣記》神号日、鬼哭日两表，按农历月与日支核对。');
+  if (lu && r) L.push(`农历：${lu.y} 年 ${lu.text}，日支 ${gz[1]}｜神号日：${r.神号日 ? '是' : '否'}｜鬼哭日：${r.鬼哭日 ? '是' : '否'}`);
+  L.push('口径：两表按农历月取对应日支；只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文两表直列）。');
   return { text: L.join('\n') };
 }
