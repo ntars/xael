@@ -65,6 +65,7 @@ function hexagramSvg(desc) {
     inner += txt(ox + 14, oy + 39, order[r] + order[c], 8, 'middle', 'opacity=".55"');
     idx++;
   }
+  inner += txt(220, 18, desc.glyph || '六十四卦', 13);
   inner += `<rect x="22" y="22" width="396" height="396" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/>`;
   return svg('0 0 440 440', `六十四卦：${desc.glyph}`, inner);
 }
@@ -217,7 +218,7 @@ export function companionHtml(book, desc) {
   const d = desc || { kind: 'scroll', label: '文献书影', glyph: book && book.title, note: '按书名与著录以代码绘文献书影。' };
   const draw = DRAW[d.kind] || scrollSvg;
   return `<section class="sec book-comp" id="book-comp">
-    <h2 class="sec-h">配套图示 · ${esc(d.label || '文献书影')}</h2>
+    <h2 class="sec-h">配套图示 · 《${esc((book && book.title) || '文献')}》${esc(d.label || '文献书影')}</h2>
     <div class="comp-wrap">${draw(d)}</div>
     <p class="hint">${esc(d.note || '')}（图示由 SVG 代码实时绘制，不含图片。）</p>
     ${Array.isArray(d.terms) && d.terms.length ? `<p class="hint comp-terms">书内用语：${esc(d.terms.join(' · '))}</p>` : ''}

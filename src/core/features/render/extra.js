@@ -67,6 +67,7 @@ import { SI_LI, SI_JUE, siliOf } from '../../sili/index.js';
 import { BUSIANG, TANBING, tanbingOf } from '../../tanbing/index.js';
 import { SHI_WEN, yilongOf } from '../../yilong/index.js';
 import { ERSHISISHA, ershisishaOf } from '../../ershisisha/index.js';
+import { SHUN, NI } from '../../shunni/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1218,5 +1219,16 @@ export function ershisishaText(ent, text) {
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文名目与要义直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function shunniText(ent, text) {
+  const L = [];
+  L.push('【玉匣四顺四逆】依《玉匣記》四顺、四逆日，逐项照录。');
+  L.push('四顺：' + Object.entries(SHUN).map(([k, v]) => `${k}${v}`).join('、'));
+  L.push('四逆：' + Object.entries(NI).map(([k, v]) => `${k}${v}`).join('、'));
+  L.push('口径：只作条文索引，不作现实出行建议。');
+  L.push('证据档：B（原文四顺四逆直列）。');
   return { text: L.join('\n') };
 }

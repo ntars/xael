@@ -1,5 +1,5 @@
 /**
- * src/core/features/render/index.js —— 100 项功能的文本出料注册表
+ * src/core/features/render/index.js —— 101 项功能的文本出料注册表
  * 本文件只做文本装配，不含算法规则表（规则的文献出处见对应内核模块文件头）。
  *
  * 大白话：内核只负责「算出结构化的盘」，这一层负责把盘写成中文多行文本，
@@ -19,7 +19,7 @@ import { flyingStarsText, eightMansionsText, almanacText, lunisolarConvertText }
 import { taixuanText, astrologyCnText, fengshuiText, jianchuText, jinkoujueText, dreamsText, lingqiText, xiangsText, namingText, miscText, divinationSlipsText } from './independent.js';
 import { kangxiText, wugeText } from './kangxi.js';
 import { guanyinText } from './guanyin.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText } from './extra.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText } from './extra.js';
 
 /** 处理器名 → 出料函数 */
 export const TEXT_OF = {
@@ -123,6 +123,7 @@ export const TEXT_OF = {
   tanbing: tanbingText,
   yilong: yilongText,
   ershisisha: ershisishaText,
+  shunni: shunniText,
 };
 
 /**
