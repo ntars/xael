@@ -32,6 +32,7 @@ import { qimenYuanOf } from '../../qimen-yuan/index.js';
 import { YUEJIANG, yuejiangOf } from '../../liuren-yuejiang/index.js';
 import { GAN_CHANGSHENG, WUXING_CHANGSHENG, changshengOf } from '../../liuren-changsheng/index.js';
 import { WUXU, WUSHI, zhaijingOf } from '../../zhaijing/index.js';
+import { RENSHEN_GAN, RENSHEN_ZHI, renshenOf } from '../../renshen/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -541,5 +542,20 @@ export function zhaijingText(ent, text) {
   }
   L.push('口径：只作宅法条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文五虚五实直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function renshenText(ent, text) {
+  const d = D(ent);
+  if (!d) return { prompt: '请先填历元（公历日期），以日干日支查人神所在。' };
+  const gz = dayGzOf(d);
+  const r = renshenOf(gz[0], gz[1]);
+  const L = [];
+  L.push('【人神所在】依《玉匣記》日干、日支人神表，列当日人神所在。');
+  L.push(`历元：${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}，日柱 ${gz}`);
+  L.push(`日干 ${gz[0]} 人神：${r.干 || '—'}｜日支 ${gz[1]} 人神：${r.支 || '—'}`);
+  L.push('口径：原文用以避针灸；此处只作条文索引，不作医疗建议。');
+  L.push('证据档：B（原文两表直列；底本节录，逐日三十日表不全不收）。');
   return { text: L.join('\n') };
 }
