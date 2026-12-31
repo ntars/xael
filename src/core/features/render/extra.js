@@ -48,6 +48,7 @@ import { WULONG, wulongOf } from '../../wulong/index.js';
 import { YANG_GAN, YIN_GAN, yinyangOf } from '../../yuzhao/index.js';
 import { SI_SHI, WU_HAI, SI_SHOU, zangshuOf } from '../../zangshu/index.js';
 import { SHIGUAN, shiguanOf } from '../../shiguan/index.js';
+import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
 import { fourPillarsChart } from '../../four-pillars/chart.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
@@ -836,5 +837,26 @@ export function shiguanText(ent, text) {
   }
   L.push('口径：底本节录存前九观，第十观原缺不收；只作条目索引。');
   L.push('证据档：B（原文观目直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function liuzhuangText(ent, text) {
+  const t = String(text || '');
+  const hit = [...Object.keys(WUXING_PARTS), ...Object.keys(LZ_WUGUAN), ...Object.keys(LZ_LIUFU)].find((x) => t.includes(x));
+  const r = hit ? liuzhuangOf(hit) : null;
+  const L = [];
+  L.push('【柳庄五行贵贱】依《柳庄相法》面部五行分属与五官六府，逐项照录。');
+  if (r) {
+    if (r.五行) L.push(`${r.部位}：${r.五行}`);
+    else if (r.官) L.push(`${r.五官}：${r.官}`);
+    else L.push(`${r.府}：${r.部位}`);
+  } else {
+    L.push('五行部位：' + Object.entries(WUXING_PARTS).map(([k, v]) => `${k}${v}`).join('、'));
+    L.push('五官：' + Object.entries(LZ_WUGUAN).map(([k, v]) => `${k}${v}`).join('、'));
+    L.push('六府：' + Object.entries(LZ_LIUFU).map(([k, v]) => `${k}${v}`).join('、'));
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列五行部位与五官六府）。');
   return { text: L.join('\n') };
 }

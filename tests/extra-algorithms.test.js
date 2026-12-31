@@ -42,7 +42,8 @@ import { WULONG, wulongOf } from '../src/core/wulong/index.js';
 import { YANG_GAN, YIN_GAN, yinyangOf } from '../src/core/yuzhao/index.js';
 import { SI_SHI, WU_HAI, SI_SHOU, zangshuOf } from '../src/core/zangshu/index.js';
 import { SHIGUAN, shiguanOf } from '../src/core/shiguan/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText } from '../src/core/features/render/extra.js';
+import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../src/core/liuzhuang/index.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -307,6 +308,12 @@ eq(SHIGUAN.length, 9, '节录存九观');
 eq(shiguanOf('6').名, '取五官六府', '第六观');
 eq(shiguanOf('取威仪').序, 1, '第一观');
 
+/* 柳庄五行贵贱 */
+eq(WUXING_PARTS.左耳, '金', '左耳金星');
+eq(WUXING_PARTS.鼻, '土', '鼻土');
+eq(LZ_WUGUAN.眼, '监察官', '眼为监察官');
+eq(LZ_LIUFU.上二府, '天仓', '上二府天仓');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -351,6 +358,7 @@ ok((await wulongText(ent, '入地眼五龙 亥')).text.includes('左兼：乾'),
 ok((await yuzhaoText(ent, '玉照四阳')).text.includes('阳'), '玉照四阳出料');
 ok((await zangshuText(ent, '四势五害')).text.includes('童'), '葬书出料');
 ok((await shiguanText(ent, '神相十观 6')).text.includes('取五官六府'), '十观出料');
+ok((await liuzhuangText(ent, '柳庄相法 左耳')).text.includes('金'), '柳庄五行出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 
