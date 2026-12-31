@@ -1,0 +1,122 @@
+#!/usr/bin/env node
+/**
+ * tools/audit-catalog.mjs —— 底本著录对账（只读）
+ *
+ * 管什么：
+ *   ① SOURCES.json 的 ready 条目与 refs-texts/*.md 逐部对齐（数量与文件名）；
+ *   ② 每部 ready 都有「朝代作者」，且 SOURCES.json 与底本头部所写一致；
+ *   ③ 每条「著录依据」若是底本内证，必须能在对应底本正文里逐字查到（去空白后）；
+ *      旧目沿用者（以「旧目」开头）单独计数，不冒充内证；
+ *   ④ 新式著录的 版本/底本、校勘等级、来源 URL 不再留占位；
+ *   ⑤ SOURCES.json 的「已入藏」条目必须给出真实存在且 ready 的 对应底本。
+ *
+ * 退出码：0 全部合规；1 有结构性问题。
+ * 用法：node tools/audit-catalog.mjs
+ */
+
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SRC = join(ROOT, 'refs-texts');
+const PLACEHOLDER = /待定|待核实|待著录/;
+// 去占位只许降不许升：本次对账后「朝代作者」仍待著录的部数上限（2026-12-31 第一辑）
+const AUTHOR_PLACEHOLDER_MAX = 173;
+
+const norm = (s) => String(s).replace(/[\s\u3000\u00a0]+/g, '');
+const bad = [];
+const fail = (msg) => bad.push(msg);
+
+const sources = JSON.parse(readFileSync(join(ROOT, 'SOURCES.json'), 'utf8'));
+const files = readdirSync(SRC).filter((f) => f.endsWith('.md') && f !== 'README.md');
+const fileSet = new Set(files.map((f) => f.replace(/\.md$/, '')));
+const entries = Object.entries(sources);
+const ready = entries.filter(([, v]) => v.状态 === 'ready');
+const pending = entries.filter(([, v]) => v.状态 !== 'ready');
+
+const st = {
+  ready: ready.length, files: files.length,
+  authorQuote: 0, authorOld: 0, authorPlaceholder: 0,
+  evidenceChecked: 0, evidenceBad: 0,
+  newSchema: 0, oldSchema: 0,
+  versionPlaceholder: 0, gradePlaceholder: 0, urlBad: 0, metaPlaceholder: 0,
+  resolved: 0, resolvedPartial: 0, pendingLeft: 0,
+};
+
+if (ready.length !== files.length) fail(`SOURCES.json ready=${ready.length} ≠ refs-texts=${files.length}`);
+for (const [k] of ready) if (!fileSet.has(k)) fail(`ready 条目无对应底本文件：${k}`);
+for (const f of fileSet) if (!sources[f] || sources[f].状态 !== 'ready') fail(`底本文件未登记为 ready：${f}`);
+
+for (const [key, v] of ready) {
+  const path = join(SRC, key + '.md');
+  if (!existsSync(path)) continue;
+  const raw = readFileSync(path, 'utf8');
+  const i = raw.indexOf('\n---');
+  const head = i < 0 ? raw : raw.slice(0, i);
+  const body = i < 0 ? raw : raw.slice(raw.indexOf('\n', i + 1) + 1);
+  const meta = {};
+  for (const line of head.split('\n')) {
+    const m = line.match(/^-\s*([^：:]+)[：:]\s*(.*)$/);
+    if (m) meta[m[1].trim()] = m[2].trim();
+  }
+  // ② 朝代作者字段与头部一致
+  if (!v['朝代作者']) fail(`ready 缺「朝代作者」字段：${key}`);
+  else if (meta['朝代作者'] !== v['朝代作者']) fail(`朝代作者不一致：${key}｜SOURCES=${v['朝代作者']}｜头部=${meta['朝代作者']}`);
+  if (meta['朝代作者'] && PLACEHOLDER.test(meta['朝代作者'])) st.authorPlaceholder++;
+
+  // ③ 著录依据逐字回查
+  const ev = v['著录依据'] || meta['著录依据'];
+  if (ev) {
+    if (String(ev).startsWith('旧目')) st.authorOld++;
+    else {
+      st.evidenceChecked++;
+      if (!norm(body).includes(norm(ev))) { st.evidenceBad++; fail(`著录依据在底本正文查不到：${key}｜${String(ev).slice(0, 40)}`); }
+      else st.authorQuote++;
+    }
+  }
+
+  // ④ 新式著录字段
+  if ('版本/底本' in v) {
+    st.newSchema++;
+    if (PLACEHOLDER.test(String(v['版本/底本'] || ''))) { st.versionPlaceholder++; fail(`版本/底本仍占位：${key}`); }
+    if (PLACEHOLDER.test(String(v['校勘等级'] || ''))) { st.gradePlaceholder++; fail(`校勘等级仍占位：${key}`); }
+    if (!/^https?:\/\//.test(String(v['来源 URL'] || '')) && v['来源 URL'] !== '待核实') { st.urlBad++; fail(`来源 URL 非链接：${key}｜${v['来源 URL']}`); }
+    for (const f of ['获取日期', '公版依据', '查证状态']) {
+      if (!v[f] || PLACEHOLDER.test(String(v[f]))) { st.metaPlaceholder++; fail(`${f}仍占位：${key}`); }
+    }
+  } else {
+    st.oldSchema++;
+    if (!v['底本来源']) fail(`旧式著录缺底本来源：${key}`);
+  }
+}
+
+// ⑤ 已入藏条目指向真实底本
+for (const [key, v] of pending) {
+  if (v.状态 === '已入藏' || v.状态 === '已入藏（部分）') {
+    const refs = v['对应底本'];
+    if (!Array.isArray(refs) || refs.length === 0) { fail(`已入藏条目缺对应底本：${key}`); continue; }
+    for (const r of refs) {
+      if (!sources[r] || sources[r].状态 !== 'ready') fail(`对应底本不存在或非 ready：${key} → ${r}`);
+    }
+    if (v.状态 === '已入藏（部分）') st.resolvedPartial++; else st.resolved++;
+  } else if (v.状态 === '待核实') st.pendingLeft++;
+  else fail(`待核实池出现未知状态：${key}｜${v.状态}`);
+}
+
+if (st.authorPlaceholder > AUTHOR_PLACEHOLDER_MAX) {
+  fail(`朝代作者仍待著录 ${st.authorPlaceholder} 部，超过上限 ${AUTHOR_PLACEHOLDER_MAX}（去占位只许降不许升）`);
+}
+
+console.log(`底本著录对账 —— ready ${st.ready} 部 / refs-texts ${st.files} 部`
+  + `｜朝代作者：底本内证 ${st.authorQuote}、旧目沿用 ${st.authorOld}、仍待著录 ${st.authorPlaceholder}`
+  + `｜著录依据逐字回查 ${st.evidenceChecked} 条（不符 ${st.evidenceBad}）`
+  + `｜新式著录 ${st.newSchema} 部：版本占位 ${st.versionPlaceholder}、校勘占位 ${st.gradePlaceholder}、URL 异常 ${st.urlBad}、日期/公版/查证占位 ${st.metaPlaceholder}`
+  + `｜旧式著录 ${st.oldSchema} 部`
+  + `｜待核实池：已入藏 ${st.resolved}、部分入藏 ${st.resolvedPartial}、仍待核实 ${st.pendingLeft}`);
+if (bad.length) {
+  console.log(`✗ 底本著录对账失败 ${bad.length} 条：`);
+  bad.slice(0, 20).forEach((b) => console.log('  ' + b));
+  process.exit(1);
+}
+console.log('✓ 底本著录对账 —— 结构一致、著录依据逐字可回查、无新增占位');

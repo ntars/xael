@@ -47,7 +47,7 @@ dist/manifest.json、offline.html、404.html、THIRD-PARTY.txt、图标
 npm run data      # 重建 public/data、public/docs、public/sources.html
 npm test          # 全量断言，Node 直跑，无测试框架
 npm run build     # 产物 + sw.js
-npm run check     # preflight 14 项
+npm run check     # preflight 15 项
 npm run accept    # 端到端验收：首屏预算 / 视图 / 盘面 / 离线 / 视口 / 旧门牌
 ```
 

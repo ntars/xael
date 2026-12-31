@@ -19,7 +19,7 @@ npm run dev       # 本地开发预览
 
 ```sh
 npm test          # 单测 1640 项断言
-npm run check     # 发布前自检 14 项（版本真源 / 断言数 / 引用 / 读法 / 不变量 / 产物 / 瘦包）
+npm run check     # 发布前自检 15 项（版本真源 / 断言数 / 引用 / 读法 / 不变量 / 产物 / 瘦包）
 npm run accept    # 端到端验收 23 项
 ```
 

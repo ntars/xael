@@ -16,7 +16,7 @@
 - **§28.2 一句就是一句**：算法台出处只摆完整一句，删折叠与「展开全文」；引文改为整句截取。
 - **§24 / §30.3**：新增 astrology-cn / fengshui / xiangs / naming / dreams / divination-slips / misc 七个门类目录；另落地 taixuan / jianchu / jinkoujue / lingqi / misc / xiangs / naming / dreams / divination-slips / astrology-cn / fengshui 等**十一独立模块**并全部接入网页（`registry` 22→33、`render` 十一文本出料、`SYS` 十二支 tab 全可运行）。
 - **§26 / §29 / §27**：SOURCES.json、retype-all.mjs、check-algo.mjs、gen-sources.mjs、`#/sources` 来源页。
-- **检查**：`npm run check` 扩至 14 项（增 ⑭ 瘦包）；`npm run accept` 23 项，含首屏 0 次 GitHub 请求与点击后取件。
+- **检查**：`npm run check` 扩至 15 项（增 ⑭ 瘦包、⑮ 底本著录对账）；`npm run accept` 23 项，含首屏 0 次 GitHub 请求与点击后取件。
 - **§30.6 交接回填**：§25.3 寻找清单 230 条导入 `SOURCES.json`（ready 22 / 待核实 230，覆盖十二支）；新增 6 条 A/B 级算法（5 A + 1 B，均有原句 / 样例 / 证据档）；签占支无明文按 §26.7 保持待反推。
 - **审计口径**：`check-algo.mjs` 不再把「待反推」空壳当实质算法计数，输出实质算法 / 空壳分列；新增算法数据此回填手册 §30.6。
 - **§24.3 十二支补齐**：`SOURCES.json` 511 部 ready（该数含道藏科仪/宝忏/灯仪/咒法等后期扩充，见 `npm run check` 第 ⑫ 项），12 支全有 ≥1 ready；`src/core` 新增 13 个门类目录（7 新门类 + 6 支专项），**19 条实质算法 + 2 条文献占位（meizhong 少数民族无明文 / shushu 文献目录框架）** 覆盖 12 支，`registry` 33 项功能（本轮扩至 36）、`SYS` 十二支分组折叠。
@@ -36,6 +36,8 @@
   - 算法台账：`tools/check-algo.mjs --all` 由「实质算法 19 条」升为「21 条」（新增 kangxi / guanyin 两目录，0 空壳）；功能表 33 → 36；证据地图补至 36 行；全量断言 1543 → 1638（后补至 1680）（新增 `kangxi.test.js` 62、`guanyin.test.js` 22、`dreams-data.test.js` 13，并扩 core 全链路至 36 项）。
   - 离线策略：`gen-sw.mjs` 不预缓存三份大体积数据集，首次用到才取回并写入运行时缓存；数据未取回时三功能给「未就绪，联网后再试」提示，不报错。
   - 数据来源与许可：康熙笔画数据按 Unihan（Unicode License）＋MIT 源表复原；观音灵签、周公解梦词库来自所给万年历逆向包（库外民间汇编，证据档 C），已在 `THIRD-PARTY.md` 如实补记。
+
+- **底本著录去占位（2026-12-31，第一辑）**：`SOURCES.json` 511 部 ready 与 `refs-texts/` 头部逐部对账。489 部新式著录的「版本/底本」「校勘等级」「来源 URL」及 30 部的「获取日期 / 公版依据 / 查证状态」不再留占位（由底本头部「底本来源 / 整理说明 / 公版依据 / 收录日期」如实回填，来源 URL 取头部 raw 直链或殆知阁仓库地址）；292 部补出「朝代作者」，其中 286 条附「著录依据」逐字回查底本正文（四库提要「等谨案…撰」、道藏「经名：…」、卷端题名）、6 条沿用旧目并如实标「旧目著录，底本内未见署名原文（待核）」；仍待著录 173 部（多为道藏灯仪/忏仪，卷端无署名）。文件名一律不改（阅读器按 refs-texts/<文件名> 向 GitHub 取正文，改名须与远端推送同步），界面按头部「朝代作者」显示。待核实池 31 条与已入藏底本对账为「已入藏」并写「对应底本」，仍待核实 164 条。新增 `tools/backfill-catalog.mjs`（可复跑回填）、`tools/audit-catalog.mjs`（`npm run check` 扩至 15 项，第 ⑮ 项）、`tests/catalog.test.js` 332 项断言，全量断言 2227 → 2559。
 
 ---
 

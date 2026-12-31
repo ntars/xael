@@ -189,6 +189,9 @@ catch (e) { item('⑪ 新算法一致性', false, e.message?.slice(0, 200) || St
     : (bad.join('；') || 'public/data 未生成'));
 }
 
+// ---- ⑮ 底本著录对账（去占位第一辑）----
+runTool('⑮ 底本著录对账', 'audit-catalog.mjs');
+
 // ---- 汇总 ----
 const bad = results.filter((r) => !r.ok);
 console.log(`\n${bad.length === 0 ? '全部通过' : bad.length + ' 项未通过'}（${results.length} 项检查）`);
