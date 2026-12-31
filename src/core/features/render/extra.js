@@ -97,6 +97,7 @@ import { XIANG_CI, xiangciOf } from '../../xiangci/index.js';
 import { WUYUE, SIDU, wuyueOf } from '../../wuyue/index.js';
 import { SHANGWU, YANG_STEM, YIN_STEM, shangwuOf } from '../../shangwu/index.js';
 import { WUGUAN as SG_WUGUAN, wuguanOf as sgWuguanOf } from '../../wuguan/index.js';
+import { SANTING, santingOf } from '../../santing/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -1772,6 +1773,22 @@ export function liueText(ent, text) {
   else {
     for (const [k, v] of Object.entries(LIUE)) L.push(`${k}：六厄 ${v}`);
     L.push('可带三合支查询（例：六厄 申）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function santingText(ent, text) {
+  const t = String(text || '');
+  const r = santingOf(t);
+  const L = [];
+  L.push('【神相三停】依《神相全编》面部三停：额门、准头、地角。');
+  if (r) L.push(`${r.停}：${r.部}`);
+  else {
+    L.push(Object.entries(SANTING).map(([k, v]) => `${k}${v}`).join('、'));
+    L.push('可带三停查询（例：三停 上停）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');

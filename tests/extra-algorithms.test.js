@@ -94,6 +94,7 @@ import { WUYUE, SIDU, wuyueOf } from '../src/core/wuyue/index.js';
 import { SHANGWU, YANG_STEM, YIN_STEM, shangwuOf } from '../src/core/shangwu/index.js';
 import { WUGUAN as SG_WUGUAN, wuguanOf as sgWuguanOf } from '../src/core/wuguan/index.js';
 import { LIUE, liueOf } from '../src/core/liue/index.js';
+import { SANTING, santingOf } from '../src/core/santing/index.js';
 import { WU_YAO, wuyaoOf } from '../src/core/yangzhai/index.js';
 import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText, sanyuanLongText, zhaifaXingText, yuxiajiRijiText, tiandeText, daozhangText, sijingText, rudiyanText, xingxinText, wulongText, yuzhaoText, zangshuText, shiguanText, liuzhuangText, tianyuanText, tieguandaoText, gongduText, shengqiText, yangzhaiText, zhoubiText, rigaoText, zhaifaWuyaoText, cuiguanShenText, moleyingText, sanqiText, yuedeText, yuejiText, baijiText, shenhaoText, renshenShiText, tianfanText, siliText, tanbingText, yilongText, ershisishaText, shunniText, miemoText, shuihenText, yuguanShenText, jianchuBaijiText, yangzhaiSanyuanText, zhenfuText, zhenfuGongText, tianyiText, tiansheText, taisuiText, tianenText, wangxiangText, fanzhiText, huangwuText, zhaiFangText, liuyiText, sandeText, luowangText, jiaozhaiText, wenchangText, taijiText, jinyuText, taohuaText, guchenText, jieshaText, xiangciText, wuyueText, shangwuText, shenxiangWuguanText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
@@ -646,6 +647,11 @@ eq(Object.keys(SG_WUGUAN).length, 5, '五官五个');
 eq(LIUE.申子辰, '卯', '申子辰厄卯');
 eq(liueOf('寅').六厄, '酉', '寅午戌厄酉');
 eq(liueOf('巳').六厄, '子', '巳酉丑厄子');
+
+/* 三停 */
+eq(SANTING.上停, '额门', '上停额门');
+eq(santingOf('中停').部, '准头', '中停准头');
+eq(santingOf('下停').部, '地角', '下停地角');
 
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
