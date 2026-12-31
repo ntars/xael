@@ -45,6 +45,8 @@ import { SIJING, sijingOf } from '../../sijing/index.js';
 import { SHUI_XIANG, xiangOfShui } from '../../rudiyan/index.js';
 import { JI_GE, XIONG_GE, geOf } from '../../xingxin/index.js';
 import { WULONG, wulongOf } from '../../wulong/index.js';
+import { YANG_GAN, YIN_GAN, yinyangOf } from '../../yuzhao/index.js';
+import { fourPillarsChart } from '../../four-pillars/chart.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -777,5 +779,23 @@ export function wulongText(ent, text) {
   }
   L.push('口径：只作龙位条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文五龙左右直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function yuzhaoText(ent, text) {
+  const d = D(ent);
+  let stems = '';
+  if (d) {
+    const chart = fourPillarsChart({ y: d.year, m: d.month, d: d.day, h: ent && ent.time ? ent.time.hour : 0, minute: ent && ent.time ? ent.time.minute || 0 : 0 });
+    stems = [chart.pillars.年.干支, chart.pillars.月.干支, chart.pillars.日.干支, chart.pillars.时.干支].map((g) => g[0]).join('');
+  }
+  const r = stems ? yinyangOf(stems) : null;
+  const L = [];
+  L.push('【玉照四阳阴覆】依《玉照定真经》四柱天干阴阳计数，判四阳俱立、阴覆全逢。');
+  if (r) L.push(`四柱天干：${r.干}｜阳 ${r.阳}｜阴 ${r.阴}｜格：${r.格}`);
+  else L.push('请输入有效历元；或直接查询「四阳俱立」「阴覆全逢」。');
+  L.push('口径：阳干甲丙戊庚壬，阴干乙丁己辛癸；按原注四柱阴阳盛衰取格，只作条文索引。');
+  L.push('证据档：B（原文与注直列）。');
   return { text: L.join('\n') };
 }
