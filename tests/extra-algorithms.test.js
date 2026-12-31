@@ -29,7 +29,8 @@ import { WUXU, WUSHI, zhaijingOf } from '../src/core/zhaijing/index.js';
 import { RENSHEN_GAN, RENSHEN_ZHI, renshenOf } from '../src/core/renshen/index.js';
 import { NAYIN_60, nayinOf, nayinOfIndex } from '../src/core/nayin/index.js';
 import { JU_BY_WATER, juOf } from '../src/core/zhaifa/index.js';
-import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText } from '../src/core/features/render/extra.js';
+import { SHAN_GUA, GUA_STAR, fangweiOf } from '../src/core/zhaifa-fangwei/index.js';
+import { taiyiBamenText, kanyuText, qizhengText, wuxingDayiText, jingfangText, huozhulinText, bingjianText, yanqinText, shanxiangText, suixingText, yuxiajiText, jinFuJingText, cuiguanText, renlunText, tianyuText, guibuText, qingnangText, xufuText, liurenJiangText, taiyiJingText, yuguanText, shenxiangText, qimenYuanText, liurenYuejiangText, liurenChangshengText, zhaijingText, renshenText, nayinText, zhaifaText, zhaifaFangweiText } from '../src/core/features/render/extra.js';
 import { analyze } from '../src/core/features/analyzer.js';
 
 let pass = 0, fail = 0;
@@ -217,6 +218,12 @@ eq(juOf('东南').局, '乾局', '水在东南为乾局');
 eq(juOf('四面').局, '中宫局', '四面为中宫局');
 eq(Object.keys(JU_BY_WATER).length, 9, '九局');
 
+/* 宅法举隅方位 */
+eq(fangweiOf('壬').卦, '坎', '壬属坎');
+eq(fangweiOf('壬').星, '一白', '坎一白');
+eq(Object.values(SHAN_GUA).flat().length, 24, '二十四山');
+eq(Object.keys(GUA_STAR).length, 9, '九星');
+
 /* 出料与入口 */
 const ent = { date: { year: 2005, month: 6, day: 9 }, time: { hour: 0, minute: 0 }, gender: 'female' };
 ok((await taiyiBamenText(ent, '太乙八门')).text.includes('落第 1 宫'), '太乙出料（基准日甲子起一宫）');
@@ -248,6 +255,7 @@ ok((await zhaijingText(ent, '宅经 虚')).text.includes('宅大人少'), '宅�
 ok((await renshenText(ent, '人神所在')).text.includes('日干 甲 人神：头'), '人神所在出料');
 ok((await nayinText(ent, '纳音 甲子')).text.includes('海中金'), '纳音出料');
 ok((await zhaifaText(ent, '宅法举隅 南')).text.includes('坎局'), '宅法举隅出料');
+ok((await zhaifaFangweiText(ent, '宅法举隅方位 壬')).text.includes('一白'), '宅法方位出料');
 const a = await analyze('京房八宫 姤');
 ok(a.type === 'results' && a.results[0].key === 'jingfang-bagong', 'analyzer 命中京房八宫');
 

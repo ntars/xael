@@ -35,6 +35,7 @@ import { WUXU, WUSHI, zhaijingOf } from '../../zhaijing/index.js';
 import { RENSHEN_GAN, RENSHEN_ZHI, renshenOf } from '../../renshen/index.js';
 import { NAYIN_60, nayinOf } from '../../nayin/index.js';
 import { JU_BY_WATER, juOf } from '../../zhaifa/index.js';
+import { SHAN_GUA, GUA_STAR, fangweiOf } from '../../zhaifa-fangwei/index.js';
 import { daySexagenaryIndex } from '../../calendar/sexagenary.js';
 
 
@@ -591,5 +592,23 @@ export function zhaifaText(ent, text) {
   }
   L.push('口径：只作宅法条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文逐方列局直证）。');
+  return { text: L.join('\n') };
+}
+
+
+export function zhaifaFangweiText(ent, text) {
+  const t = String(text || '');
+  const shan = Object.values(SHAN_GUA).flat().find((x) => t.includes(x));
+  const r = shan ? fangweiOf(shan) : null;
+  const L = [];
+  L.push('【宅法举隅方位】依《宅法举隅》二十四山分隶八卦与洛书九星五行。');
+  if (r) L.push(`山：${r.山}｜卦：${r.卦}｜洛书星：${r.星}｜五行：${r.五行}`);
+  else {
+    L.push('二十四山分隶：' + Object.entries(SHAN_GUA).map(([g, l]) => `${g}（${l.join('')}）`).join('、'));
+    L.push('九星五行：' + Object.entries(GUA_STAR).map(([g, v]) => `${g}${v.星}${v.五行}`).join('、'));
+    L.push('可带山名查询（例：宅法举隅方位 壬）。');
+  }
+  L.push('口径：只作方位条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列二十四山分隶与九星五行）。');
   return { text: L.join('\n') };
 }
