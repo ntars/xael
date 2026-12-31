@@ -121,6 +121,7 @@ import { SHANGLIANG, shangliangOf } from '../../shangliang/index.js';
 import { QIGONG, qigongOf } from '../../qigong/index.js';
 import { CHUFANG, chufangOf } from '../../chufang/index.js';
 import { CANGKU, XIUCANG, cangkuOf } from '../../cangku/index.js';
+import { ANCHUANG, anchuangOf } from '../../anchuang/index.js';
 import { LIUE, liueOf } from '../../liue/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
@@ -2208,6 +2209,23 @@ export function cangkuText(ent, text) {
     for (const k of ['春', '夏', '秋', '冬']) L.push(`${k}：${CANGKU[k].join('、')}`);
     L.push('修仓库：' + XIUCANG.join('、'));
     L.push('可带季节查询（例：造仓库 春）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function anchuangText(ent, text) {
+  const t = String(text || '');
+  const gz = (t.match(/[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/) || [null])[0];
+  const r = gz ? anchuangOf(gz) : null;
+  const L = [];
+  L.push('【玉匣安床吉日】依《玉匣記》安床吉日三十四日，逐项照录。');
+  if (r) L.push(`${r.日柱}：${r.吉日 ? '安床吉日' : '不在安床吉日表'}`);
+  else {
+    L.push('安床吉日：' + ANCHUANG.join('、'));
+    L.push('可带日柱查询（例：安床吉日 甲子）。');
   }
   L.push('口径：只作条文索引，不作现实吉凶建议。');
   L.push('证据档：B（原文直列）。');
