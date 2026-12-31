@@ -82,6 +82,7 @@ import { TIAN_EN, YUE_EN, tianenOf } from '../../tianen/index.js';
 import { WANGXIANG, wangxiangOf } from '../../wangxiang/index.js';
 import { FANZHI, fanzhiOf } from '../../fanzhi/index.js';
 import { HUANGWU, SI_FEI, huangwuOf } from '../../huangwu/index.js';
+import { ZHAI_FANG, zhaiFangOf } from '../../zhai-fangwei/index.js';
 import { SI_SHEN, BA_JIANG, SAN_HUO, SAN_YANG, cuiguanShenOf } from '../../cuiguan-shen/index.js';
 import { WU_YAO, wuyaoOf } from '../../yangzhai/index.js';
 import { WUXING_PARTS, WUGUAN as LZ_WUGUAN, LIUFU as LZ_LIUFU, liuzhuangOf } from '../../liuzhuang/index.js';
@@ -1484,5 +1485,21 @@ export function huangwuText(ent, text) {
   }
   L.push('口径：正月止忌巳、二月酉、三月丑为准；只作条文索引。');
   L.push('证据档：B（原文直列）。');
+  return { text: L.join('\n') };
+}
+
+
+export function zhaiFangText(ent, text) {
+  const t = String(text || '');
+  const r = zhaiFangOf(t);
+  const L = [];
+  L.push('【宅经二十四方位】依《宅经》二十四方位名目，逐项照录。');
+  if (r) L.push(`${r.方}：${r.名}`);
+  else {
+    L.push(Object.entries(ZHAI_FANG).map(([k, v]) => `${k}${v}`).join('；'));
+    L.push('可带方位查询（例：宅经方位 乾）。');
+  }
+  L.push('口径：只作条文索引，不作现实吉凶建议。');
+  L.push('证据档：B（原文二十四方位直列）。');
   return { text: L.join('\n') };
 }
