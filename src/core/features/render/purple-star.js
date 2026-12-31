@@ -109,7 +109,7 @@ export function purpleStarText(ent) {
     });
   });
   if (lines.length) {
-    L.push('星曜居宫断语（《紫微斗数全书》原书直录，共 168 格）：');
+    L.push('星曜居宫断语（《紫微斗数全书》原书直录「紫微居命宫」等 168 格；逐格 168/168 与底本一致）：');
     lines.forEach((x) => L.push('  ' + x));
   }
   return { text: L.join('\n') };
