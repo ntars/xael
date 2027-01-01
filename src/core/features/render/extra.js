@@ -7,7 +7,16 @@ import { daySexagenary } from '../../calendar/sexagenary.js';
 import { xiu28Of } from '../../almanac/lunar-mansions.js';
 import { taiyiBamenChart, taiyiBamenDaily, taiyiYearDoorOfYear } from '../../taiyi-bamen/index.js';
 import { JIUXING, SANJI, fengXing, jiuXingShengKe } from '../../kanyu-core/index.js';
-import { XIU_WUXING, ZHENG_XIU, liMingYuan, siyuJiXiong, SIYU } from '../../qizheng/index.js';
+import {
+  XIU_WUXING, ZHENG_XIU, liMingYuan, siyuJiXiong, SIYU, ZHI_ORDER, GONG_NAMES,
+  XIU_GONG, GONG_WUXING, WANG_GONG, MIAO_GONG, LE_GONG, NU_GONG, HUA_YAO,
+  BIAN_YAO_NAMES, SHENG_KE, gongOfXiu, wangGongOf, miaoWangOf, bianYaoOf,
+  xunOf, shengKeOf, shengKeBetween, santaiOf, tianGuanOf, sunGongOfLon,
+  liMingGongBySunHour,
+} from '../../qizheng/index.js';
+import { solarToJdn } from '../../calendar/julian.js';
+import { beijingToJDE, sunLon } from '../../calendar/astronomy.js';
+import { hourBranchIndex } from '../../calendar/sexagenary.js';
 import { WUXING_ORDER, wuxingShengChengOf, wuxingOfGan, wuxingOfZhi } from '../../wuxing-dayi/index.js';
 import { BAGONG, bagongOf, palaceOf } from '../../jingfang-bagong/index.js';
 import { guashenOfGua } from '../../huozhulin/index.js';
@@ -219,10 +228,28 @@ export function qizhengText(ent, text) {
   const dayXiu = d ? xiu28Of(d.year, d.month, d.day).宿 : null;
   const xiu = picked || dayXiu || '角';
   const lm = liMingYuan(xiu);
+  const gong = gongOfXiu(xiu);
   const L = [];
-  L.push('【七政四余立命】依《星命总括》二十八宿垣次与四余吉凶，看命宿所归七政及正偏垣。');
+  L.push('【七政四余立命】依《星命总括》二十八宿垣次与四余吉凶，兼采《星学大成》庙旺化曜、《乾元秘旨》四余生克/立命/三台/天官。');
   if (d) L.push(`历元：${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}，当日值宿 ${dayXiu}${picked ? `；查询命宿 ${picked}` : ''}`);
   L.push(`命宿：${lm.xuan}｜宿五行：${lm.wuxing}｜所归七政：${lm.zheng}｜${lm.yuan}`);
+  if (gong) L.push(`命宿宫位（《星学大成·定十二宫神二十八宿分野所属》）：${gong.gong}宫（${gong.name}）｜宫五行：${gong.wuxing}`);
+  if (gong) {
+    const mw = miaoWangOf(lm.zheng, gong.gong);
+    if (mw) L.push(`庙旺尅忌（《星学大成·论庙旺尅忌歌》）：${lm.zheng}（${mw.starWuxing}）临${mw.gong}宫（${mw.gongWuxing}）→ ${mw.relation}（${mw.label}）`);
+  }
+  const wg = wangGongOf(lm.zheng);
+  if (wg) L.push(`七政旺宫（《星学大成·七政旺宫星度歌》）：${lm.zheng}旺${wg.宫}宫${wg.宫名}${wg.宫度}度（${wg.宿}宿${wg.宿度}度）`);
+  {
+    const parts = [];
+    const mg = MIAO_GONG[lm.zheng];
+    const lg = LE_GONG[lm.zheng];
+    const ng = NU_GONG[lm.zheng];
+    if (mg) parts.push(`庙宫 ${mg}`);
+    if (lg) parts.push(`乐乡 ${lg.join('')}`);
+    if (ng) parts.push(`怒宫 ${ng}`);
+    if (parts.length) L.push(`星曜喜宫/怒宫（《星学大成·星曜喜宫歌》《星学大成·星曜怒宫歌》）：${parts.join('；')}`);
+  }
   const yu = Object.keys(SIYU).filter((k) => String(text || '').includes(k));
   if (yu.length) {
     const r = siyuJiXiong(yu);
@@ -230,8 +257,51 @@ export function qizhengText(ent, text) {
   } else {
     L.push('四余：计都（岁）、罗睺、孛（彗）、气（彗）；四余不宜冲突，惟喜独行为佳。');
   }
-  L.push('口径：正垣宿依原文明列（星鬼尾室虚牛翼觜房娄亢），余为偏垣；宿五行用二十八宿配七政表。');
-  L.push('证据档：B（垣次与四余条文皆明文；逐度精算需互参）。');
+  if (yu.length >= 2) {
+    const pairs = [];
+    for (let i = 0; i < yu.length; i += 1) {
+      for (let j = i + 1; j < yu.length; j += 1) {
+        const a = yu[i], b = yu[j];
+        pairs.push(`${a}${b}：正五行${shengKeBetween(a, b, '正五行')}／变五行${shengKeBetween(a, b, '变五行')}`);
+      }
+    }
+    L.push(`所询四余生克（《乾元秘旨·正五行》《乾元秘旨·变五行》）：${pairs.join('；')}`);
+  }
+  const skText = (mode) => ['计', '罗', '孛', '气'].map((s) => {
+    const r = shengKeOf(s, mode);
+    const parts = [];
+    if (r.生.length) parts.push(`生${r.生.join('')}`);
+    if (r.克.length) parts.push(`克${r.克.join('')}`);
+    return `${s}${parts.join('、')}`;
+  }).join('；');
+  L.push(`四余生克（《乾元秘旨·正五行》）：${skText('正五行')}`);
+  L.push(`四余生克（《乾元秘旨·变五行》）：${skText('变五行')}`);
+  if (d) {
+    const h = ent && ent.time && ent.time.hour != null ? ent.time.hour : null;
+    const ygz = yearSexagenary(d.year, d.month, d.day, h == null ? undefined : h);
+    const gan = ygz[0], zhi = ygz[1];
+    const by = bianYaoOf(gan);
+    L.push(`年干支：${ygz}｜天元禄（《星学大成·论禄勲》《乾元秘旨·变五行》）：${gan}化${HUA_YAO[gan]}；变曜（《星学大成·变曜歌诀》）：${BIAN_YAO_NAMES.map((n) => `${n}${by[n]}`).join('、')}`);
+    L.push(`禄勋（《星学大成·论禄勲》）：${gan}禄化${HUA_YAO[gan]}、勋在${xunOf(gan)}`);
+    L.push(`三台（《乾元秘旨·三台》）：${zhi}年三台在${santaiOf(zhi)}`);
+    const tg = tianGuanOf(gan);
+    if (tg) {
+      const order = ['天官', '七煞', '伤官', '食神', '正财', '偏财', '偏印', '正印', '劫财', '元禄'];
+      L.push(`天官十神（《乾元秘旨·天官》）：${order.map((k) => `${k}${tg[k].星}`).join('、')}`);
+    }
+    if (h != null) {
+      const jdn = solarToJdn(d.year, d.month, d.day);
+      const dayNo = jdn - solarToJdn(1970, 1, 1);
+      const jde = beijingToJDE(dayNo, h, (ent.time && ent.time.minute) || 0, d.year);
+      const lon = sunLon(jde);
+      const sg = sunGongOfLon(lon);
+      const hourZhi = ZHI_ORDER[hourBranchIndex(h)];
+      const ml = liMingGongBySunHour(sg.gong, hourZhi);
+      if (ml) L.push(`太阳宫（黄经 ${lon.toFixed(1)}°）：${sg.gong}宫${sg.name}｜乾元秘旨立命（生时加太阳顺数至卯）：${hourZhi}时→命宫${ml.mingGong}（${ml.mingGongName}）；与命宿垣次法并存参证，不替代`);
+    }
+  }
+  L.push('口径：正垣宿依《星命总括》原文明列（星鬼尾室虚牛翼觜房娄亢），余为偏垣；命宿宫位依《星学大成·定十二宫神二十八宿分野所属》；庙旺/化曜依《星学大成》，四余生克/三台/天官/太阳立命依《乾元秘旨》；命宿垣次法与乾元秘旨太阳立命法两说并存参证，不合并。');
+  L.push('证据档：B（《星命总括》垣次、《星学大成》庙旺化曜、《乾元秘旨》四余生克/立命/三台/天官皆明文；逐度精算与命宫宿度仍需互参，维持 B 不夸大）。');
   return { text: L.join('\n') };
 }
 
