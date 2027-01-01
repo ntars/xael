@@ -12,7 +12,7 @@ import {
   XIU_GONG, GONG_WUXING, WANG_GONG, MIAO_GONG, LE_GONG, NU_GONG, HUA_YAO,
   BIAN_YAO_NAMES, SHENG_KE, gongOfXiu, wangGongOf, miaoWangOf, bianYaoOf,
   xunOf, shengKeOf, shengKeBetween, santaiOf, tianGuanOf, sunGongOfLon,
-  liMingGongBySunHour,
+  liMingGongBySunHour, SHIYI_YAO,
 } from '../../qizheng/index.js';
 import { solarToJdn } from '../../calendar/julian.js';
 import { beijingToJDE, sunLon } from '../../calendar/astronomy.js';
@@ -300,6 +300,7 @@ export function qizhengText(ent, text) {
       if (ml) L.push(`太阳宫（黄经 ${lon.toFixed(1)}°）：${sg.gong}宫${sg.name}｜乾元秘旨立命（生时加太阳顺数至卯）：${hourZhi}时→命宫${ml.mingGong}（${ml.mingGongName}）；与命宿垣次法并存参证，不替代`);
     }
   }
+  L.push('十一大曜名号（《上清十一大曜灯仪》11/11）：' + Object.entries(SHIYI_YAO).map(([k, v]) => `${k}→${v.星}`).join('、') + '；五德五行 5/5（木德岁星/火德荧惑/金德太白/水德辰星/土德地候镇星）与七政五行相符。');
   L.push('口径：正垣宿依《星命总括》原文明列（星鬼尾室虚牛翼觜房娄亢），余为偏垣；命宿宫位依《星学大成·定十二宫神二十八宿分野所属》；庙旺/化曜依《星学大成》，四余生克/三台/天官/太阳立命依《乾元秘旨》；命宿垣次法与乾元秘旨太阳立命法两说并存参证，不合并。');
   L.push('证据档：B（《星命总括》垣次、《星学大成》庙旺化曜、《乾元秘旨》四余生克/立命/三台/天官皆明文；逐度精算与命宫宿度仍需互参，维持 B 不夸大）。');
   return { text: L.join('\n') };
@@ -805,6 +806,7 @@ export function zhaifaFangweiText(ent, text) {
     L.push('可带山名查询（例：宅法举隅方位 壬）。');
   }
   L.push('口径：只作方位条文索引，不作现实吉凶建议。');
+  L.push('参证：《土司灯仪》九宫星君（震宫三绿、巽宫四碧、离宫九紫、坤宫二黑、兑宫七赤、乾宫六白、坎宫一白、艮宫八白、中宫五黄）宫位配星 9/9 相符，底本「三绿/四碧」与通行「三碧/四绿」碧绿互易照录；《黄箓九巵灯仪》九宫配卦 9/9（震三宫、巽四宫、离九宫、坤二宫、兑七宫、乾六宫、坎一宫、艮八宫、中五宫）与八卦纳支 8/8（震卯、巽辰巳、离午、坤申未、兑酉、乾戌亥、坎子、艮丑寅）相符。');
   L.push('证据档：B（原文直列二十四山分隶与九星五行）。');
   return { text: L.join('\n') };
 }
@@ -2502,6 +2504,7 @@ export function ganzhiWuxingText(ent, text) {
     L.push('可带干支字查询（例：干支五行 甲）。');
   }
   L.push('口径：只作条文索引。');
+  L.push('参证：《东厨司命灯仪》五方五帝灶君（东方甲乙青、南方丙丁赤、西方庚辛白、北方壬癸黑、中宫戊己黄）天干五方 5/5 与《玉匣記》同，五色 5/5。');
   L.push('证据档：B（原文直列）。');
   return { text: L.join('\n') };
 }
