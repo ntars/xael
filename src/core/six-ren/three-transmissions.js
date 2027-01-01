@@ -59,11 +59,14 @@ export function threeTransmissions(ctx) {
     return { 克, 贼 };
   }
 
-  /** 受克之神：上克下取「课位」，下贼上取「上神」（初传就是被克的那个） */
-  // 上克下（元首）：被克者是课位（第一课取日干本身，其余取课位支）
-  // 下贼上（重审）：被克者是上神（天上那个字）
-  function clashedBranch(i, kind) {
-    return kind === '克' ? fourLessons[i].位 : fourLessons[i].上;
+  /**
+   * 发用之神：无论上克下（元首）还是下贼上（重审），初传一律取该课的「上神」。
+   * 上克下：上神是克者；下贼上：上神是受克者。两者都在天上，故曰「取克为用」，
+   * 如《六壬大全·课目》元首例「午加酉为用」、重审例「申加巳一下贼上发用」，
+   * 以及《大六壬指南》「俱以所得发用为初传」皆同。
+   */
+  function clashedBranch(i) {
+    return fourLessons[i].上;
   }
 
   /** 涉害深数：从受克之神所临地盘位起，顺行历归本位，途经之地盘位克本神者计一重（不计藏干） */
@@ -157,9 +160,10 @@ export function threeTransmissions(ctx) {
   function fanYin() {
     const { 克, 贼 } = collect();
     if (克.length || 贼.length) {
-      const kind = 克.length ? '克' : '贼';
-      const p = pickByUse(克.length ? 克 : 贼, kind === '克' ? '克' : '贼');
-      const 初 = clashedBranch(p.idx, kind === '克' ? '克' : '贼');
+      // 与九宗门总则同：先看下贼上，无贼方取上克下。
+      const kind = 贼.length ? '贼' : '克';
+      const p = pickByUse(贼.length ? 贼 : 克, kind);
+      const 初 = clashedBranch(p.idx);
       // 《大六壬指南》：「反吟……克之少者重审、元首取之，多则知一涉害取之。
       // 三传初末相同而冲乎中传。」——有克之返吟不作「无依」，「无依（井栏/无亲）」
       // 专指无克那六日（丁丑/己丑/辛丑/丁未/己未/辛未）。
@@ -236,17 +240,18 @@ export function threeTransmissions(ctx) {
   //   早前额外要求「fourLessonsIncomplete」反而把真正的八专日（丁未/己未…）漏掉，落到涉害/昴星上，整盘发用错。
   if (!克.length && !贼.length && fourLessons[0].位 === fourLessons[2].位) return baZhuan();
 
+  // 《六壬大全·卷一·起例》「取课先从下贼呼，如无下贼上克初」：下贼上优先于上克下。
+  if (贼.length) {
+    const p = pickByUse(贼, '贼');
+    const 初 = clashedBranch(p.idx);
+    return { 三传: 顺三传(初), 发用: p.课体, 课体: normalizeCourse(p.课体) };
+  }
   if (克.length) {
     const p = pickByUse(克, '克');
-    const 初 = clashedBranch(p.idx, '克');
+    const 初 = clashedBranch(p.idx);
     // 课体取十课正名：《六壬大全·卷一·起例》「一上克下曰元首」「下克上曰重审」，
     //   「二比用法（即知一）」——须经比用择定的课，课名就叫「知一」。
     //   发用仍保留「比用·元首」这样的取用过程说明。
-    return { 三传: 顺三传(初), 发用: p.课体, 课体: normalizeCourse(p.课体) };
-  }
-  if (贼.length) {
-    const p = pickByUse(贼, '贼');
-    const 初 = clashedBranch(p.idx, '贼');
     return { 三传: 顺三传(初), 发用: p.课体, 课体: normalizeCourse(p.课体) };
   }
 
